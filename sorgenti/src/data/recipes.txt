@@ -395,3 +395,51 @@
 - ceci 300; carote 400 ^taglio; limoni 0.5; olio 30; aglio 0.5 ?; sale 3
 1 Frulla i ceci sgocciolati con succo di limone, olio, aglio, sale e poca acqua.
 2 Servi la crema con le carote a bastoncini.
+= omelette-formaggio | Omelette al formaggio | secondo | 10 | 1 | PD | 🍳 | padella |
+- uova 8; parmigiano 60; mozzarella 120 ?; olio 20; sale 3
+1 Sbatti le uova con parmigiano e sale.
+2 Versane un quarto nella padella unta e calda e cuoci a fuoco medio-basso 2 minuti, coperto.
+3 Aggiungi un po' di mozzarella, piega a metà e cuoci un altro minuto: dentro non deve restare liquida. Ripeti per le altre.
+= tonno-ceci | Insalata di tonno e ceci | piatto unico | 10 | 1 | PD | 🥗 | ciotola |
+- ceci 480; tonno 240; carote 150 ?; cipolla 40 ?; olio 25; limoni 0.5 ?; sale 2
+1 Sciacqua e sgocciola i ceci.
+2 Grattugia le carote e affetta sottile la cipolla.
+3 Mescola tutto con il tonno sgocciolato, olio, succo di limone e sale.
+= pasta-burro-parmigiano | Pasta burro e parmigiano | primo | 15 | 1 | PD | 🍝 | pentola |
+- pasta 320; burro 50; parmigiano 70; salvia 3 ?; sale 5
+1 Lessa la pasta in acqua bollente salata per il tempo indicato sulla confezione.
+2 Tieni da parte una tazza d'acqua di cottura e scola.
+3 Fuori dal fuoco unisci burro e parmigiano, poi acqua di cottura poco alla volta finché è cremosa.
+= couscous-tonno | Couscous con tonno e pomodorini | piatto unico | 12 | 1 | PD | 🥗 | pentola, ciotola |
+- couscous 280; tonno 160; pomodorini 250; olive 40 ?; basilico 5 ?; olio 25; sale 3
+1 Porta a bollore la quantità d'acqua indicata sulla confezione, salala e versala sul couscous. Copri 5 minuti.
+2 Intanto taglia i pomodorini e sgocciola il tonno.
+3 Sgrana il couscous con la forchetta e l'olio, poi unisci il resto.
+= caprese | Caprese con pane | piatto unico | 10 | 1 | PD | 🍅 | tagliere |
+- mozzarella 500; pomodori 600; pane 240; basilico 5 ?; olio 25; sale 2
+1 Affetta la mozzarella ben sgocciolata e i pomodori.
+2 Alternali nel piatto con il basilico, condisci con olio e sale e servi con il pane.
+= uova-piselli | Uova strapazzate con piselli | secondo | 12 | 1 | PD | 🍳 | padella |
+- uova 8; piselli 250; parmigiano 30 ?; olio 20; sale 3
+1 Cuoci i piselli surgelati in padella con l'olio e due cucchiai d'acqua per 7 minuti, coperti.
+2 Sbatti le uova con il sale e versale sui piselli.
+3 Mescola a fuoco basso finché l'uovo è tutto rappreso, poi aggiungi il parmigiano.
+= piadina-verdure | Piadina con ricotta e zucchine | piatto unico | 15 | 1 | PD | 🫓 | padella |
+- piadina 4; ricotta 250; zucchine 300; olio 15; sale 3
+1 Affetta le zucchine molto sottili e saltale a fuoco vivo con l'olio e il sale per 7 minuti.
+2 Scalda le piadine un minuto per lato.
+3 Spalma la ricotta, aggiungi le zucchine e piega.
+= tacchino-limone | Fettine di tacchino al limone | secondo | 12 | 1 | PD | 🍋 | padella |
+- tacchino 500; limoni 1; farina 30; olio 25; sale 4; prezzemolo 5 ?
+1 Infarina leggermente le fettine sottili di tacchino.
+2 Cuocile in padella con l'olio 3 minuti per lato, finché al centro non sono più rosa.
+3 Aggiungi succo di limone, sale e un cucchiaio d'acqua e lascia addensare un minuto.
+= toast-cotto | Toast al prosciutto e formaggio | piatto unico | 10 | 1 | PD | 🥪 | padella |
+- pancarre 400; prosciutto-cotto 200; fontina 160; insalata 80 ?
+1 Farcisci le fette di pane con prosciutto e formaggio.
+2 Tosta in padella a fuoco basso 3 minuti per lato, schiacciando con un coperchio, finché il formaggio è sciolto.
+3 Servi con l'insalata.
+= bresaola-rucola | Bresaola, rucola e parmigiano | secondo | 5 | 1 | PD | 🥗 | tagliere |
+- bresaola 250; rucola 100; parmigiano 60; limoni 0.5 ?; olio 20; pane 200 ?
+1 Disponi la bresaola nel piatto e copri con la rucola.
+2 Aggiungi scaglie di parmigiano, olio e succo di limone. Servi con il pane.
