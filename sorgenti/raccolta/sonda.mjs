@@ -1,7 +1,0 @@
-// Scarica i testi delle ricette libere di Wikibooks (CC BY-SA 4.0), con titolo, revisione e autore dell'ultima modifica per l'attribuzione.
-import { writeFileSync, mkdirSync } from 'node:fs'; mkdirSync('sonda', { recursive: true });
-const wait = (ms) => new Promise((r) => setTimeout(r, ms)); const UA = { 'user-agent': 'SpesaIntelligente/1.0 (https://github.com/NickMae/Spesaintelligente)' };
-const api = async (l, q) => { for (let i = 0; i < 6; i++) { const r = await fetch(`https://${l}.wikibooks.org/w/api.php?format=json&formatversion=2&maxlag=5&` + new URLSearchParams(q), { headers: UA }); if (r.ok) { const j = await r.json(); if (!j.error) return j; } await wait(4000 * (i + 1)); } throw new Error('api ' + l); };
-async function all(l, gen) { const out = []; let c = {}; do { const j = await api(l, { action: 'query', prop: 'revisions', rvprop: 'content|ids', rvslots: 'main', ...gen, ...c }); for (const p of j.query?.pages ?? []) if (p.revisions?.[0]?.slots?.main?.content) out.push({ t: p.title, r: p.revisions[0].revid, w: p.revisions[0].slots.main.content }); c = j.continue; await wait(300); } while (c); return out; }
-const it = await all('it', { generator: 'allpages', gapprefix: 'Libro di cucina/Ricette/', gapfilterredir: 'nonredirects', gaplimit: '50' }); writeFileSync('sonda/it.json', JSON.stringify(it));
-const en = await all('en', { generator: 'categorymembers', gcmtitle: 'Category:Recipes', gcmtype: 'page', gcmlimit: '50' }); writeFileSync('sonda/en.json', JSON.stringify(en)); console.log(it.length, en.length);
