@@ -12,9 +12,13 @@ export const scale = (r: Recipe, portions: number) => portions / r.servings;
  * Compatibilità con la dispensa. Pesi: ingrediente principale 1, secondario 0,4, facoltativo 0,12, ingrediente di base 0,1.
  * Un sostituto sensato vale 0,9, ma solo se va bene a tutti quelli che mangiano: per questo `people` è obbligatorio. Sale, olio e spezie si danno per presenti se non sono registrati.
  */
+/** Lo stesso sugo serve a più ricette: conta quali ingredienti ha, non per quale piatto è nato. */
+export const baseKey = (r: Recipe) => r.ingredients.filter((i) => i.ahead === 'base' && !i.optional && !STAPLES.has(i.food) && !['aglio', 'basilico', 'prezzemolo'].includes(i.food)).map((i) => i.food).sort().join('+');
+const fits = (s: Stock, r: Recipe) => s.kind === 'base' && (s.recipe === r.id || (!!s.base && s.base === baseKey(r)));
+export const hasBase = (r: Recipe, stock: Stock[], portions: number, day?: string) => stock.find((s) => fits(s, r) && s.qty >= portions - 0.01 && (!day || !s.expires || s.expires >= day || s.place === 'freezer'));
 export function match(r: Recipe, portions: number, stock: Stock[], cat: Catalog, day: string, people: Person[]): Match {
   const k = scale(r, portions); let sum = 0, tot = 0;
-  const base = stock.some((s) => s.kind === 'base' && s.recipe === r.id && s.qty >= portions - 0.01 && (!s.expires || s.expires >= day || s.place === 'freezer'));
+  const base = r.ingredients.some((i) => i.ahead === 'base') && !!hasBase(r, stock, portions, day);
   const lines = r.ingredients.map((ing): Line => {
     const f = cat.get(ing.food); const minor = isMinor(f); const need = ing.qty * k; const have = available(stock, ing.food, day);
     const w = STAPLES.has(ing.food) ? 0.1 : ing.optional ? 0.12 : minor ? 0.4 : 1; const l: Line = { ing, name: f?.name ?? ing.food, unit: f?.unit ?? 'g', need, have, state: 'manca', minor };
@@ -23,7 +27,7 @@ export function match(r: Recipe, portions: number, stock: Stock[], cat: Catalog,
     else if (ing.qty === 0 ? have > 0 : have >= need * 0.95) { l.state = 'ok'; v = 1; }
     else if (STAPLES.has(ing.food) && have === 0) { l.state = 'base'; v = 1; }
     else {
-      for (const [id, ratio, note] of SUBS[ing.food] ?? []) { if (!canSwap(id, people, cat)) continue; const q = need * ratio; if (available(stock, id, day) >= Math.max(q * 0.95, 0.001)) { l.sub = { food: id, name: cat.get(id)?.name ?? id, qty: q, note }; break; } }
+      const title = (cat.get(ing.food)?.name ?? '').toLowerCase().split(' ')[0].slice(0, -1); const named = title.length > 3 && r.name.toLowerCase().split(/[^a-zà-ù]+/).some((w) => w.slice(0, -1) === title); /* la parmigiana di melanzane senza melanzane è un altro piatto */ for (const [id, ratio, note] of named ? [] : SUBS[ing.food] ?? []) { if (!canSwap(id, people, cat)) continue; const q = need * ratio; if (available(stock, id, day) >= Math.max(q * 0.95, 0.001)) { l.sub = { food: id, name: cat.get(id)?.name ?? id, qty: q, note }; break; } }
       if (l.sub) { l.state = 'sostituibile'; v = 0.9; } else if (have > 0 && need > 0) { l.state = 'parziale'; v = (have / need) * 0.8; }
     }
     sum += v * w; tot += w; return l;
@@ -38,7 +42,7 @@ export function match(r: Recipe, portions: number, stock: Stock[], cat: Catalog,
 export function usage(r: Recipe, portions: number, stock: Stock[], cat: Catalog, day: string, people: Person[], swap = true) {
   const m = match(r, portions, stock, cat, day, people); let rows = stock; const take: { id: string; qty: number }[] = []; const short: Line[] = [];
   const put = (t: { id: string; qty: number }[]) => { for (const x of t) { const e = take.find((y) => y.id === x.id); if (e) e.qty += x.qty; else take.push({ ...x }); } rows = apply(rows, t); };
-  if (m.lines.some((l) => l.state === 'pronto')) { const b = rows.find((s) => s.kind === 'base' && s.recipe === r.id && s.qty >= portions - 0.01); if (b) put([{ id: b.id, qty: Math.min(b.qty, portions) }]); }
+  if (m.lines.some((l) => l.state === 'pronto')) { const b = hasBase(r, rows, portions, day); if (b) put([{ id: b.id, qty: Math.min(b.qty, portions) }]); }
   for (const l of m.lines) {
     if (l.state === 'pronto' || !l.need) continue;
     const useSub = swap && l.state === 'sostituibile' && l.sub; const a = allocate(rows, useSub ? l.sub!.food : l.ing.food, useSub ? l.sub!.qty : l.need, day);
@@ -65,8 +69,8 @@ export function blocks(r: Recipe, p: Person, cat: Catalog): string[] {
   if (p.allergies.length) { for (const h of hinted(r, cat)) if (p.allergies.includes(h.a)) out.add(`${UNKNOWN}: il procedimento nomina ${h.name}, da controllare per ${h.a}`); const u = unverifiable(r, cat); if (u.length) out.add(`${UNKNOWN}: ${u.slice(0, 2).join(', ')}${u.length > 2 ? ` e altri ${u.length - 2}` : ''}`); }
   else if (r.extra?.length && p.diet !== 'onnivora') out.add('ingredienti non riconosciuti, da verificare');
   if (p.age !== undefined && p.age < 1 && r.ingredients.some((i) => i.food === 'miele' || i.also?.includes('miele'))) out.add('miele sotto l\'anno');
-  if (r.rawEgg && p.age !== undefined && (p.age < 5 || p.age > 75)) out.add('uovo poco cotto');
-  if (r.raw && p.age !== undefined && (p.age < 5 || p.age > 75)) out.add('pesce o carne crudi');
+  if (r.rawEgg && p.age !== undefined && (p.age < 5 || p.age >= 65)) out.add('uovo poco cotto');
+  if (r.raw && p.age !== undefined && (p.age < 5 || p.age >= 65)) out.add('pesce o carne crudi');
   return [...out];
 }
 export function taste(r: Recipe, p: Person, pref?: Pref): number {
