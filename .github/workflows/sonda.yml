@@ -1,0 +1,13 @@
+name: Sonda fonti
+on: { push: { branches: [sonda], paths: ['sorgenti/raccolta/**', '.github/workflows/sonda.yml'] } }
+permissions: { contents: write }
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node sorgenti/raccolta/sonda.mjs
+      - run: |
+          git config user.name "raccolta"; git config user.email "raccolta@users.noreply.github.com"
+          git checkout --orphan sonda-esito; git rm -rfq --cached .; git add -f sonda; git commit -qm "Esito sonda"; git push -qf origin sonda-esito
