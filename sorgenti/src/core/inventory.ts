@@ -1,6 +1,7 @@
 import type { Catalog, Food, Place } from './catalog';
 import { uid, type AppDB, type Move, type MoveKind, type Stock } from './db';
 import { addDays, diff, iso } from './dates';
+import { balances, EPS, loadId, opening, stale } from './movimenti';
 import { estimate, type Kind } from './storage';
 import { del, put, tx } from './store';
 
@@ -34,22 +35,27 @@ export function build(n: NewStock, today = iso()): Stock {
   const kind = n.kind ?? 'crudo'; const from = n.prepared ?? n.bought ?? today; const e = n.expires ? null : estimate(n.food, kind, n.place, from, n.dish);
   return { id: uid(), upd: 0, ...(n.food ? { food: n.food.id } : {}), name: n.name, ...(n.brand ? { brand: n.brand } : {}), qty: n.qty, full: n.qty, unit: n.unit, place: n.place, ...(kind === 'crudo' ? { bought: n.bought ?? today } : { prepared: n.prepared ?? today }), ...(n.expires ? { expires: n.expires } : e ? { expires: e.date, est: true, ...(e.quality && n.place !== 'freezer' ? { soft: true } : {}) } : {}), ...(n.opened ? { opened: n.opened } : {}), ...(n.place === 'freezer' ? { frozen: today } : {}), kind, ...(n.recipe ? { recipe: n.recipe } : {}), ...(n.note ? { note: n.note } : {}) };
 }
-const move = (s: Stock, qty: number, kind: MoveKind, reason?: string, cents?: number): Move => ({ id: uid(), upd: 0, date: iso(), ...(s.food ? { food: s.food } : {}), name: s.name, qty, unit: s.unit, kind, ...(reason ? { reason } : {}), ...(cents ? { cents } : {}) });
-export const add = (db: AppDB, rows: Stock[], reason?: string) => tx(db, async () => { await put(db, 'stock', rows); await put(db, 'moves', rows.map((s) => move(s, s.qty, 'carico', reason))); });
-/** Scala una quantità; a zero la riga sparisce e resta il movimento. */
-export const take = (db: AppDB, list: { id: string; qty: number }[], kind: 'consumo' | 'buttato' | 'correzione', reason?: string, cost?: (s: Stock, q: number) => number | undefined) => tx(db, async () => {
-  for (const t of list) {
-    const s = await db.stock.get(t.id); if (!s) continue; const q = Math.min(t.qty, s.qty); const left = s.qty - q;
-    if (left <= 1e-6) await del(db, 'stock', s.id); else await put<Stock>(db, 'stock', { ...s, qty: Math.round(left * 1000) / 1000 });
-    await put(db, 'moves', move(s, kind === 'correzione' ? -q : q, kind, reason, cost?.(s, q)));
-  }
+const move = (s: Stock, d: number, kind: MoveKind, reason?: string, more: Partial<Move> = {}): Move => ({ id: uid(), upd: 0, date: iso(), ...(s.food ? { food: s.food } : {}), name: s.name, qty: kind === 'correzione' ? d : Math.abs(d), unit: s.unit, kind, ...(reason ? { reason } : {}), lot: s.id, d, ...more });
+const R = (n: number) => Math.round(n * 1000) / 1000;
+/** Movimenti di una confezione. Una riga mai contata riceve prima il suo saldo iniziale. */
+async function ledger(db: AppDB, s: Stock): Promise<{ moves: Move[]; sum: number }> { let moves = await db.moves.where('lot').equals(s.id).toArray(); if (!moves.some((m) => m.d !== undefined)) { const o = opening(s, moves.map((m) => m.id).sort()); await db.moves.put(o); moves = [...moves, o]; } return { moves, sum: balances(moves).get(s.id) ?? 0 }; }
+/** Aggiorna solo la copia della quantità: la data di modifica resta quella di nome, luogo e scadenza. */
+const cache = (db: AppDB, id: string, qty: number) => db.stock.update(id, { qty: Math.max(0, R(qty)) });
+export const add = (db: AppDB, rows: Stock[], reason?: string, o: { kind?: MoveKind; cents?: (s: Stock) => number | undefined } = {}) => tx(db, async () => { await put(db, 'stock', rows); await put(db, 'moves', rows.map((s) => { const c = o.cents?.(s); return move(s, s.qty, o.kind ?? 'carico', reason, { id: loadId(s.id), ...(c ? { cents: c } : {}) }); })); });
+/** Scala una quantità. A zero la riga resta nascosta con il suo storico. `once` identifica un'azione che due telefoni potrebbero registrare entrambi. */
+export const take = (db: AppDB, list: { id: string; qty: number }[], kind: 'consumo' | 'buttato' | 'correzione', reason?: string, cost?: (s: Stock, q: number) => number | undefined, once?: string) => tx(db, async () => {
+  const op = once ? uid() : undefined; for (const t of list) { const s = await db.stock.get(t.id); if (!s || s.qty <= EPS) continue; const l = await ledger(db, s); const q = Math.min(t.qty, s.qty); const c = cost?.(s, q); await put(db, 'moves', move(s, -q, kind, reason, { ...(c ? { cents: c } : {}), ...(once ? { once, op } : {}) })); await cache(db, s.id, l.sum - q); }
 });
-/** Elimina righe dalla dispensa: né consumo né spreco. */
-export const remove = (db: AppDB, l: Stock[]) => take(db, l.map((s) => ({ id: s.id, qty: s.qty })), 'correzione', 'Eliminato');
-/** Rimette una riga eliminata per sbaglio, con le stesse date e quantità. */
-export const restore = (db: AppDB, l: Stock[]) => tx(db, async () => { const rows = l.map((s) => ({ ...s, id: uid() })); await put(db, 'stock', rows); await put(db, 'moves', rows.map((s) => move(s, s.qty, 'correzione', 'Rimesso'))); });
+/** Elimina dalla dispensa: né consumo né spreco. Resta nel cestino per 30 giorni, su tutti i telefoni. */
+export const remove = (db: AppDB, l: Stock[]) => tx(db, async () => { for (const x of l) { const s = await db.stock.get(x.id); if (!s || s.qty <= EPS) continue; await take(db, [{ id: s.id, qty: s.qty }], 'correzione', 'Eliminato'); await put<Stock>(db, 'stock', { ...s, qty: 0, trash: { at: Date.now(), qty: s.qty } }); } });
+/** Rimette dal cestino. Se lo fanno due telefoni conta una volta: l'id dipende da quante volte era stato eliminato. */
+export const restore = (db: AppDB, l: Stock[]) => tx(db, async () => { for (const x of l) { const s = await db.stock.get(x.id); if (!s?.trash) continue; const { moves, sum } = await ledger(db, s); const n = moves.filter((m) => m.reason === 'Eliminato').length; const { trash, ...rest } = s; await put<Stock>(db, 'stock', rest); await put(db, 'moves', move(s, trash.qty, 'correzione', 'Rimesso', { id: `rim|${s.id}|${n}` })); await cache(db, s.id, sum + trash.qty); } });
 /** Correzione manuale della quantità: registra la differenza, non la conta come consumo o spreco. */
-export const edit = (db: AppDB, next: Stock) => tx(db, async () => { const old = await db.stock.get(next.id); await put(db, 'stock', next); if (old && old.qty !== next.qty) await put(db, 'moves', move(next, next.qty - old.qty, 'correzione')); });
+export const edit = (db: AppDB, next: Stock) => tx(db, async () => { const old = await db.stock.get(next.id); if (!old) { await add(db, [next], undefined, { kind: 'correzione' }); return; } const l = await ledger(db, old); await put(db, 'stock', next); if (Math.abs(old.qty - next.qty) > EPS) await put(db, 'moves', move(next, R(next.qty - l.sum), 'correzione', 'Corretto a mano')); });
+/** Dopo un'unione: ricalcola le quantità dai movimenti. */
+export async function settle(db: AppDB): Promise<number> { const b = balances(await db.moves.toArray()); let n = 0; for (const s of await db.stock.toArray()) { const q = b.get(s.id); if (q !== undefined && Math.abs(Math.max(0, R(q)) - s.qty) > EPS) { await cache(db, s.id, q); n++; } } return n; }
+/** All'avvio toglie le righe finite da oltre 40 giorni. Lo storico resta. */
+export const tidy = async (db: AppDB) => { const l = stale(await db.stock.toArray(), await db.moves.toArray()); if (l.length) await del(db, 'stock', l); };
 /** Quando si apre una confezione i giorni ripartono, senza mai superare la data stampata. */
 export function open(s: Stock, food: Food | undefined, today = iso()): Stock { const e = food?.keep ? estimate(food, s.kind, s.place, today) : null; return { ...s, opened: today, ...(e && s.place !== 'freezer' && (!s.expires || e.date < s.expires) ? { expires: e.date, est: true, soft: false } : {}) }; }
 export function freeze(s: Stock, food: Food | undefined, today = iso()): Stock { const e = estimate(food, s.kind, 'freezer', today); const { expires: _e, est: _s, soft: _q, ...rest } = s; return { ...rest, place: 'freezer', frozen: today, ...(e ? { expires: e.date, est: true } : {}) }; }

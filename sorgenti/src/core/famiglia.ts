@@ -1,5 +1,6 @@
 import { changed, collect, keyFor, merge, newSalt, openWith, saltOf, sealWith, type Payload } from './backup';
-import { DATA, type AppDB, type Dead, type Row } from './db';
+import { DATA, type AppDB, type Dead, type Move, type Row } from './db';
+import { sameMove } from './movimenti';
 import { NetError, script } from './net';
 
 /** Spazio di famiglia: un file cifrato nel Google Drive di uno dei due, letto e scritto dal suo script personale (src/data/famiglia-script.js). */
@@ -21,7 +22,7 @@ const sigOf = (p: Payload) => DATA.map((t) => { const l = (p.tables[t] ?? []) as
 /** C'è qualcosa qui che nel file manca o è più vecchio? */
 export function ahead(a: Payload, b: Payload): boolean {
   const dead = new Map(((b.tables.dead ?? []) as Dead[]).map((d) => [d.id, d.upd]));
-  return DATA.some((t) => { if (t === 'photos') return false; const o = new Map(((b.tables[t] ?? []) as Row[]).map((r) => [r.id, r.upd])); return ((a.tables[t] ?? []) as Row[]).some((r) => { const u = o.get(r.id); return u === undefined ? t === 'dead' || (dead.get(`${t}|${r.id}`) ?? 0) < r.upd : u < r.upd; }); });
+  return DATA.some((t) => { if (t === 'photos') return false; const o = new Map(((b.tables[t] ?? []) as Row[]).map((r) => [r.id, r.upd])); return ((a.tables[t] ?? []) as Row[]).some((r) => { const u = o.get(r.id); return u === undefined ? t === 'dead' || (dead.get(`${t}|${r.id}`) ?? 0) < r.upd : u < r.upd; }) || (t === 'moves' && (() => { const f = new Map(((b.tables.moves ?? []) as Move[]).map((m) => [m.id, m])); return ((a.tables.moves ?? []) as Move[]).some((m) => { const o = f.get(m.id); return !!o && !sameMove(o, m); }); })()); });
 }
 /** Primo telefono. Se nel Drive c'è già uno spazio non lo tocca, a meno di volerlo rifare. */
 export async function create(db: AppDB, address: string, app: string, again = false) {

@@ -2,7 +2,7 @@ import type { Habits } from './abitudini';
 import type { Catalog, Food } from './catalog';
 import { uid, type AppDB, type Move, type Receipt, type Stock } from './db';
 import { diff } from './dates';
-import { build, take } from './inventory';
+import { add as load, build, take } from './inventory';
 import { estimate } from './storage';
 import { put, tx } from './store';
 
@@ -26,7 +26,9 @@ export function rough(f: Food, today: string, bought?: string, qty?: number): St
 /** Allinea la dispensa a ciò che è stato spuntato: aggiunge ciò che manca, toglie ciò che è finito. */
 export const align = (db: AppDB, stock: Stock[], cat: Catalog, on: Set<string>, shown: Set<string>, from: Map<string, Guess>, today: string) => tx(db, async () => {
   const have = new Set(stock.filter((s) => s.food && s.kind === 'crudo').map((s) => s.food!)); const add = [...on].filter((f) => !have.has(f) && cat.has(f)).map((f) => { const g = from.get(f); return rough(cat.get(f)!, today, g?.bought, g?.qty); });
-  if (add.length) { await put(db, 'stock', add); await put(db, 'moves', add.map((s) => ({ id: uid(), date: today, food: s.food!, name: s.name, qty: s.qty, unit: s.unit, kind: 'carico', reason: 'Inventario rapido' })) as never); }
+  // Stesso alimento spuntato lo stesso giorno su due telefoni: è la stessa confezione.
+  for (const s of add) { let n = 0; while (await db.stock.get(`inv|${s.food}|${today}|${n}`)) n++; s.id = `inv|${s.food}|${today}|${n}`; }
+  if (add.length) await load(db, add, 'Inventario rapido');
   // I proposti e deselezionati si ricordano, così non tornano al prossimo inventario.
   const no = [...from.values()].filter((g) => !on.has(g.food) && !have.has(g.food) && cat.has(g.food)).map((g) => ({ id: uid(), date: today, food: g.food, name: cat.get(g.food)!.name, qty: 0, unit: cat.get(g.food)!.unit, kind: 'correzione', reason: 'Finito' })); if (no.length) await put(db, 'moves', no as never);
   const gone = stock.filter((s) => s.food && s.kind === 'crudo' && shown.has(s.food) && !on.has(s.food)); if (gone.length) await take(db, gone.map((s) => ({ id: s.id, qty: s.qty })), 'correzione', 'Inventario rapido'); return { added: add.length, gone: gone.length };

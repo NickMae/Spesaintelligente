@@ -1,6 +1,8 @@
 import { NetError, why } from './net';
 import { gunzipSync, gzipSync, strFromU8, strToU8 } from 'fflate';
-import { DATA, SCHEMA, type AppDB, type Dead, type Row, type TableName } from './db';
+import { DATA, SCHEMA, type AppDB, type Dead, type Move, type Row, type Stock, type TableName } from './db';
+import { settle } from './inventory';
+import { join, sameMove, upgrade } from './movimenti';
 
 /** Stesso schema di AnalisiMov: PBKDF2-SHA256, AES-256-GCM, testata autenticata, rilettura dopo la creazione. */
 const FORMAT = 'spesa-intelligente-backup'; const ITER = 600_000;
@@ -31,8 +33,10 @@ export async function open(text: string, password: string, ready?: CryptoKey): P
   else { if (!(e.kdf?.iterations >= 100_000 && e.kdf.iterations <= 5_000_000)) throw new Error('NON_E_UN_BACKUP'); try { p = JSON.parse(strFromU8(gunzipSync(new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(e.cipher.iv) as BufferSource, additionalData: aad(e) }, ready ?? await key(password, unb64(e.kdf.salt), e.kdf.iterations, 'decrypt'), unb64(e.data!) as BufferSource))))); } catch { throw new Error('PASSWORD_O_FILE'); } }
   if (!p || typeof p.schema !== 'number' || !p.tables) throw new Error('BACKUP_INCOERENTE'); if (p.schema > SCHEMA) throw new Error('BACKUP_PIU_RECENTE');
   for (const [k, v] of Object.entries(p.tables)) if (!(DATA as readonly string[]).includes(k) || !Array.isArray(v) || v.some((r) => !r || typeof r !== 'object' || typeof (r as Row).id !== 'string' || typeof (r as Row).upd !== 'number')) throw new Error('BACKUP_INCOERENTE');
-  return p;
+  return modern(p);
 }
+/** Un file della versione 2 si legge come se fosse già della 3. */
+function modern(p: Payload): Payload { if (p.schema >= 3) return p; const T = p.tables; const moves = (T.moves ?? []) as Move[]; const up = upgrade((T.stock ?? []) as Stock[], moves, (T.dead ?? []) as Dead[]); const id = new Set(up.map((m) => m.id)); return { ...p, schema: SCHEMA, tables: { ...T, moves: [...moves.filter((m) => !id.has(m.id)), ...up] } }; }
 export const isPlain = (text: string) => { try { const e = JSON.parse(text); return e.format === FORMAT && !!e.plain; } catch { return false; } };
 export const plain = (p: Payload, app: string) => JSON.stringify({ format: FORMAT, v: 1, createdAt: p.createdAt, app, plain: p }, null, 1);
 const canon = (p: Payload) => JSON.stringify(DATA.map((t) => p.tables[t] ?? []));
@@ -45,11 +49,11 @@ export const merge = (db: AppDB, p: Payload) => db.transaction('rw', db.tables, 
   let added = 0, updated = 0, removed = 0; const mine = new Map((await db.dead.toArray()).map((d) => [d.id, d])); const theirs = new Map(((p.tables.dead ?? []) as Dead[]).map((d) => [d.id, d]));
   for (const t of DATA) {
     if (t === 'dead') continue; const cur = new Map(((await db.table(t).toArray()) as Row[]).map((r) => [r.id, r])); const write: Row[] = [];
-    for (const r of (p.tables[t] ?? []) as Row[]) { const o = cur.get(r.id), d = mine.get(`${t}|${r.id}`); if (d && d.upd >= r.upd) continue; if (!o) { added++; write.push(r); } else if (r.upd > o.upd) { updated++; write.push(r); } }
+    for (const r of (p.tables[t] ?? []) as Row[]) { const o = cur.get(r.id), d = mine.get(`${t}|${r.id}`); if (d && d.upd >= r.upd) continue; if (!o) { added++; write.push(r); } else if (t === 'moves') { const j = join(o as Move, r as Move); if (!sameMove(j, o as Move)) { updated++; write.push(j); } } else if (r.upd > o.upd) { updated++; write.push(r); } }
     await db.table(t).bulkPut(write as never[]); await db.dead.bulkDelete(write.map((r) => `${t}|${r.id}`));
     const kill = [...theirs.values()].filter((d) => d.table === t).map((d) => ({ d, id: d.id.slice(t.length + 1) })).filter(({ d, id }) => { const o = write.find((r) => r.id === id) ?? cur.get(id); return o && d.upd >= o.upd; }); removed += kill.length; await db.table(t).bulkDelete(kill.map((k) => k.id));
   }
-  await db.dead.bulkPut([...theirs.values()].filter((d) => (mine.get(d.id)?.upd ?? 0) < d.upd)); return { added, updated, removed };
+  await db.dead.bulkPut([...theirs.values()].filter((d) => (mine.get(d.id)?.upd ?? 0) < d.upd)); updated += await settle(db); return { added, updated, removed };
 });
 export const wipe = (db: AppDB) => db.transaction('rw', db.tables, async () => { for (const t of db.tables) await t.clear(); });
 const MSG: Record<string, string> = { PASSWORD_CORTA: 'Usa almeno 12 caratteri.', NON_E_UN_BACKUP: 'Questo file non è un backup di Spesa Intelligente.', BACKUP_PIU_RECENTE: 'Il file viene da una versione più nuova: aggiorna prima l\'app.', PASSWORD_O_FILE: 'Password sbagliata o file danneggiato.', BACKUP_INCOERENTE: 'Il contenuto del file non è coerente. Non è stato modificato nulla.', FAMIGLIA_CAMBIATA: 'Lo spazio di famiglia è stato rifatto: chiedi il nuovo codice, scollegati ed entra di nuovo.', FAMIGLIA_CODICE: 'Il codice non è completo: copialo di nuovo per intero.', FAMIGLIA_INDIRIZZO: 'L\'indirizzo deve iniziare con https://script.google.com e finire con /exec.', FAMIGLIA_ESISTE: 'In questo Drive c\'è già uno spazio di famiglia.', FAMIGLIA_VUOTA: 'Nel Drive non trovo il file di famiglia. Apri l\'app sul primo telefono: lo ricrea da solo.', RIPRISTINO_INCOMPLETO: 'Ripristino annullato: i dati di prima sono rimasti.' };
