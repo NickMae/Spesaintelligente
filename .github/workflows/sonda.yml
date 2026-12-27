@@ -4,10 +4,11 @@ permissions: { contents: write }
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - run: node sorgenti/raccolta/sonda.mjs
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers sentencepiece protobuf numpy && python sorgenti/raccolta/visione.py
       - run: |
           git config user.name "raccolta"; git config user.email "raccolta@users.noreply.github.com"
-          git checkout --orphan sonda-esito; git rm -rfq --cached .; git add -f sonda; git commit -qm "Esito sonda"; git push -qf origin sonda-esito
+          git checkout --orphan sonda-esito; git rm -rfq --cached .; git add -f sonda; git commit -qm "Ricette e modello"; git push -qf origin sonda-esito

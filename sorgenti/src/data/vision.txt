@@ -1,0 +1,249 @@
+# id alimento | descrizioni in inglese per il modello visivo, separate da ;
+pasta|dry pasta in a package;a box of spaghetti;uncooked penne pasta
+gnocchi|potato gnocchi
+riso|white rice;a bag of rice
+couscous|couscous grains
+farro|farro grains
+polenta|yellow cornmeal
+farina|a bag of white flour
+avena|rolled oats
+cornflakes|corn flakes cereal;a box of breakfast cereal
+pane|a loaf of bread;a baguette;bread rolls
+pane-integrale|whole wheat bread
+pancarre|sliced white sandwich bread in a bag
+piadina|flatbread tortilla wraps
+fette-biscottate|crispbread rusks
+cracker|crackers;grissini breadsticks
+base-pizza|raw pizza dough
+pasta-sfoglia|puff pastry
+patate|potatoes
+uova|eggs;a carton of eggs
+latte|a carton of milk;a bottle of milk
+latte-avena|a carton of oat milk
+bevanda-soia|a carton of soy milk
+yogurt|a cup of plain yogurt;a container of white yogurt
+yogurt-frutta|a cup of fruit yogurt
+burro|a stick of butter;a block of butter
+panna|a carton of cooking cream
+mozzarella|mozzarella cheese balls
+scamorza|scamorza smoked cheese
+parmigiano|a wedge of parmesan cheese;grated parmesan cheese
+ricotta|ricotta cheese
+fontina|a block of semi-soft yellow cheese
+gorgonzola|blue cheese
+feta|feta cheese
+formaggio-spalmabile|a tub of cream cheese
+emmental|swiss cheese with holes
+cheddar|cheddar cheese
+brie|brie cheese;camembert cheese
+caprino|goat cheese log
+burrata|burrata cheese
+mascarpone|a tub of mascarpone
+sottilette|sliced processed cheese
+petto-pollo|raw chicken breast
+cosce-pollo|raw chicken thighs;raw chicken drumsticks
+pollo-intero|a whole raw chicken
+ali-pollo|raw chicken wings
+tacchino|raw turkey breast slices
+macinato|raw ground beef;raw hamburger patties
+manzo|raw beef steak
+spezzatino|raw beef stew cubes
+lonza|raw pork chops;raw pork loin
+costine|raw pork ribs
+salsiccia|raw sausages
+wurstel|hot dog sausages;frankfurters
+agnello|raw lamb chops
+prosciutto-cotto|sliced cooked ham
+prosciutto-crudo|sliced prosciutto dry-cured ham
+pancetta|raw bacon strips
+salame|sliced salami
+mortadella|sliced mortadella
+fesa-affettata|sliced turkey cold cuts
+salmone|raw salmon fillet
+salmone-affumicato|smoked salmon slices
+merluzzo|raw white fish fillet;raw cod fillet
+orata|a whole raw sea bream fish;a whole raw sea bass
+trota|a whole raw trout
+tonno-fresco|raw tuna steak
+pesce-spada|raw swordfish steak
+sardine|fresh sardines;fresh anchovies
+gamberi|shrimp;prawns
+cozze|mussels
+vongole|clams
+calamari|raw squid
+polpo|octopus
+granchio|a crab
+aragosta|a lobster
+bastoncini-pesce|fish fingers
+tonno|a can of tuna
+acciughe|a jar of anchovy fillets in oil
+ceci|chickpeas;a can of chickpeas
+fagioli|beans;a can of beans
+cannellini|white beans
+fagioli-neri|black beans;red kidney beans
+lenticchie|lentils
+piselli|green peas
+piselli-freschi|pea pods;snow peas
+fagiolini|green beans
+fave|broad beans
+edamame|edamame
+tofu|a block of tofu
+hummus|hummus
+pomodori|tomatoes;a beef tomato
+pomodorini|cherry tomatoes;tomatoes on the vine
+pelati|a can of peeled tomatoes
+passata|a jar of tomato sauce;a bottle of tomato passata
+concentrato|a tube of tomato paste
+pomodori-secchi|sun-dried tomatoes
+zucchine|zucchini
+melanzane|an eggplant
+peperoni|bell peppers;a red bell pepper;a green bell pepper;a yellow bell pepper
+cipolla|yellow onions;a red onion
+cipollotti|green onions;spring onions
+porri|a leek
+aglio|garlic bulbs
+carote|carrots
+sedano|celery stalks
+spinaci|fresh spinach leaves
+spinaci-surgelati|frozen spinach
+bietole|swiss chard
+broccoli|broccoli
+cavolfiore|cauliflower
+cavolo-nero|kale
+verza|a green cabbage;a savoy cabbage
+cavolo-rosso|a red cabbage
+cavoletti|brussels sprouts
+cavolo-cinese|bok choy;napa cabbage
+insalata|a head of lettuce;a bag of salad
+rucola|arugula leaves
+radicchio|radicchio
+songino|lamb's lettuce
+cicoria|chicory greens
+indivia|endive
+cetrioli|a cucumber
+finocchi|a fennel bulb
+funghi|white button mushrooms;brown champignon mushrooms
+porcini|porcini mushrooms
+funghi-misti|oyster mushrooms;shiitake mushrooms
+asparagi|asparagus
+carciofi|artichokes
+zucca|a pumpkin;a butternut squash
+barbabietola|beetroot
+rape|a turnip
+ravanelli|radishes
+patate-dolci|sweet potatoes
+topinambur|jerusalem artichokes
+zenzero|ginger root
+peperoncino|red chili peppers
+mais-pannocchia|corn on the cob
+mais|a can of sweet corn
+germogli|bean sprouts
+okra|okra
+avocado|an avocado
+mele|a red apple;a green apple;apples
+banane|bananas
+arance|oranges
+mandarini|tangerines;satsumas
+limoni|lemons
+lime|limes
+pompelmo|a grapefruit
+pere|pears
+fragole|strawberries
+mirtilli|blueberries
+lamponi|raspberries
+more|blackberries
+ribes|red currants
+ciliegie|cherries
+kiwi|kiwi fruit
+uva|green grapes;red grapes
+pesche|peaches;nectarines
+albicocche|apricots
+prugne|plums
+melone|a cantaloupe melon
+melone-bianco|a honeydew melon
+anguria|a watermelon
+ananas|a pineapple
+mango|a mango
+papaya|a papaya
+melagrana|a pomegranate
+fichi|figs
+datteri|dates fruit
+cachi|a persimmon
+maracuja|passion fruit
+litchi|lychees
+cocco|a coconut
+castagne|chestnuts
+basilico|fresh basil
+prezzemolo|fresh parsley
+rosmarino|fresh rosemary
+salvia|fresh sage leaves
+menta|fresh mint
+timo|fresh thyme
+coriandolo|fresh cilantro
+olio|a bottle of olive oil
+olio-semi|a bottle of vegetable oil
+aceto|a bottle of vinegar
+aceto-balsamico|a bottle of balsamic vinegar
+olive|olives;a jar of olives
+capperi|a jar of capers
+sottaceti|a jar of pickles
+pesto|a jar of green pesto sauce
+senape|a jar of mustard
+maionese|a jar of mayonnaise;a tube of mayonnaise
+ketchup|a bottle of ketchup
+salsa-soia|a bottle of soy sauce
+salsa-piccante|a bottle of hot sauce
+miele|a jar of honey
+zucchero|a bag of sugar
+sale|a package of table salt
+cacao|cocoa powder
+cioccolato|a dark chocolate bar
+cioccolato-latte|a milk chocolate bar
+marmellata|a jar of jam
+crema-nocciole|a jar of chocolate hazelnut spread
+burro-arachidi|a jar of peanut butter
+biscotti|cookies;a package of biscuits
+wafer|wafer biscuits
+savoiardi|ladyfinger biscuits
+torta|a cake
+croissant|a croissant
+muffin|a muffin
+ciambella|a donut
+gelato|ice cream;a tub of ice cream
+budino|a pudding cup
+caramelle|candies
+patatine|a bag of potato chips
+patate-fritte|french fries
+noci|walnuts
+mandorle|almonds
+nocciole|hazelnuts
+pistacchi|pistachios
+anacardi|cashew nuts
+arachidi|peanuts
+pinoli|pine nuts
+uvetta|raisins
+semi-zucca|pumpkin seeds
+brodo|bouillon cubes;a carton of broth
+vino-bianco|a bottle of white wine
+vino-rosso|a bottle of red wine
+birra|a bottle of beer;a can of beer
+spumante|a bottle of sparkling wine
+bibita|a bottle of cola;a can of soda
+succo-arancia|a bottle of orange juice
+succo-frutta|a carton of fruit juice
+acqua|a bottle of water
+te-freddo|a bottle of iced tea
+caffe|a package of ground coffee;coffee beans
+te|a box of tea bags
+pizza-surgelata|a pizza
+lasagne-pronte|lasagna
+minestrone-surgelato|frozen mixed vegetables
+nuggets|chicken nuggets
+hamburger-vegetale|a veggie burger patty
+sushi|sushi
+ravioli|fresh ravioli;tortellini
+zuppa-pronta|a bowl of soup
+quinoa|quinoa grains
+pasta-uovo|egg tagliatelle pasta nests
+noodles|instant noodles
+-|an empty refrigerator shelf;a kitchen shelf;an empty plate;a plastic container;an empty glass jar;a hand;a wall;a table;a refrigerator door;a paper towel roll;dish soap;a blurry background;a person;a cutting board;a wooden surface;a plastic bag;a price tag
