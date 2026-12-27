@@ -3,9 +3,11 @@ import { rough } from './inventario';
 import { uid, type AppDB, type Diary, type DiaryItem, type PlanMeal, type Prep, type PrepTask, type Price, type Receipt, type ShopItem, type Stock } from './db';
 import { iso, monday, week } from './dates';
 import { add, allocate, build, take } from './inventory';
-import { usage } from './match';
+import { baseKey, usage } from './match';
 import { recipeItem } from './nutrition';
-import { generate, type PlanOptions } from './planner';
+import { mealId, eatersAt, generate, type PlanOptions } from './planner';
+import { forgotten, shopDay } from './previsione';
+import { learn } from './settimana';
 import { refPrice } from './prices';
 import { fingerprint, type Parsed } from './receipt';
 import type { Meal, Recipe } from './recipes';
@@ -23,10 +25,10 @@ const turn = async (db: AppDB, base: string) => `${base}|${new Set((await db.mov
 /** Il piatto risulta già cucinato per quel pasto? */
 export const cooked = (d: Data, date: string, meal: Meal, id: string) => d.moves.some((m) => m.once?.startsWith(`cuoco|${date}|${meal}|${id}|`));
 /** Cucinato: scala la dispensa, registra chi ha mangiato quanto e mette via gli avanzi con la loro scadenza. */
-export const cook = (db: AppDB, d: Data, r: Recipe, o: { date: string; meal: Meal; eat: { person: string; portions: number }[]; cooked: number; plan?: PlanMeal; place?: 'frigo' | 'freezer' }) => tx(db, async () => {
-  const u = usage(r, o.cooked, await db.stock.toArray(), d.cat, o.date, d.people.filter((p) => o.eat.some((e) => e.person === p.id && e.portions > 0))); const key = await turn(db, `cuoco|${o.date}|${o.meal}|${r.id}`); await take(db, u.take, 'consumo', r.name, undefined, key);
+export const cook = (db: AppDB, d: Data, r: Recipe, o: { date: string; meal: Meal; eat: { person: string; portions: number }[]; cooked: number; plan?: PlanMeal; place?: 'frigo' | 'freezer'; guests?: number }) => tx(db, async () => {
+  const u = usage(r, o.cooked, await db.stock.toArray(), d.cat, o.date, [...d.people.filter((p) => o.eat.some((e) => e.person === p.id && e.portions > 0)), ...(o.plan ? eatersAt([], { eaters: [], guests: o.plan.guests }) : [])]); const key = await turn(db, `cuoco|${o.date}|${o.meal}|${r.id}`); await take(db, u.take, 'consumo', r.name, undefined, key);
   for (const e of o.eat) if (e.portions > 0) { const id = diaryId(o.date, o.meal, e.person); const old = await db.diary.get(id); const rest = (old?.items ?? []).filter((x) => x.recipe !== r.id); await saveDiary(db, o.date, o.meal, e.person, [...rest, recipeItem(r, e.portions, d.cat)], o.plan ? { planned: o.plan.dishes } : {}); }
-  const left = Math.round((o.cooked - o.eat.reduce((a, e) => a + e.portions, 0)) * 100) / 100;
+  const left = Math.round((o.cooked - (o.guests ?? 0) - o.eat.reduce((a, e) => a + e.portions, 0)) * 100) / 100;
   if (left >= 0.25) await add(db, [{ ...build({ name: r.name, qty: left, unit: 'porz', place: o.place ?? 'frigo', kind: 'avanzo', recipe: r.id, dish: dishClass(r), prepared: o.date }), id: `avanzo|${key}` }], 'Avanzi');
   if (o.plan) { const m = await db.plan.get(o.plan.id); if (m) { const done = new Set([...(m.dishes.filter((x) => x === r.id)), r.id]); const rest = m.dishes.filter((x) => !done.has(x)); const eaten = await Promise.all(rest.map(async (x) => (await db.diary.where('date').equals(o.date).toArray()).some((e) => e.meal === o.meal && e.items.some((i) => i.recipe === x)))); await put<PlanMeal>(db, 'plan', { ...m, cooked: eaten.every(Boolean), locked: true }); } }
   return { left, short: u.short };
@@ -37,15 +39,17 @@ export const eatLeftover = (db: AppDB, d: Data, s: Stock, date: string, meal: Me
   if (r) for (const e of eat) if (e.portions > 0) { const old = await db.diary.get(diaryId(date, meal, e.person)); await saveDiary(db, date, meal, e.person, [...(old?.items ?? []), recipeItem(r, e.portions, d.cat)]); }
   if (plan) await put<PlanMeal>(db, 'plan', { ...plan, cooked: true });
 });
-export async function generateWeek(db: AppDB, d: Data, o: PlanOptions, days: string[], only?: Set<string>) {
-  const cur = d.plan.filter((m) => days.includes(m.date)); const fixed = cur.filter((m) => only ? !only.has(m.id) : m.locked || m.cooked || m.out || m.date < o.today);
-  const out = generate({ recipes: [...d.recipes.values()], people: d.people, stock: d.stock, prefs: d.prefs, diary: d.diary, past: d.plan, prices: d.prices, typical: d.typical, usual: d.usual, cat: d.cat, fixed }, o);
-  if (only) out.splice(0, out.length, ...out.filter((m) => only.has(m.id)));
-  await tx(db, async () => { await del(db, 'plan', cur.filter((m) => !fixed.includes(m)).map((m) => m.id)); await put<PlanMeal>(db, 'plan', out); }); return out;
+/** Prepara il menu senza scrivere nulla: `drop` sono i pasti che verrebbero sostituiti. */
+export function planWeek(d: Data, o: PlanOptions, days: string[], only?: Set<string>): { out: PlanMeal[]; drop: string[] } {
+  const late = (date: string, meal: Meal) => o.hour !== undefined && date === o.today && o.hour >= { colazione: 10, pranzo: 15, spuntino: 18, cena: 22 }[meal]; const cur = d.plan.filter((m) => days.includes(m.date)); const fixed = cur.filter((m) => late(m.date, m.meal) || (only ? !only.has(m.id) : m.locked || m.cooked || m.out || m.trip || m.skip || m.date < o.today)); if (days.includes(o.today)) for (const meal of o.meals) if (late(o.today, meal) && !cur.some((m) => m.date === o.today && m.meal === meal)) fixed.push({ id: mealId(o.today, meal), upd: 0, date: o.today, meal, dishes: [], eaters: [], skip: true });
+  const out = generate({ recipes: [...d.recipes.values()], people: d.people, stock: d.stock, prefs: d.prefs, diary: d.diary, past: d.plan, prices: d.prices, typical: d.typical, usual: d.usual, cat: d.cat, fixed, learn: learn(d, o.today), forgot: new Set(forgotten(d.stock, d.moves, o.today).map((s) => s.food!)) }, { ...o, shop: o.shop ?? shopDay(d.receipts, o.today)?.next });
+  return { out: only ? out.filter((m) => only.has(m.id)) : out, drop: cur.filter((m) => !fixed.includes(m)).map((m) => m.id) };
 }
+export const writeWeek = (db: AppDB, w: { out: PlanMeal[]; drop: string[] }) => tx(db, async () => { await del(db, 'plan', w.drop); await put<PlanMeal>(db, 'plan', w.out); });
+export async function generateWeek(db: AppDB, d: Data, o: PlanOptions, days: string[], only?: Set<string>) { const w = planWeek(d, o, days, only); await writeWeek(db, w); return w.out; }
 /** Sostituisce solo i pasti indicati, anche se bloccati. Gli altri restano come sono. */
 export async function replaceMeals(db: AppDB, d: Data, ids: string[], seed: number, today = iso()) {
-  const starts = [...new Set(ids.map((i) => monday(i.slice(0, 10))))]; for (const start of starts) { const days = week(start); const cur = d.plan.filter((m) => days.includes(m.date)); await generateWeek(db, d, { start, days: 7, meals: [...new Set([...d.set.meals, ...cur.map((m) => m.meal)])], timeWeek: d.set.timeWeek, timeWeekend: d.set.timeWeekend, ...(d.set.budget ? { budget: d.set.budget } : {}), seed, today, sides: d.set.sides, leftovers: d.set.leftovers }, days, new Set(ids)); }
+  const starts = [...new Set(ids.map((i) => monday(i.slice(0, 10))))]; for (const start of starts) { const days = week(start); const cur = d.plan.filter((m) => days.includes(m.date)); await generateWeek(db, d, { start, days: 7, meals: [...new Set([...d.set.meals, ...cur.map((m) => m.meal)])], timeWeek: d.set.timeWeek, timeWeekend: d.set.timeWeekend, ...(d.set.budget ? { budget: d.set.budget } : {}), seed, today, sides: d.set.sides, leftovers: d.set.leftovers, batch: false }, days, new Set(ids)); }
 }
 /** Ricalcola la lista dal menu, dalle scorte minime e dagli acquisti periodici. */
 export async function syncShop(db: AppDB, d: Data, from: string, to: string) {
@@ -85,7 +89,7 @@ export const prepDone = (db: AppDB, d: Data, prep: Prep, t: PrepTask, place: 'fr
     let rows = await db.stock.toArray(); const list: { id: string; qty: number }[] = []; let got = 0;
     for (const u of t.uses) { const a = allocate(rows.filter((s) => s.kind === 'crudo'), u.food, u.qty, today); for (const x of a.take) { const e = list.find((y) => y.id === x.id); if (e) e.qty += x.qty; else list.push(x); rows = rows.map((r) => (r.id === x.id ? { ...r, qty: r.qty - x.qty } : r)); } got = u.qty - a.left; }
     const raw = t.kind === 'taglio' || t.kind === 'cotto'; await take(db, list, raw ? 'correzione' : 'consumo', raw ? 'Meal prep' : t.title, undefined, `prep|${prep.id}|${t.id}`); const f = d.cat.get(t.food ?? ''); const r = d.recipes.get(t.recipe ?? '');
-    const s = build({ food: f, name: f?.name ?? (t.kind === 'base' ? `Sugo per ${r?.name ?? ''}` : r?.name ?? t.title), qty: raw ? Math.max(got, t.qty) : t.qty, unit: t.unit, place, kind: raw ? (t.kind as 'taglio') : t.kind === 'base' ? 'base' : 'avanzo', ...(t.recipe ? { recipe: t.recipe } : {}), dish: t.keep, prepared: today }); s.id = `prep|${prep.id}|${t.id}`; await add(db, [s], 'Meal prep', { kind: 'correzione' }); stockId = s.id;
+    const s = build({ food: f, name: f?.name ?? (t.kind === 'base' ? `Sugo per ${r?.name ?? ''}` : r?.name ?? t.title), qty: raw ? Math.max(got, t.qty) : t.qty, unit: t.unit, place, kind: raw ? (t.kind as 'taglio') : t.kind === 'base' ? 'base' : 'avanzo', ...(t.recipe ? { recipe: t.recipe } : {}), dish: t.keep, prepared: today }); s.id = `prep|${prep.id}|${t.id}`; if (t.kind === 'base' && r) s.base = baseKey(r); await add(db, [s], 'Meal prep', { kind: 'correzione' }); stockId = s.id;
   }
   const cur = (await db.preps.get(prep.id)) ?? prep; await put<Prep>(db, 'preps', { ...cur, tasks: cur.tasks.map((x) => (x.id === t.id ? { ...x, done: true, ...(stockId ? { stock: stockId } : {}) } : x)) });
 });

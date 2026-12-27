@@ -3,7 +3,8 @@ import type { Person, PlanMeal, PrepTask, Stock } from './db';
 import { addDays, diff, fmt } from './dates';
 import { allocate } from './inventory';
 import { KEEP, keepClass, months } from './storage';
-import { portionsOf } from './planner';
+import { toCook } from './planner';
+import { hasBase } from './match';
 import type { Recipe } from './recipes';
 import { qty as show } from './units';
 
@@ -20,7 +21,7 @@ export function planPrep(meals: PlanMeal[], recipes: Map<string, Recipe>, people
   const raw = new Map<string, PrepTask & { g: number }>(); const skipped: Skip[] = [];
   const near = meals.filter((m) => !m.out && !m.cooked && m.date >= day && diff(day, m.date) <= 7).sort((a, b) => a.date.localeCompare(b.date)); const name = (m: PlanMeal) => `${fmt(m.date, { weekday: 'long' })} a ${m.meal}`;
   for (const m of near) for (const id of m.dishes) {
-    const r = recipes.get(id); if (!r) continue; const p = portionsOf(people, m.eaters); const k = p / r.servings; const gap = diff(day, m.date); const where = `${r.name}, ${name(m)}`;
+    const r = recipes.get(id); if (!r) continue; const p = toCook(people, m); const k = p / r.servings; const gap = diff(day, m.date); const where = `${r.name}, ${name(m)}`;
     if (whole.includes(m.id + '|' + id) && r.whole) {
       const c = KEEP[r.whole] ?? KEEP.avanzi; const inFridge = gap <= c.fridge; const freeze = !inFridge && !!r.freezes && !!c.freezer;
       if (!inFridge && !freeze) { skipped.push({ recipe: r.name, meal: m.id, reason: `si conserva ${c.fridge === 1 ? '1 giorno' : c.fridge + ' giorni'}, il pasto è troppo lontano` }); continue; }
@@ -28,7 +29,7 @@ export function planPrep(meals: PlanMeal[], recipes: Map<string, Recipe>, people
       raw.set('intero|' + m.id + id, { id: 'intero|' + m.id + '|' + id, kind: 'intero', title: `Prepara ${r.name}`, recipe: id, qty: p, unit: 'porz', active: act, passive: r.minutes - act, order: 0, start: 0, box: BOX(Math.max(1, Math.ceil(p / 2)), 'con coperchio, meglio se bassi'), keep: r.whole, until: freeze ? months(day, c.freezer!) : addDays(day, c.fridge), ...(freeze ? { freeze } : {}), meals: [where], uses: r.ingredients.filter((i) => i.food !== 'acqua').map((i) => ({ food: i.food, qty: i.qty * k })), g: 0 }); continue;
     }
     const base = r.ingredients.filter((i) => i.ahead === 'base');
-    if (base.length && !stock.some((s) => s.kind === 'base' && s.recipe === id && s.qty >= p - 0.01)) {
+    if (base.length && !hasBase(r, stock, p)) {
       const c = KEEP.zuppa; const freeze = gap > c.fridge; const long = r.id === 'pasta-ragu'; const key = 'base|' + id; const e = raw.get(key);
       if (e) { e.qty += p; e.meals.push(where); e.uses = e.uses.map((u) => ({ food: u.food, qty: u.qty + (base.find((b) => b.food === u.food)?.qty ?? 0) * k })); if (freeze) { e.freeze = true; e.until = months(day, c.freezer!); } }
       else raw.set(key, { id: key, kind: 'base', title: `Prepara il sugo per ${r.name}`, recipe: id, qty: p, unit: 'porz', active: long ? 20 : 6, passive: long ? 70 : 15, order: 0, start: 0, box: BOX(1, 'da sugo'), keep: 'zuppa', until: freeze ? months(day, c.freezer!) : addDays(day, c.fridge), ...(freeze ? { freeze } : {}), meals: [where], uses: base.map((b) => ({ food: b.food, qty: b.qty * k })), g: 0 });
