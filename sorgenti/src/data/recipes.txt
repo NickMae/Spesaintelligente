@@ -1,0 +1,397 @@
+# Ricette originali scritte per l'app. Dosi per 4 persone.
+# = id | nome | tipo | minuti | difficoltà 1-3 | pasti (C colazione, P pranzo, D cena, S spuntino) | simbolo | attrezzatura | proprietà
+# proprietà: intero=classe (tutto il piatto si può preparare prima), gelo (si congela), uovocrudo
+# - ingredienti: id quantità; "?" facoltativo; "^" preparazione anticipabile: taglio, cotto, base
+= pasta-pomodoro | Pasta al pomodoro | primo | 25 | 1 | PD | 🍝 | pentola, padella |
+- pasta 320; passata 400 ^base; aglio 1 ^base; olio 30 ^base; basilico 8 ?; parmigiano 40 ?; sale 6
+1 Scalda l'olio in padella con l'aglio schiacciato, a fuoco basso, per 2 minuti.
+2 Aggiungi la passata e metà del sale. Cuoci 15 minuti a fuoco medio-basso, mescolando ogni tanto.
+3 Lessa la pasta in acqua bollente salata per il tempo indicato sulla confezione, meno un minuto.
+4 Togli l'aglio, scola la pasta e saltala nel sugo per un minuto.
+5 Completa con basilico spezzettato e parmigiano.
+= pasta-tonno | Pasta tonno e pomodorini | primo | 20 | 1 | PD | 🍝 | pentola, padella |
+- pasta 320; tonno 160; pomodorini 300; aglio 1; olio 25; capperi 15 ?; prezzemolo 5 ?; sale 5
+1 Metti a bollire l'acqua per la pasta.
+2 Dimezza i pomodorini e falli appassire in padella con olio e aglio per 8 minuti.
+3 Unisci il tonno sgocciolato e i capperi sciacquati, spegni subito.
+4 Scola la pasta al dente tenendo da parte un mestolo d'acqua e saltala nel condimento.
+5 Aggiungi l'acqua di cottura poco alla volta finché è cremosa e profuma con il prezzemolo.
+= pasta-zucchine | Pasta zucchine e parmigiano | primo | 25 | 1 | PD | 🍝 | pentola, padella |
+- pasta 320; zucchine 500 ^taglio; parmigiano 60; aglio 1; olio 30; basilico 5 ?; sale 5
+1 Taglia le zucchine a rondelle sottili e falle dorare con olio e aglio per 12 minuti.
+2 Schiacciane un terzo con la forchetta: serviranno a fare la crema.
+3 Lessa la pasta e scolala al dente, tenendo da parte una tazza d'acqua di cottura.
+4 Fuori dal fuoco unisci pasta, zucchine, parmigiano e poca acqua di cottura, mescolando fino a legare.
+= pasta-broccoli | Pasta e broccoli | primo | 30 | 1 | PD | 🍝 | pentola, padella |
+- pasta 320; broccoli 600 ^taglio; acciughe 20 ?; aglio 2; olio 35; pangrattato 30 ?; sale 6
+1 Dividi i broccoli in cimette e lessale 7 minuti nell'acqua che userai per la pasta.
+2 Prelevale con la schiumarola e cuoci la pasta nella stessa acqua.
+3 In padella scalda olio, aglio e acciughe finché si sciolgono, poi unisci i broccoli e schiacciali un po'.
+4 Tosta il pangrattato in un padellino con un filo d'olio.
+5 Salta la pasta con i broccoli e completa con il pangrattato croccante.
+= pasta-ceci | Pasta e ceci | piatto unico | 35 | 1 | PD | 🥣 | pentola |intero=zuppa
+- pastina 240; ceci 480; passata 100; cipolla 60 ^taglio; carote 80 ^taglio; rosmarino 2 ?; olio 30; sale 6; acqua 1000
+1 Trita cipolla e carota e falle ammorbidire nell'olio per 6 minuti.
+2 Unisci i ceci sgocciolati, la passata e il rosmarino e cuoci 5 minuti.
+3 Frulla un terzo dei ceci per dare corpo e rimettili in pentola con l'acqua calda.
+4 Porta a bollore, sala, aggiungi la pastina e cuoci mescolando spesso.
+5 Lascia riposare 5 minuti prima di servire.
+= pasta-fagioli | Pasta e fagioli | piatto unico | 40 | 1 | PD | 🥣 | pentola |intero=zuppa
+- pastina 220; fagioli 480; passata 120; cipolla 60 ^taglio; carote 80 ^taglio; sedano 50 ^taglio; olio 30; sale 6; acqua 1000
+1 Trita cipolla, carota e sedano e cuocili nell'olio per 8 minuti.
+2 Aggiungi fagioli sgocciolati e passata, cuoci 5 minuti.
+3 Versa l'acqua calda, fai sobbollire 15 minuti e frulla una parte dei fagioli.
+4 Cuoci la pastina nella zuppa, regola di sale e fai riposare 5 minuti.
+= pasta-ragu | Pasta al ragù | piatto unico | 100 | 2 | PD | 🍝 | pentola, casseruola |
+- pasta 320; macinato 300 ^base; passata 500 ^base; cipolla 60 ^base; carote 60 ^base; sedano 40 ^base; olio 25 ^base; vino-bianco 80 ? ^base; parmigiano 40 ?; sale 7
+1 Trita finemente cipolla, carota e sedano e falli appassire nell'olio per 8 minuti.
+2 Alza la fiamma, unisci la carne e rosolala bene sgranandola.
+3 Sfuma con il vino e lascialo evaporare del tutto.
+4 Aggiungi la passata, sala e cuoci coperto a fuoco minimo almeno 70 minuti, con poca acqua se asciuga.
+5 Lessa la pasta, scolala al dente e condiscila.
+= lasagne-verdure | Pasta al forno con verdure | piatto unico | 70 | 2 | PD | 🍝 | pentola, padella, forno, teglia |intero=avanzi, gelo
+- pasta 300; zucchine 300 ^taglio; melanzane 300 ^taglio; passata 400 ^base; mozzarella 250; parmigiano 50; olio 35; sale 6
+1 Taglia le verdure a cubetti e cuocile in padella con l'olio per 15 minuti.
+2 Unisci la passata, sala e cuoci altri 10 minuti.
+3 Lessa la pasta per metà del tempo indicato e scolala.
+4 Mescola pasta, sugo e mozzarella a cubetti ben sgocciolata, versa in teglia e copri di parmigiano.
+5 Inforna a 200 °C per 25 minuti, finché la superficie è dorata.
+= pasta-pesto | Pasta al pesto con fagiolini e patate | primo | 25 | 1 | PD | 🍝 | pentola |
+- pasta 300; pesto 120; patate 200 ^taglio; fagiolini 200 ^taglio; sale 6
+1 Sbuccia le patate e tagliale a cubetti piccoli, spunta i fagiolini.
+2 Mettili in acqua bollente salata e dopo 5 minuti aggiungi la pasta.
+3 Scola tutto insieme, tenendo una tazza d'acqua di cottura.
+4 Condisci fuori dal fuoco con il pesto allungato con poca acqua di cottura.
+= carbonara | Pasta alla carbonara | primo | 20 | 2 | PD | 🍝 | pentola, padella |uovocrudo
+- pasta 320; uova 4; pancetta 150; pecorino 70; pepe 2; sale 4
+1 Rosola la pancetta a listarelle in padella, senza olio, finché è croccante.
+2 Sbatti le uova con il pecorino e abbondante pepe.
+3 Lessa la pasta, scolala al dente e versala nella padella a fuoco spento.
+4 Unisci le uova e mescola in fretta con poca acqua di cottura, finché la crema vela la pasta.
+= pasta-ricotta-spinaci | Pasta ricotta e spinaci | primo | 20 | 1 | PD | 🍝 | pentola, padella |
+- pasta 320; ricotta 250; spinaci 300; parmigiano 40 ?; aglio 1; olio 20; noce-moscata 1 ?; sale 5
+1 Lava bene gli spinaci e falli appassire in padella con olio e aglio per 5 minuti.
+2 Lavora la ricotta con noce moscata e due cucchiai d'acqua di cottura della pasta.
+3 Lessa la pasta e scolala al dente.
+4 Mescola pasta, spinaci tritati grossolanamente e crema di ricotta. Completa con il parmigiano.
+= pasta-salmone | Pasta al salmone | primo | 20 | 1 | PD | 🍝 | pentola, padella |
+- pasta 320; salmone 250; panna 100 ?; porri 100; olio 20; prezzemolo 5 ?; sale 5
+1 Affetta sottile il porro e fallo stufare con olio e due cucchiai d'acqua per 8 minuti.
+2 Togli pelle e lische dal salmone, taglialo a cubetti e cuocilo nel porro per 5 minuti, finché è opaco anche al centro.
+3 Unisci la panna e scalda un minuto.
+4 Scola la pasta al dente, saltala nel condimento e completa con il prezzemolo.
+= pasta-melanzane | Pasta alla Norma | primo | 40 | 2 | PD | 🍝 | pentola, padella |
+- pasta 320; melanzane 500 ^taglio; passata 400 ^base; aglio 1 ^base; olio 50; ricotta 80 ?; basilico 8 ?; sale 6
+1 Taglia le melanzane a cubetti e rosolale nell'olio ben caldo per 15 minuti. Tienile da parte.
+2 Nella stessa padella cuoci la passata con l'aglio per 15 minuti.
+3 Unisci metà delle melanzane al sugo.
+4 Lessa la pasta, condiscila con il sugo e completa con le altre melanzane, ricotta a fiocchi e basilico.
+= gnocchi-sorrentina | Gnocchi alla sorrentina | piatto unico | 35 | 1 | PD | 🥔 | pentola, forno, teglia |
+- gnocchi 800; passata 500 ^base; mozzarella 250; parmigiano 40; olio 25 ^base; aglio 1 ^base; basilico 8 ?; sale 6
+1 Cuoci la passata con olio, aglio e sale per 15 minuti.
+2 Lessa gli gnocchi in acqua salata e scolali appena salgono a galla.
+3 Condiscili con il sugo e metà della mozzarella a cubetti, poi versali in teglia.
+4 Copri con altra mozzarella e parmigiano e inforna a 220 °C per 10 minuti.
+= risotto-zucca | Risotto alla zucca | primo | 40 | 2 | PD | 🍚 | casseruola |intero=riso
+- riso 320; zucca 500 ^taglio; cipolla 60 ^taglio; brodo 1000; burro 25; parmigiano 40; olio 15; sale 4
+1 Taglia la zucca a dadini e cuocila con cipolla tritata, olio e un mestolo di brodo per 12 minuti.
+2 Unisci il riso e tostalo 2 minuti.
+3 Aggiungi il brodo caldo un mestolo alla volta e cuoci 16-18 minuti, mescolando spesso.
+4 Spegni, unisci burro e parmigiano, copri e aspetta 2 minuti.
+= risotto-funghi | Risotto ai funghi | primo | 35 | 2 | PD | 🍚 | casseruola, padella |intero=riso
+- riso 320; funghi 400; cipolla 60 ^taglio; brodo 1000; vino-bianco 80 ?; burro 25; parmigiano 40; olio 20; prezzemolo 5 ?; sale 4
+1 Affetta i funghi e saltali a fuoco vivo con metà olio per 8 minuti.
+2 In casseruola fai appassire la cipolla con l'altro olio, tosta il riso e sfuma con il vino.
+3 Porta a cottura con il brodo caldo, un mestolo alla volta, per 16-18 minuti.
+4 A metà cottura unisci i funghi. Manteca con burro e parmigiano.
+= insalata-riso | Insalata di riso | piatto unico | 30 | 1 | PD | 🍚 | pentola, ciotola |intero=riso
+- riso 300 ^cotto; tonno 160; uova 2; mais 140 ?; piselli 120; olive 60 ?; pomodorini 200; olio 30; sale 5
+1 Lessa il riso con i piselli in acqua salata, scola e raffredda subito sotto acqua corrente fredda.
+2 Metti le uova in acqua, porta a bollore e cuoci 9 minuti. Raffreddale e sbucciale.
+3 Taglia i pomodorini e le uova a spicchi, sgocciola tonno, mais e olive.
+4 Mescola tutto con l'olio, regola di sale e tieni in frigorifero fino al momento di servire.
+= riso-pollo-curry | Riso e pollo al curry | piatto unico | 35 | 1 | PD | 🍛 | pentola, padella |
+- riso 300 ^cotto; petto-pollo 500 ^taglio; cipolla 100 ^taglio; yogurt 150; curry 10; olio 25; carote 150 ? ^taglio; sale 5
+1 Lessa il riso e scolalo.
+2 Cuoci cipolla e carote a dadini nell'olio per 8 minuti.
+3 Unisci il pollo a bocconcini e il curry, rosola e cuoci 10 minuti, finché l'interno non è più rosa.
+4 Spegni, aggiungi lo yogurt e mescola senza far bollire.
+5 Servi il pollo con la sua salsa accanto al riso.
+= riso-verdure-uovo | Riso saltato con verdure e uova | piatto unico | 25 | 1 | PD | 🍳 | pentola, padella |
+- riso 280 ^cotto; uova 4; zucchine 200 ^taglio; carote 150 ^taglio; piselli 150; olio 30; salsa-soia 20 ?; sale 3
+1 Lessa il riso, scolalo e allargalo su un vassoio.
+2 Salta carote, zucchine e piselli nell'olio per 8 minuti, devono restare croccanti.
+3 Sposta le verdure di lato, versa le uova sbattute e strapazzale finché sono ben rapprese.
+4 Aggiungi il riso e la salsa di soia e salta tutto a fuoco vivo per 3 minuti.
+= farro-verdure | Insalata di farro con verdure e feta | piatto unico | 35 | 1 | PD | 🥗 | pentola, padella |intero=avanzi
+- farro 280 ^cotto; zucchine 250 ^taglio; peperoni 200 ^taglio; feta 150; pomodorini 200; olio 30; basilico 5 ?; sale 4
+1 Lessa il farro in acqua salata per il tempo indicato sulla confezione, scola e raffredda subito.
+2 Cuoci in padella zucchine e peperoni a dadini con metà olio per 10 minuti.
+3 Unisci farro, verdure, pomodorini e feta sbriciolata.
+4 Condisci con l'olio rimasto e basilico.
+= couscous-ceci | Couscous con ceci e verdure | piatto unico | 25 | 1 | PD | 🍲 | padella, ciotola |intero=avanzi
+- couscous 280; ceci 300; zucchine 250 ^taglio; carote 150 ^taglio; peperoni 150 ? ^taglio; olio 35; limoni 0.5 ?; sale 5; acqua 300
+1 Cuoci le verdure a dadini con metà olio per 12 minuti, poi unisci i ceci sgocciolati.
+2 Versa l'acqua bollente salata sul couscous, copri 5 minuti e sgrana con la forchetta.
+3 Mescola couscous e verdure con l'olio rimasto e il succo di limone.
+= minestrone | Minestrone | piatto unico | 50 | 1 | PD | 🍲 | pentola |intero=zuppa, gelo
+- patate 250 ^taglio; carote 150 ^taglio; zucchine 200 ^taglio; cannellini 240; cipolla 80 ^taglio; sedano 60 ^taglio; verza 200 ? ^taglio; passata 100; olio 30; parmigiano 30 ?; sale 7; acqua 1200
+1 Taglia tutte le verdure a cubetti simili.
+2 Fai appassire cipolla, sedano e carote nell'olio per 6 minuti.
+3 Aggiungi le altre verdure, la passata e l'acqua. Sala e cuoci coperto 30 minuti.
+4 Unisci i fagioli sgocciolati e cuoci ancora 10 minuti. Servi con il parmigiano.
+= zuppa-lenticchie | Zuppa di lenticchie | piatto unico | 45 | 1 | PD | 🍲 | pentola |intero=zuppa, gelo
+- lenticchie 280; carote 120 ^taglio; sedano 60 ^taglio; cipolla 80 ^taglio; passata 150; olio 30; pane 200 ?; sale 7; acqua 1200
+1 Sciacqua le lenticchie e controlla che non ci siano sassolini.
+2 Trita le verdure e cuocile nell'olio per 7 minuti.
+3 Unisci lenticchie, passata e acqua. Cuoci coperto 30-35 minuti, finché sono morbide.
+4 Sala a fine cottura e servi con il pane tostato.
+= vellutata-zucca | Vellutata di zucca e patate | primo | 35 | 1 | D | 🎃 | pentola, frullatore |intero=zuppa, gelo
+- zucca 800 ^taglio; patate 250 ^taglio; cipolla 80 ^taglio; olio 30; pane 160 ?; sale 6; acqua 800
+1 Taglia zucca, patate e cipolla a pezzi.
+2 Rosolale 5 minuti nell'olio, copri con l'acqua e cuoci 20 minuti.
+3 Frulla fino a ottenere una crema e regola di sale.
+4 Servi con crostini di pane tostati.
+= polenta-funghi | Polenta con funghi e fontina | piatto unico | 50 | 1 | PD | 🌽 | pentola, padella |
+- polenta 320; funghi 500; fontina 150; aglio 1; olio 25; prezzemolo 5 ?; sale 8; acqua 1300
+1 Porta a bollore l'acqua salata, versa la farina a pioggia mescolando e cuoci il tempo indicato sulla confezione.
+2 Affetta i funghi e saltali con olio e aglio a fuoco vivo per 10 minuti.
+3 Mescola la fontina a dadini nella polenta calda.
+4 Servi la polenta con sopra i funghi e il prezzemolo.
+= pizza-margherita | Pizza margherita in teglia | piatto unico | 35 | 2 | PD | 🍕 | forno, teglia |
+- base-pizza 700; passata 300; mozzarella 300; olio 25; basilico 5 ?; origano 1 ?; sale 4
+1 Accendi il forno alla massima temperatura, almeno 220 °C.
+2 Stendi l'impasto in una teglia unta e lascialo riposare 10 minuti.
+3 Condisci la passata con olio, sale e origano, spalmala e inforna 10 minuti.
+4 Aggiungi la mozzarella ben sgocciolata e cuoci ancora 8-10 minuti.
+= pollo-limone | Petto di pollo al limone | secondo | 20 | 1 | PD | 🍋 | padella |
+- petto-pollo 600; limoni 1; farina 30; olio 25; prezzemolo 5 ?; sale 5
+1 Infarina leggermente le fettine di pollo.
+2 Rosolale nell'olio 3-4 minuti per lato.
+3 Sala, versa il succo di limone e mezzo bicchiere d'acqua e cuoci altri 5 minuti.
+4 Controlla che il centro non sia più rosa, poi servi con la salsa addensata e il prezzemolo.
+= pollo-patate | Pollo al forno con patate | secondo | 65 | 1 | PD | 🍗 | forno, teglia |intero=avanzi
+- cosce-pollo 1000; patate 800 ^taglio; rosmarino 3; aglio 2; olio 40; sale 8
+1 Accendi il forno a 200 °C.
+2 Taglia le patate a spicchi e condiscile con metà olio, sale e rosmarino.
+3 Disponi il pollo in teglia con le patate, l'aglio e l'olio rimasto. Sala.
+4 Cuoci 50 minuti girando a metà. Il succo della carne deve essere trasparente, 74 °C al centro.
+= pollo-peperoni | Pollo con peperoni | secondo | 40 | 1 | PD | 🫑 | casseruola |intero=avanzi, gelo
+- petto-pollo 600 ^taglio; peperoni 600 ^taglio; cipolla 100 ^taglio; passata 150; olio 30; sale 6
+1 Rosola il pollo a bocconi nell'olio per 6 minuti e tienilo da parte.
+2 Nello stesso fondo cuoci cipolla e peperoni a listarelle per 12 minuti.
+3 Aggiungi passata, sale e pollo e cuoci coperto 12 minuti.
+= polpette-sugo | Polpette al sugo | secondo | 50 | 2 | PD | 🍝 | casseruola, ciotola |intero=avanzi, gelo
+- macinato 500; uova 1; pangrattato 60; parmigiano 40; latte 60; passata 500 ^base; aglio 1 ^base; olio 25 ^base; sale 7
+1 Impasta carne, uovo, pangrattato, parmigiano, latte e metà del sale.
+2 Forma polpette grandi come una noce.
+3 Scalda olio e aglio, unisci la passata e il sale rimasto e porta a bollore.
+4 Immergi le polpette e cuoci coperto a fuoco basso 25 minuti, finché sono cotte al centro.
+= polpette-tacchino | Polpettine di tacchino e zucchine | secondo | 35 | 2 | PD | 🧆 | forno, teglia, ciotola |intero=avanzi, gelo
+- tacchino 450; zucchine 250; uova 1; pangrattato 60; parmigiano 40; olio 25; sale 5
+1 Trita finemente il tacchino, oppure fattelo macinare.
+2 Grattugia le zucchine e strizzale bene.
+3 Impasta tutto con uovo, pangrattato, parmigiano e sale e forma le polpettine.
+4 Disponile in teglia, ungile con l'olio e cuoci a 200 °C per 20 minuti, girandole a metà.
+= scaloppine | Scaloppine al vino bianco | secondo | 20 | 1 | PD | 🥩 | padella |
+- manzo 500; farina 30; vino-bianco 120; burro 20; olio 15; sale 5
+1 Batti leggermente le fettine e infarinale.
+2 Rosolale in olio e burro 2 minuti per lato, poi salale.
+3 Versa il vino e lascialo evaporare finché resta una salsa lucida.
+= spezzatino-patate | Spezzatino con patate e piselli | piatto unico | 110 | 2 | PD | 🍲 | casseruola |intero=avanzi, gelo
+- spezzatino 600; patate 600 ^taglio; piselli 200; cipolla 80 ^taglio; carote 100 ^taglio; passata 200; olio 30; sale 7; acqua 500
+1 Rosola bene la carne nell'olio, poca alla volta.
+2 Aggiungi cipolla e carote tritate e cuoci 5 minuti.
+3 Unisci passata e acqua calda, copri e cuoci a fuoco basso 60 minuti.
+4 Aggiungi le patate a pezzi e, dopo 15 minuti, i piselli. Cuoci altri 15 minuti e sala.
+= lonza-mele | Lonza di maiale alle mele | secondo | 35 | 2 | PD | 🍎 | padella |
+- lonza 600; mele 2; cipolla 80; vino-bianco 80 ?; olio 25; salvia 2 ?; sale 5
+1 Rosola le fette di lonza nell'olio 2 minuti per lato e tienile da parte.
+2 Nello stesso fondo cuoci cipolla e mele a spicchi per 8 minuti.
+3 Sfuma con il vino, rimetti la carne con la salvia, copri e cuoci 10 minuti.
+4 La lonza deve essere cotta al centro ma ancora morbida.
+= salsiccia-fagioli | Salsiccia e fagioli | secondo | 45 | 1 | PD | 🌭 | casseruola |intero=avanzi, gelo
+- salsiccia 450; cannellini 480; passata 300; cipolla 80 ^taglio; olio 15; salvia 2 ?; sale 3
+1 Rosola la salsiccia a pezzi finché perde il grasso, poi eliminane una parte.
+2 Unisci cipolla e salvia e cuoci 5 minuti.
+3 Aggiungi passata e fagioli sgocciolati e cuoci coperto 25 minuti.
+= hamburger-casa | Hamburger con insalata | piatto unico | 20 | 1 | PD | 🍔 | padella |
+- macinato 500; pane 320; insalata 100; pomodori 150; fontina 80 ?; olio 10; sale 5
+1 Forma quattro hamburger alti un centimetro e mezzo.
+2 Cuocili in padella ben calda con l'olio 5 minuti per lato, fino al centro: la carne macinata va mangiata ben cotta.
+3 Aggiungi la fontina nell'ultimo minuto.
+4 Scalda il pane e componi con insalata e pomodoro a fette.
+= merluzzo-pomodorini | Merluzzo con pomodorini e olive | secondo | 25 | 1 | PD | 🐟 | padella |
+- merluzzo 600; pomodorini 350; olive 60 ?; capperi 10 ?; aglio 1; olio 30; prezzemolo 5 ?; sale 4
+1 Se il pesce è surgelato, scongelalo in frigorifero dalla sera prima.
+2 Scalda olio e aglio, aggiungi i pomodorini tagliati a metà e cuoci 8 minuti.
+3 Unisci olive, capperi e filetti di pesce, copri e cuoci 8-10 minuti.
+4 È pronto quando si sfalda facilmente con la forchetta. Completa con il prezzemolo.
+= salmone-forno | Salmone al forno con zucchine | secondo | 30 | 1 | PD | 🐟 | forno, teglia |
+- salmone 600; zucchine 500 ^taglio; limoni 1; olio 25; pangrattato 25 ?; sale 5
+1 Accendi il forno a 190 °C.
+2 Condisci le zucchine a bastoncini con metà olio e sale e infornale 10 minuti.
+3 Appoggia sopra i filetti con il pangrattato e l'olio rimasto.
+4 Cuoci 12-15 minuti, finché il salmone è opaco e si sfalda. Servi con il limone.
+= orata-patate | Orata al forno con patate | piatto unico | 45 | 2 | D | 🐟 | forno, teglia |
+- orata 600; patate 700 ^taglio; pomodorini 200; olio 35; prezzemolo 5 ?; sale 6
+1 Affetta sottili le patate, condiscile con olio e sale e cuocile in teglia a 200 °C per 25 minuti.
+2 Aggiungi i pomodorini e i filetti di pesce controllando che non ci siano lische.
+3 Cuoci altri 12 minuti e completa con il prezzemolo.
+= gamberi-zucchine | Gamberi e zucchine con riso | piatto unico | 30 | 1 | PD | 🍤 | pentola, padella |
+- gamberi 450; zucchine 400 ^taglio; riso 280 ^cotto; aglio 1; olio 30; limoni 0.5 ?; sale 5
+1 Lessa il riso e scolalo.
+2 Salta le zucchine a rondelle con olio e aglio per 10 minuti.
+3 Unisci i gamberi e cuoci 4-5 minuti, finché sono rosa e opachi fino al centro.
+4 Condisci con succo di limone e servi con il riso.
+= cozze-ceci | Zuppa di cozze e ceci | secondo | 30 | 2 | D | 🦪 | casseruola |
+- cozze 400; ceci 400; passata 200; aglio 1; olio 30; pane 200 ?; prezzemolo 5 ?; sale 2
+1 Scalda olio e aglio, aggiungi passata e ceci sgocciolati e cuoci 12 minuti.
+2 Unisci le cozze già pulite e cuoci a fuoco vivo 5 minuti. Butta quelle con il guscio rimasto chiuso.
+3 Assaggia prima di salare, completa con prezzemolo e pane tostato.
+= calamari-piselli | Calamari in umido con piselli | secondo | 45 | 2 | PD | 🦑 | casseruola |
+- calamari 600; piselli 350; passata 250; cipolla 60 ^taglio; olio 30; sale 5
+1 Se i calamari sono surgelati, scongelali in frigorifero.
+2 Fai appassire la cipolla nell'olio, unisci i calamari ad anelli e cuoci 5 minuti.
+3 Aggiungi la passata e cuoci coperto 20 minuti.
+4 Unisci i piselli e cuoci altri 10 minuti. Regola di sale.
+= insalata-tonno-fagioli | Insalata di tonno e fagioli | piatto unico | 10 | 1 | PD | 🥗 | ciotola |
+- tonno 240; cannellini 480; cipolla 60 ?; pomodorini 250; olio 25; aceto 10 ?; pane 200 ?; sale 2
+1 Sciacqua e sgocciola i fagioli.
+2 Affetta sottile la cipolla e taglia i pomodorini.
+3 Mescola tutto con il tonno sgocciolato, olio e aceto. Servi con il pane.
+= frittata-zucchine | Frittata di zucchine | secondo | 25 | 1 | PD | 🍳 | padella |intero=avanzi
+- uova 6; zucchine 400 ^taglio; parmigiano 40; cipolla 50 ? ^taglio; olio 25; sale 4
+1 Cuoci zucchine e cipolla affettate nell'olio per 10 minuti.
+2 Sbatti le uova con parmigiano e sale e versale sulle verdure.
+3 Copri e cuoci a fuoco basso 7 minuti, gira con un coperchio e cuoci altri 3 minuti.
+4 Deve essere rappresa anche al centro.
+= frittata-forno-spinaci | Frittata al forno con spinaci e ricotta | secondo | 40 | 1 | PD | 🍳 | forno, teglia, padella |intero=avanzi
+- uova 6; spinaci-surgelati 400; ricotta 200; parmigiano 40; olio 15; sale 4
+1 Cuoci gli spinaci in padella finché l'acqua è evaporata.
+2 Sbatti le uova con ricotta, parmigiano e sale, poi unisci gli spinaci.
+3 Versa in una teglia rivestita e unta e cuoci a 180 °C per 25 minuti, finché il centro è sodo.
+= uova-pomodoro | Uova al pomodoro | secondo | 20 | 1 | PD | 🍅 | padella |
+- uova 8; passata 500 ^base; aglio 1 ^base; olio 25 ^base; pane 240 ?; basilico 5 ?; sale 5
+1 Cuoci la passata con olio, aglio e sale per 10 minuti.
+2 Rompi le uova nel sugo, copri e cuoci 6-7 minuti, finché albume e tuorlo sono rappresi.
+3 Servi con basilico e pane tostato.
+= torta-salata | Torta salata prosciutto e zucchine | piatto unico | 55 | 1 | PD | 🥧 | forno, teglia, padella |intero=avanzi, gelo
+- pasta-sfoglia 230; zucchine 400 ^taglio; prosciutto-cotto 120; uova 3; ricotta 200; parmigiano 40; olio 15; sale 3
+1 Cuoci le zucchine a rondelle nell'olio per 10 minuti e lasciale intiepidire.
+2 Mescola uova, ricotta, parmigiano e sale, poi unisci zucchine e prosciutto a pezzetti.
+3 Fodera una teglia con la sfoglia, bucherella il fondo e versa il ripieno.
+4 Cuoci a 190 °C per 35 minuti, finché è dorata e il centro è fermo.
+= parmigiana | Parmigiana di melanzane al forno | piatto unico | 80 | 2 | PD | 🍆 | forno, teglia, padella |intero=avanzi, gelo
+- melanzane 1000 ^taglio; passata 600 ^base; mozzarella 300; parmigiano 70; olio 50; basilico 8 ?; sale 7
+1 Affetta le melanzane, ungile con metà olio e cuocile in forno a 200 °C per 25 minuti.
+2 Cuoci la passata con l'olio rimasto e il sale per 15 minuti.
+3 Alterna in teglia sugo, melanzane, mozzarella sgocciolata e parmigiano.
+4 Inforna a 190 °C per 30 minuti e fai riposare 15 minuti.
+= piadina-cotto | Piadina cotto e mozzarella | piatto unico | 10 | 1 | PD | 🫓 | padella |
+- piadina 4; prosciutto-cotto 200; mozzarella 250; insalata 80; pomodori 150 ?
+1 Scalda la piadina in padella un minuto per lato.
+2 Farciscila con prosciutto e mozzarella ben sgocciolata, piegala e scaldala altri 2 minuti.
+3 Aggiungi insalata e pomodoro a crudo.
+= ceci-spinaci | Ceci e spinaci in padella | secondo | 20 | 1 | PD | 🫘 | padella |intero=avanzi
+- ceci 480; spinaci-surgelati 450; pomodorini 200 ?; aglio 1; olio 30; paprika 3 ?; pane 200 ?; sale 4
+1 Scalda olio e aglio, unisci gli spinaci e cuoci finché l'acqua è evaporata.
+2 Aggiungi ceci sgocciolati, pomodorini e paprika e cuoci 8 minuti.
+3 Regola di sale e servi con il pane.
+= burger-lenticchie | Burger di lenticchie | secondo | 50 | 2 | PD | 🧆 | pentola, forno, teglia |intero=avanzi, gelo
+- lenticchie 240 ^cotto; carote 120; cipolla 60; pangrattato 70; uova 1; olio 25; paprika 3 ?; sale 5
+1 Lessa le lenticchie 25-30 minuti, scolale e lasciale asciugare.
+2 Frullane due terzi con carota e cipolla.
+3 Unisci le altre lenticchie, uovo, pangrattato, paprika e sale e forma i burger.
+4 Ungili e cuocili in forno a 200 °C per 20 minuti, girandoli a metà.
+= tofu-verdure | Tofu saltato con verdure e riso | piatto unico | 30 | 1 | PD | 🍚 | pentola, padella |
+- tofu 400; broccoli 400 ^taglio; carote 200 ^taglio; riso 280 ^cotto; salsa-soia 40; olio 30; sale 2
+1 Lessa il riso e scolalo.
+2 Rosola il tofu a cubetti ben asciugato in metà olio finché è dorato e tienilo da parte.
+3 Salta carote e cimette di broccoli con l'altro olio e qualche cucchiaio d'acqua per 10 minuti.
+4 Unisci tofu e salsa di soia, scalda 2 minuti e servi con il riso.
+= insalata-mista | Insalata mista | contorno | 10 | 1 | PD | 🥗 | ciotola |
+- insalata 200; pomodori 200; carote 80 ?; cetrioli 100 ?; olio 20; aceto 8 ?; sale 2
+1 Lava e asciuga bene l'insalata.
+2 Taglia le altre verdure.
+3 Condisci solo al momento di servire.
+= zucchine-trifolate | Zucchine trifolate | contorno | 20 | 1 | PD | 🥒 | padella |intero=verdura
+- zucchine 700 ^taglio; aglio 1; olio 25; prezzemolo 5 ?; sale 4
+1 Taglia le zucchine a rondelle.
+2 Saltale con olio e aglio a fuoco vivo per 12 minuti.
+3 Sala a fine cottura e aggiungi il prezzemolo.
+= carote-forno | Carote al forno | contorno | 35 | 1 | PD | 🥕 | forno, teglia |intero=verdura
+- carote 700 ^taglio; olio 25; rosmarino 2 ?; sale 4
+1 Taglia le carote a bastoncini dello stesso spessore.
+2 Condiscile con olio, sale e rosmarino.
+3 Cuocile a 200 °C per 25-30 minuti, finché sono tenere e dorate ai bordi.
+= broccoli-limone | Broccoli al limone | contorno | 15 | 1 | PD | 🥦 | pentola |intero=verdura
+- broccoli 700 ^taglio; limoni 0.5; olio 25; sale 4
+1 Dividi i broccoli in cimette e cuocili in acqua salata o al vapore per 7 minuti.
+2 Condiscili con olio e succo di limone.
+= spinaci-parmigiano | Spinaci al parmigiano | contorno | 15 | 1 | PD | 🥬 | padella |intero=verdura
+- spinaci-surgelati 600; parmigiano 40; burro 15; sale 3
+1 Cuoci gli spinaci in padella coperti per 8 minuti, poi fai evaporare l'acqua.
+2 Aggiungi burro, sale e parmigiano e mescola.
+= fagiolini-pomodoro | Fagiolini al pomodoro | contorno | 35 | 1 | PD | 🫛 | casseruola |intero=verdura
+- fagiolini 600 ^taglio; passata 250; aglio 1; olio 25; sale 4
+1 Spunta i fagiolini e sbollentali 8 minuti.
+2 Scalda olio e aglio, unisci passata e fagiolini e cuoci coperto 15 minuti.
+= patate-forno | Patate al forno | contorno | 50 | 1 | PD | 🥔 | forno, teglia |
+- patate 900 ^taglio; olio 35; rosmarino 3 ?; sale 6
+1 Taglia le patate a cubetti, sciacquale e asciugale bene.
+2 Condiscile con olio, sale e rosmarino in una teglia larga, senza sovrapporle.
+3 Cuoci a 210 °C per 40 minuti, mescolando due volte.
+= finocchi-gratinati | Finocchi gratinati | contorno | 40 | 1 | PD | 🥬 | pentola, forno, teglia |intero=verdura
+- finocchi 800 ^taglio; parmigiano 40; pangrattato 25; olio 20; sale 4
+1 Taglia i finocchi a spicchi e sbollentali 8 minuti.
+2 Disponili in teglia con olio, parmigiano e pangrattato.
+3 Gratina a 200 °C per 20 minuti.
+= yogurt-avena-frutta | Yogurt con avena e banana | colazione | 5 | 1 | CS | 🥣 | ciotola |
+- yogurt 500; avena 120; banane 2; miele 20 ?; noci 40 ?
+1 Dividi lo yogurt in quattro ciotole.
+2 Aggiungi avena e banana a rondelle, completa con miele e noci.
+= porridge-mela | Porridge alla mela e cannella | colazione | 12 | 1 | C | 🥣 | pentolino |
+- avena 180; latte 700; mele 2; cannella 2 ?; miele 20 ?
+1 Cuoci avena, latte e mele a dadini a fuoco basso per 8 minuti, mescolando.
+2 Profuma con la cannella e servi con il miele.
+= latte-biscotti | Latte e biscotti con frutta | colazione | 5 | 1 | C | 🍪 | nessuna |
+- latte 800; biscotti 160; mele 4
+1 Scalda il latte se lo preferisci caldo.
+2 Servi con i biscotti e un frutto a testa.
+= pane-marmellata | Pane, burro e marmellata | colazione | 5 | 1 | CS | 🍞 | tostapane |
+- pane 240; burro 40 ?; marmellata 100; latte 800 ?
+1 Tosta leggermente il pane.
+2 Spalma burro e marmellata e servi con il latte.
+= fette-ricotta-miele | Fette biscottate, ricotta e frutta | colazione | 5 | 1 | CS | 🍓 | nessuna |
+- fette-biscottate 120; ricotta 200; miele 20 ?; mele 2
+1 Spalma la ricotta sulle fette biscottate.
+2 Completa con fettine di mela e miele.
+= cereali-latte | Latte e cereali | colazione | 3 | 1 | C | 🥣 | nessuna |
+- latte 800; cornflakes 160; banane 2 ?
+1 Versa il latte sui cereali e aggiungi la banana a rondelle.
+= pancake-banana | Pancake alla banana | colazione | 20 | 1 | CS | 🥞 | padella, ciotola |
+- banane 2; uova 2; farina 150; latte 180; lievito-dolci 8; olio-semi 10; miele 30 ?
+1 Schiaccia le banane e mescolale con uova e latte.
+2 Unisci farina e lievito e lavora quanto basta per togliere i grumi.
+3 Versa un mestolino per volta nella padella appena unta e cuoci 2 minuti per lato, fino al centro.
+4 Servi con il miele.
+= pane-pomodoro-uovo | Pane tostato con uova strapazzate | colazione | 10 | 1 | CD | 🍳 | padella, tostapane |
+- pane 240; uova 6; pomodorini 150 ?; olio 15; sale 3
+1 Tosta il pane.
+2 Sbatti le uova con il sale e cuocile nell'olio a fuoco basso, mescolando finché sono rapprese.
+3 Servile sul pane con i pomodorini.
+= frutta-frutta-secca | Frutta e frutta secca | spuntino | 3 | 1 | S | 🍎 | nessuna |
+- mele 4; mandorle 80
+1 Lava la frutta e servila con le mandorle.
+= yogurt-frutta | Yogurt e frutta | spuntino | 3 | 1 | CS | 🫐 | nessuna |
+- yogurt 500; kiwi 4
+1 Taglia la frutta a pezzi e mescolala allo yogurt.
+= bruschetta | Bruschetta al pomodoro | spuntino | 10 | 1 | S | 🍅 | tostapane |
+- pane 240; pomodori 300; olio 25; basilico 5 ?; sale 2
+1 Taglia i pomodori a cubetti e condiscili con olio, sale e basilico.
+2 Tosta il pane e coprilo con i pomodori al momento di servire.
+= hummus-carote | Hummus e bastoncini di carota | spuntino | 10 | 1 | S | 🥕 | frullatore |intero=avanzi
+- ceci 300; carote 400 ^taglio; limoni 0.5; olio 30; aglio 0.5 ?; sale 3
+1 Frulla i ceci sgocciolati con succo di limone, olio, aglio, sale e poca acqua.
+2 Servi la crema con le carote a bastoncini.

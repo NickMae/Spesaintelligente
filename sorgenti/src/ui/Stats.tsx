@@ -1,0 +1,19 @@
+import { useState } from 'react';
+import type { Food } from '../core/catalog';
+import { addDays, fmt } from '../core/dates';
+import { adherence, advice, frequent, history, name, spending, wasted } from '../core/stats';
+import { euro, qty } from '../core/units';
+import { Curve, Meter, PickFood, Top, type View } from './kit';
+
+export function Stats(v: View) {
+  const { d, today } = v; const s = spending(d); const months = s.months.slice(-6); const max = Math.max(1, ...months.map((m) => m.cents)); const now = s.months.find((m) => m.m === today.slice(0, 7))?.cents ?? 0; const w = wasted(d, addDays(today, -90)); const freq = frequent(d).slice(0, 6); const [f, setF] = useState<Food | undefined>(freq.map((x) => d.cat.get(x.food)).find((x) => x && history(d, x.id).length > 1)); const h = f ? history(d, f.id) : []; const tips = advice(d, today); const ad = adherence(d, addDays(today, -30), today); const top = s.byStore[0]?.cents ?? 1; const out = d.plan.filter((m) => m.out && m.date >= addDays(today, -30) && m.date <= today).length;
+  return <><Top v={v} title="Spesa e sprechi" />
+    <section className="hero"><span className="pic" aria-hidden="true">🧾</span><span className="eyebrow">{fmt(today, { month: 'long' })}</span><h2>{now ? euro(now) : 'Ancora nessuna spesa'}</h2><small>{now ? `${euro(Math.round(now / d.people.length))} a persona` : 'Importa uno scontrino per iniziare'}</small></section>
+    {months.length > 1 && <section className="card"><h3>Ultimi mesi</h3><div className="bars">{months.map((m) => <div key={m.m} className={m.m === today.slice(0, 7) ? 'on' : ''}>{Math.round(m.cents / 100)} €<i style={{ height: `${(m.cents / max) * 72}%` }} />{fmt(m.m + '-01', { month: 'short' })}</div>)}</div></section>}
+    {tips.length > 0 && <section className="card leaf"><h3>Per spendere meno</h3>{tips.map((t) => <p key={t}>{t}</p>)}</section>}
+    {s.byStore.length > 0 && <section className="card"><h3>Dove spendete</h3>{s.byStore.map((x) => <div key={x.store}><div className="top" style={{ minHeight: 30 }}><span>{name(d, x.store)}</span><strong>{euro(x.cents)}</strong></div><Meter v={x.cents} max={top} /><small>{x.n} {x.n === 1 ? 'scontrino' : 'scontrini'}, in media {euro(Math.round(x.cents / x.n))}</small></div>)}</section>}
+    <section className="card"><h3>Andamento di un prezzo</h3><PickFood d={d} label={f ? `Ora: ${f.name}. Cambia` : 'Scegli un prodotto'} onPick={setF} />{f && (h.length > 1 ? <><Curve pts={h} fmt={(x) => euro(x)} /><small>{euro(h.at(-1)!.v)} al {h[0].unit}, l'ultima volta da {name(d, h.at(-1)!.store)}</small></> : <small>{h.length ? `Un solo prezzo: ${euro(h[0].v)} al ${h[0].unit}.` : 'Nessun prezzo pagato per questo prodotto.'}</small>)}</section>
+    <section className="card"><h3>Buttato negli ultimi 3 mesi</h3>{w.count ? <><p>{w.count} {w.count === 1 ? 'volta' : 'volte'}{w.cents ? `, circa ${euro(w.cents)}` : ''}. {w.expired ? `${w.expired} perché scaduti.` : ''}</p>{w.list.slice(0, 5).map((x) => <div className="top" key={x.name + x.unit} style={{ minHeight: 34 }}><span>{x.name}</span><span className="mute">{qty(x.qty, x.unit)}{x.cents ? `, ${euro(x.cents)}` : ''}</span></div>)}{w.list.some((x) => x.unknown) && <small>Il valore conta solo i prodotti con un prezzo noto.</small>}</> : <p>Niente. Quando butti qualcosa, segnalo dalla sua scheda in Dispensa.</p>}</section>
+    {freq.length > 0 && <section className="card"><h3>Comprati più spesso</h3>{freq.map((x) => <div className="top" key={x.food} style={{ minHeight: 34 }}><span>{d.cat.get(x.food)?.icon} {x.name}</span><span className="mute">{x.n} {x.n === 1 ? 'volta' : 'volte'}</span></div>)}</section>}
+    <section className="card"><h3>Ultimi 30 giorni a tavola</h3><p>{ad.kept} pasti come da menu, {ad.changed} diversi, {ad.none} non registrati, {out} fuori casa.</p></section></>;
+}
