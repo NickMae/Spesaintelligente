@@ -13,7 +13,6 @@ import { perPortion, recipeItem, target } from '../src/core/nutrition';
 import { optimize, quote, recipeCost } from '../src/core/prices';
 import { guess, pack, scan } from '../src/core/text';
 import { duplicate, fingerprint, fixGrams, parseReceipt } from '../src/core/receipt';
-import { readOffers } from '../src/core/flyer';
 import { planPrep } from '../src/core/prep';
 import { collect, createBackup, merge, open as openBackup, plain, restore } from '../src/core/backup';
 import { calendar } from '../src/core/ics';
@@ -99,7 +98,7 @@ describe('testo e scontrini', () => {
   it('legge righe, sconti, pesi, totale e data', () => { const r = parseReceipt(T.replace('LATTE PS UHT 1L 4% 1,19', 'LATTE PS UHT 1L 4% 2,38'), cat, undefined, D); expect([r.store, r.date, r.total, r.discount]).toEqual(['Esselunga', '2026-12-20', 884, 80]); const g = (f: string) => r.lines.find((l) => l.food === f)!; expect([g('pasta').cents, g('pasta').qty]).toEqual([99, 500]); expect(g('latte').qty).toBe(2000); expect([g('mozzarella').cents, g('mozzarella').discount, g('mozzarella').qty]).toEqual([279, 80, 375]); expect(g('zucchine').qty).toBe(745); expect(g('uova').qty).toBe(6); expect(r.lines.find((l) => /SACCH/.test(l.text))!.skip).toBe(true); expect(r.sum).toBe(884); });
   it('corregge la G letta come 6', () => { expect(['TONNO 2406', 'MOZZ 3X1256G', 'PASTA 500G', 'UOVA X6', 'VINO 2016', 'YOG 156G'].map(fixGrams)).toEqual(['TONNO 240G', 'MOZZ 3X125G', 'PASTA 500G', 'UOVA X6', 'VINO 2016', 'YOG 156G']); });
   it('riconosce lo stesso scontrino', () => { const a = parseReceipt(T, cat, undefined, D); const o = { id: '1', upd: 1, hash: fingerprint(a), store: 'x', date: a.date, total: a.total, discount: 0, lines: a.lines }; expect(duplicate(parseReceipt(T.replace('PENNE', 'PENME'), cat, undefined, D), [o])?.id).toBe('1'); });
-  it('etichette in una foto e offerte in un volantino', () => { expect(scan('GRANAROLO\nMOZZARELLA\nqwe\nPARMIGIANO REGGIANO\nxxii', cat).map((x) => x.food.id).sort()).toEqual(['mozzarella', 'parmigiano']); const w = (t: string, x: number, y: number, h = 10) => ({ t, x, y, w: t.length * 6, h }); const o = readOffers([w('Mozzarella', 10, 10), w('3x125 g', 10, 24), w('1,99 €', 12, 44, 20), w('al kg 5,31', 12, 70), w('Petto di pollo', 300, 10), w('al kg 7,90', 300, 34, 18)], cat); const m = o.find((x) => x.food!.id === 'mozzarella')!, c = o.find((x) => x.food!.id === 'petto-pollo')!; expect([m.cents, m.qty, m.perUnit]).toEqual([199, 375, false]); expect([c.cents, c.qty, c.perUnit]).toEqual([790, 1000, true]); });
+  it('etichette in una foto', () => { expect(scan('GRANAROLO\nMOZZARELLA\nqwe\nPARMIGIANO REGGIANO\nxxii', cat).map((x) => x.food.id).sort()).toEqual(['mozzarella', 'parmigiano']); });
 });
 describe('meal prep', () => {
   const people = [person('A'), person('B')]; const map = new Map(BOOK.map((r) => [r.id, r]));

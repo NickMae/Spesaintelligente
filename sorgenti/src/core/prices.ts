@@ -23,8 +23,8 @@ export function quote(prices: Price[], food: string, store: string, day: string)
 export function lastPrice(prices: Price[], food: string, day: string): number | null { const l = prices.filter((p) => p.food === food && p.cents > 0 && p.qty > 0 && p.date <= day && (!p.promo || p.source === 'scontrino')).sort((a, b) => b.date.localeCompare(a.date) || b.upd - a.upd); return l[0] ? unitCents(l[0]) : null; }
 export function recipeCost(r: Recipe, portions: number, prices: Price[], cat: Catalog, day: string) {
   let cents = 0; const missing: string[] = []; let known = 0;
-  for (const i of r.ingredients) { if (i.food === 'acqua' || i.food === 'sale') continue; const u = lastPrice(prices, i.food, day); if (u === null) { if (!i.optional) missing.push(cat.get(i.food)?.name ?? i.food); } else { cents += u * i.qty * (portions / r.servings); known++; } }
-  return { cents: Math.round(cents), missing, known };
+  for (const i of r.ingredients) { if (i.food === 'acqua' || i.food === 'sale' || !i.qty) continue; const u = lastPrice(prices, i.food, day); if (u === null) { if (!i.optional) missing.push(cat.get(i.food)?.name ?? i.food); } else { cents += u * i.qty * (portions / r.servings); known++; } }
+  missing.push(...(r.extra ?? [])); return { cents: Math.round(cents), missing, known };
 }
 export interface Need { food: string; name: string; qty: number }
 export interface Basket { stores: string[]; goods: number; trip: number; total: number; missing: string[]; items: { food: string; name: string; store: string; cents: number; promo: boolean; old: boolean }[] }

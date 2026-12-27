@@ -20,6 +20,8 @@ const ORDER: Meal[] = ['colazione', 'pranzo', 'spuntino', 'cena'];
  * così gli alimenti in scadenza finiscono nei primi giorni e lo stesso ingrediente non viene contato due volte.
  */
 export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
+  // Nel menu automatico entrano solo ricette complete: ingredienti riconosciuti, tempo e porzione plausibili.
+  i = { ...i, recipes: i.recipes.filter((r) => !r.src || r.grade || i.fixed.some((m) => m.dishes.includes(r.id)) || i.stock.some((s) => s.recipe === r.id)) };
   const rand = rng(o.seed); const out: PlanMeal[] = []; let stock = i.stock.filter((s) => s.kind !== 'avanzo'); let left = i.stock.filter((s) => s.kind === 'avanzo' && s.recipe && s.qty >= 1).map((s) => ({ ...s }));
   const fixed = new Map(i.fixed.map((m) => [m.id, m])); const byId = new Map(i.recipes.map((r) => [r.id, r])); const prot = new Map(i.recipes.map((r) => [r.id, proteinOf(r, i.cat)])); const kcal = new Map(i.recipes.map((r) => [r.id, perPortion(r, i.cat).v[0] ?? 0]));
   // Ultima volta che un piatto è stato mangiato o messo in menu.
@@ -56,7 +58,7 @@ export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
         const s = starch(r); if (s) v -= weekStarch.filter((x) => x.s === s && Math.abs(diff(x.d, date)) <= 1).length * 1.5 + weekStarch.filter((x) => x.s === s).length * 0.25;
         const k = kcal.get(r.id)!; if (k && (k < 330 || k > 900)) v -= 0.8; if (meal === 'pranzo' && r.minutes > 45) v -= 0.8;
       }
-      if (r.minutes <= limit * 0.6) v += 0.3;
+      if (r.minutes <= limit * 0.6) v += 0.3; if (r.src) v -= r.src.wiki === 'en' ? 1.5 : 0.7; if (r.guess?.servings) v -= 0.4;
       if (o.budget) { const c = recipeCost(r, portions, i.prices, i.cat, o.today); if (c.known && !c.missing.length) { const share = o.budget / slots.length * (isMain ? 1.35 : 0.5); if (c.cents > share) v -= Math.min(4, (c.cents / share - 1) * 2.5); if (spent + c.cents > o.budget) v -= 3; } }
       return { r, v: v + rand() * 1.1, why };
     };
@@ -65,7 +67,7 @@ export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
     if (!pool.length) { out.push({ id, upd: 0, date, meal, dishes: [], eaters, text: '', why: ['Nessuna ricetta adatta con questi limiti'] }); continue; }
     const top = pool[0]; const dishes = [top.r.id]; note(top.r, date); commit(top.r, date, portions);
     // Ai secondi e ai primi leggeri si affianca un contorno che entra nel tempo a disposizione.
-    if (o.sides && isMain && top.r.type === 'secondo') { const side = i.recipes.filter((r) => r.type === 'contorno' && r.minutes <= Math.max(35, limit) && !r.ingredients.some((x) => !x.optional && top.r.ingredients.some((y) => y.food === x.food && i.cat.get(x.food)?.cat === 'verdura')) && ok(r)).map(score).sort((a, b) => b.v - a.v)[0]; if (side) { dishes.push(side.r.id); commit(side.r, date, portions); } }
+    if (o.sides && isMain && top.r.type === 'secondo' && !top.r.ingredients.some((x) => i.cat.get(x.food)?.cat === 'verdura' && x.qty * (i.cat.get(x.food)?.g ?? 1) >= 100 * top.r.servings)) { const side = i.recipes.filter((r) => r.type === 'contorno' && r.minutes <= Math.max(35, limit) && !r.ingredients.some((x) => !x.optional && top.r.ingredients.some((y) => y.food === x.food && i.cat.get(x.food)?.cat === 'verdura')) && ok(r)).map(score).sort((a, b) => b.v - a.v)[0]; if (side) { dishes.push(side.r.id); commit(side.r, date, portions); } }
     out.push({ id, upd: 0, date, meal, dishes, eaters, why: [...new Set(top.why)].slice(0, 3) });
   }
   return out;

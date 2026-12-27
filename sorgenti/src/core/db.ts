@@ -18,8 +18,8 @@ export interface DiaryItem { recipe?: string; food?: string; name: string; qty: 
 export interface Diary extends Row { date: string; meal: Meal; person: string; items: DiaryItem[]; out?: boolean; planned?: string[] }
 export interface ShopItem extends Row { food?: string; name: string; unit: AnyUnit; need: number; have: number; buy: number; manual?: boolean; edited?: boolean; removed?: boolean; done?: boolean; why?: string; staple?: boolean }
 export interface Store extends Row { name: string; km: number; on: boolean }
-export type PriceSource = 'scontrino' | 'manuale' | 'volantino';
-export interface Price extends Row { food?: string; name: string; store: string; date: string; cents: number; qty: number; unit: Unit; source: PriceSource; promo?: boolean; from?: string; to?: string; normal?: number; limit?: string; receipt?: string }
+export type PriceSource = 'scontrino' | 'manuale' | 'volantino' | 'api';
+export interface Price extends Row { food?: string; name: string; store: string; date: string; cents: number; qty: number; unit: Unit; source: PriceSource; promo?: boolean; from?: string; to?: string; normal?: number; limit?: string; receipt?: string; /** pagina dell'offerta, per citare la fonte */ url?: string; label?: string }
 export interface ReceiptLine { text: string; name: string; food?: string; qty: number; unit: Unit; cents: number; discount: number; skip?: boolean }
 export interface Receipt extends Row { hash: string; store: string; date: string; total: number; discount: number; lines: ReceiptLine[] }
 export interface PrepTask { id: string; kind: 'taglio' | 'cotto' | 'base' | 'intero' | 'porziona'; title: string; food?: string; recipe?: string; qty: number; unit: AnyUnit; active: number; passive: number; order: number; start: number; box: string; keep: string; until: string; freeze?: boolean; meals: string[]; uses: { food: string; qty: number }[]; done?: boolean; stock?: string }
@@ -29,24 +29,27 @@ export interface Pref extends Row { stars?: Record<string, number>; fav?: boolea
 export interface FoodRule extends Row { min?: number; every?: number; everyQty?: number; fav?: boolean }
 export interface Learned extends Row { food: string; qty?: number }
 export interface Photo extends Row { data: string }
+/** Impronta visiva di un prodotto confermato dall'utente: 768 numeri, non la foto. */
+export interface Visual extends Row { food: string; v: string }
 export interface Setting extends Row { value: unknown }
 export interface Dead { id: string; table: string; upd: number }
 
-export const SCHEMA = 1;
-export const DATA = ['people', 'foods', 'recipes', 'prefs', 'stock', 'moves', 'plan', 'menus', 'diary', 'shop', 'stores', 'prices', 'receipts', 'preps', 'rules', 'learned', 'photos', 'settings', 'dead'] as const;
+export const SCHEMA = 2;
+export const DATA = ['people', 'foods', 'recipes', 'prefs', 'stock', 'moves', 'plan', 'menus', 'diary', 'shop', 'stores', 'prices', 'receipts', 'preps', 'rules', 'learned', 'photos', 'visual', 'settings', 'dead'] as const;
 export type TableName = (typeof DATA)[number];
 
 export class AppDB extends Dexie {
   people!: EntityTable<Person, 'id'>; foods!: EntityTable<Food & Row, 'id'>; recipes!: EntityTable<Recipe & Row, 'id'>; prefs!: EntityTable<Pref, 'id'>;
   stock!: EntityTable<Stock, 'id'>; moves!: EntityTable<Move, 'id'>; plan!: EntityTable<PlanMeal, 'id'>; menus!: EntityTable<SavedMenu, 'id'>; diary!: EntityTable<Diary, 'id'>;
   shop!: EntityTable<ShopItem, 'id'>; stores!: EntityTable<Store, 'id'>; prices!: EntityTable<Price, 'id'>; receipts!: EntityTable<Receipt, 'id'>; preps!: EntityTable<Prep, 'id'>;
-  rules!: EntityTable<FoodRule, 'id'>; learned!: EntityTable<Learned, 'id'>; photos!: EntityTable<Photo, 'id'>; settings!: EntityTable<Setting, 'id'>; dead!: EntityTable<Dead, 'id'>;
+  rules!: EntityTable<FoodRule, 'id'>; learned!: EntityTable<Learned, 'id'>; photos!: EntityTable<Photo, 'id'>; settings!: EntityTable<Setting, 'id'>; visual!: EntityTable<Visual, 'id'>; dead!: EntityTable<Dead, 'id'>;
   /** Fuori dal backup: PIN e diagnostica valgono solo per questo dispositivo. */
   local!: EntityTable<{ key: string; value: unknown }, 'key'>;
   constructor(name = 'spesa-intelligente') {
     super(name);
     // Regola: una versione pubblicata non si modifica mai, se ne aggiunge un'altra.
     this.version(1).stores({ people: 'id', foods: 'id', recipes: 'id', prefs: 'id', stock: 'id, food, expires', moves: 'id, date', plan: 'id, date', menus: 'id', diary: 'id, date, person', shop: 'id', stores: 'id', prices: 'id, food, date', receipts: 'id, hash, date', preps: 'id, date', rules: 'id', learned: 'id', photos: 'id', settings: 'id', dead: 'id', local: 'key' });
+    this.version(2).stores({ visual: 'id, food' });
   }
 }
 export const uid = () => crypto.randomUUID();

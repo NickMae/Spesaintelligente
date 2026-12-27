@@ -18,7 +18,13 @@ export function allocate(rows: Stock[], food: string, qty: number, day: string):
 }
 /** Applica un prelievo a una copia delle scorte: serve per simulare la settimana. */
 export const apply = (rows: Stock[], take: { id: string; qty: number }[]) => { const m = new Map(take.map((t) => [t.id, t.qty])); return rows.map((r) => (m.has(r.id) ? { ...r, qty: Math.max(0, r.qty - m.get(r.id)!) } : r)).filter((r) => r.qty > 1e-6); };
-export const available = (rows: Stock[], food: string, day: string) => rows.reduce((a, r) => a + (r.food === food && r.kind !== 'avanzo' && r.kind !== 'base' && !expired(r, day) ? r.qty : 0), 0);
+const memo = new WeakMap<Stock[], Map<string, Map<string, number>>>();
+/** Quantità utilizzabile in una data. I totali si calcolano una volta per elenco: con migliaia di ricette fa la differenza. */
+export function available(rows: Stock[], food: string, day: string): number {
+  let d = memo.get(rows); if (!d) memo.set(rows, (d = new Map())); let m = d.get(day);
+  if (!m) { m = new Map(); for (const r of rows) if (r.food && r.kind !== 'avanzo' && r.kind !== 'base' && !expired(r, day)) m.set(r.food, (m.get(r.food) ?? 0) + r.qty); d.set(day, m); }
+  return m.get(food) ?? 0;
+}
 export type Alert = 'scaduto' | 'controlla' | 'oggi' | 'presto' | null;
 export function alertOf(s: Stock, today = iso()): Alert { if (!s.expires || s.place === 'freezer') return null; const n = diff(today, s.expires); return n < 0 ? (s.soft ? 'controlla' : 'scaduto') : n === 0 ? 'oggi' : n <= 3 ? 'presto' : null; }
 export const expiring = (rows: Stock[], today: string, days = 4) => rows.filter((s) => s.expires && s.place !== 'freezer' && s.qty > 0 && (s.soft || diff(today, s.expires) >= 0) && diff(today, s.expires) <= days).sort((a, b) => a.expires!.localeCompare(b.expires!));

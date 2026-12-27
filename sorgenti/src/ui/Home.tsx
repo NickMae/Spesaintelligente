@@ -11,17 +11,18 @@ import { bestPlan } from './Offers';
 import { LogSheet } from './LogSheet';
 import { Meter, Pic, Ring, Sec, tone, Top, type View } from './kit';
 
-export const RecipeCard = ({ v, r, pct, note }: { v: View; r: Recipe; pct?: number; note?: string }) => <button className="rc" onClick={() => v.recipe(r.id)}><span className={'pic ' + tone(r.id)}><Pic r={r} d={v.d} />{pct !== undefined && <Ring pct={pct} />}</span><span className="tx"><b>{r.name}</b><small>{note ?? `${r.minutes} min`}</small></span></button>;
+export const RecipeCard = ({ v, r, pct, note }: { v: View; r: Recipe; pct?: number; note?: string }) => <button className="rc" onClick={() => v.recipe(r.id)}><span className={'pic ' + tone(r.id)}><Pic r={r} d={v.d} />{pct !== undefined && <Ring pct={pct} />}</span><span className="tx"><b>{r.name}</b><small>{note ?? (r.minutes ? `${r.minutes} min` : r.type)}</small></span></button>;
 /** Ricette ordinate per ciò che c'è in casa, escluse quelle non adatte a qualcuno. */
 export function ideas(v: View) {
   const { d, today } = v; const portions = portionsOf(d.people, d.people.map((p) => p.id)); const soon = expiring(d.stock, today, 4).filter((s) => s.food);
+  // Le ricette senza ingredienti riconosciuti a sufficienza restano solo nella ricerca.
   return [...d.recipes.values()].filter((r) => !d.prefs.get(r.id)?.hidden && !d.people.some((p) => blocks(r, p, d.cat).length)).map((r) => { const m = match(r, portions, d.stock, d.cat, today); const saves = soon.filter((s) => r.ingredients.some((i) => i.food === s.food)); return { r, m, saves }; });
 }
 const ORDER: Meal[] = ['colazione', 'pranzo', 'spuntino', 'cena'];
 export function Home(v: View) {
   const { d, today, go } = v; const [log, setLog] = useState<{ date: string; meal: Meal } | null>(null); const hour = new Date().getHours();
   const now = ORDER.filter((_, i) => hour < [10, 15, 18, 24][i]); const upcoming = d.plan.filter((m) => !m.cooked && !m.out && (m.dishes.length || m.leftover) && (m.date > today || (m.date === today && now.includes(m.meal)))).sort((a, b) => a.date.localeCompare(b.date) || ORDER.indexOf(a.meal) - ORDER.indexOf(b.meal));
-  const next = upcoming[0]; const nr = next && d.recipes.get(next.dishes[0] ?? next.leftover ?? ''); const list = useMemo(() => ideas(v), [d, today]); const cook = list.filter((x) => ['primo', 'secondo', 'piatto unico'].includes(x.r.type)).sort((a, b) => b.saves.length * 12 + b.m.pct - a.saves.length * 12 - a.m.pct).slice(0, 8);
+  const next = upcoming[0]; const nr = next && d.recipes.get(next.dishes[0] ?? next.leftover ?? ''); const list = useMemo(() => ideas(v), [d, today]); const cook = list.filter((x) => ['primo', 'secondo', 'piatto unico'].includes(x.r.type) && (!x.r.src || x.r.grade)).sort((a, b) => b.saves.length * 12 + b.m.pct - a.saves.length * 12 - a.m.pct || Number(!!a.r.src) - Number(!!b.r.src)).slice(0, 8);
   const soon = d.stock.filter((s) => alertOf(s, today)).sort((a, b) => a.expires!.localeCompare(b.expires!)); const shop = openItems(d.shop).filter((x) => !x.done); const best = useMemo(() => bestPlan(d, today), [d, today]);
   const prep = d.preps.filter((p) => p.date >= addDays(today, -1) && p.tasks.some((t) => !t.done)).sort((a, b) => a.date.localeCompare(b.date))[0];
   // Promemoria interno: pasti dell'orario già passato senza registrazione.

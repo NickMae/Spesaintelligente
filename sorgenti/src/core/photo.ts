@@ -1,9 +1,10 @@
-import type { Word } from './flyer';
+
 import type { Catalog, Food } from './catalog';
 import { scan } from './text';
 
 /** Tutto avviene sul dispositivo: le immagini restano in memoria e si scartano alla fine. Motori e modelli sono file dell'app. */
 const at = (p: string) => new URL(p, document.baseURI).href;
+export interface Word { t: string; x: number; y: number; w: number; h: number; conf?: number }
 export type Progress = (text: string) => void;
 export async function toCanvas(f: Blob, max: number, min = 0): Promise<HTMLCanvasElement> {
   const url = URL.createObjectURL(f);
@@ -27,48 +28,24 @@ export async function ocr(images: (Blob | HTMLCanvasElement)[], mode: '6' | '11'
     return out;
   } finally { await w.terminate(); }
 }
-export interface Seen { food: Food; count: number; score: number; by: 'etichetta' | 'forma' }
-/** Classi del modello COCO che corrispondono ad alimenti del catalogo. Le altre non si traducono in alimenti. */
-const COCO: Record<string, string> = { banana: 'banane', apple: 'mele', orange: 'arance', broccoli: 'broccoli', carrot: 'carote' };
-const LABELS: Record<number, string> = { 44: 'bottle', 52: 'banana', 53: 'apple', 55: 'orange', 56: 'broccoli', 57: 'carrot' };
-/** Riconosce le forme: SSD MobileNet v2 allenato su COCO, eseguito con TensorFlow.js. Solo frutta e verdura sfuse comuni e bottiglie. */
-export async function shapes(c: HTMLCanvasElement, p: Progress): Promise<{ label: string; score: number; box: number[] }[]> {
-  p('Preparo il riconoscimento delle forme'); const tf = await import('@tensorflow/tfjs-core'); const { loadGraphModel } = await import('@tensorflow/tfjs-converter'); await import('@tensorflow/tfjs-backend-cpu'); await import('@tensorflow/tfjs-backend-webgl');
-  if (!(await tf.setBackend('webgl').catch(() => false))) await tf.setBackend('cpu'); await tf.ready();
-  const model = await loadGraphModel(at('./vision/model.json')); const out: { label: string; score: number; box: number[] }[] = [];
+/** Trova dove sono gli oggetti, senza dire cosa sono: SSD MobileNet v2 allenato su COCO (Apache 2.0). */
+export async function objects(c: HTMLCanvasElement, p: Progress): Promise<number[][]> {
+  p('Cerco gli oggetti nella foto'); const tf = await import('@tensorflow/tfjs-core'); const { loadGraphModel } = await import('@tensorflow/tfjs-converter'); await import('@tensorflow/tfjs-backend-cpu'); await import('@tensorflow/tfjs-backend-webgl');
+  if (!(await tf.setBackend('webgl').catch(() => false))) await tf.setBackend('cpu'); await tf.ready(); const model = await loadGraphModel(at('./vision/coco/model.json')); const out: { label: string; score: number; box: number[] }[] = [];
   try {
-    // La foto intera più quattro riquadri sovrapposti: gli oggetti piccoli in fondo al ripiano si vedono meglio.
-    const T = [[0, 0, 1, 1], [0, 0, 0.6, 0.6], [0.4, 0, 0.6, 0.6], [0, 0.4, 0.6, 0.6], [0.4, 0.4, 0.6, 0.6]];
-    for (const [n, [x, y, w, h]] of T.entries()) {
-      p(`Guardo la foto, parte ${n + 1} di ${T.length}`); const k = document.createElement('canvas'); k.width = Math.round(c.width * w); k.height = Math.round(c.height * h); k.getContext('2d')!.drawImage(c, c.width * x, c.height * y, c.width * w, c.height * h, 0, 0, k.width, k.height);
-      const t = tf.tidy(() => tf.expandDims(tf.cast(tf.browser.fromPixels(k), 'int32'))); const r = (await model.executeAsync(t)) as import('@tensorflow/tfjs-core').Tensor[]; const scores = await r[0].data(), boxes = await r[1].data(); const [, N, C] = r[0].shape as number[]; const B = r[1].shape.length === 4 ? 4 : r[1].shape[2]!;
-      for (let i = 0; i < N; i++) for (let j = 0; j < C; j++) { const s = scores[i * C + j]; const label = LABELS[j + 1]; if (!label || s < 0.45) continue; const o = i * B; out.push({ label, score: s, box: [x + boxes[o + 1] * w, y + boxes[o] * h, x + boxes[o + 3] * w, y + boxes[o + 2] * h] }); }
-      tf.dispose([t, ...r]);
+    for (const [x, y, w, h] of [[0, 0, 1, 1], [0, 0, 0.6, 0.6], [0.4, 0, 0.6, 0.6], [0, 0.4, 0.6, 0.6], [0.4, 0.4, 0.6, 0.6]]) {
+      const k = document.createElement('canvas'); k.width = Math.round(c.width * w); k.height = Math.round(c.height * h); k.getContext('2d')!.drawImage(c, c.width * x, c.height * y, c.width * w, c.height * h, 0, 0, k.width, k.height); const t = tf.tidy(() => tf.expandDims(tf.cast(tf.browser.fromPixels(k), 'int32'))); const r = (await model.executeAsync(t)) as import('@tensorflow/tfjs-core').Tensor[]; const S = await r[0].data(), B = await r[1].data(); const [, N, C] = r[0].shape as number[]; const Q = r[1].shape.length === 4 ? 4 : r[1].shape[2]!;
+      for (let i = 0; i < N; i++) { let m = 0; for (let j = 0; j < C; j++) m = Math.max(m, S[i * C + j]); if (m < 0.18) continue; const o = i * Q; out.push({ label: 'x', score: m, box: [x + B[o + 1] * w, y + B[o] * h, x + B[o + 3] * w, y + B[o + 2] * h].map((v) => Math.min(1, Math.max(0, v))) }); } tf.dispose([t, ...r]);
     }
   } finally { model.dispose(); }
-  return nms(out);
+  return nms(out).slice(0, 20).map((o) => o.box);
 }
-const iou = (a: number[], b: number[]) => { const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (w <= 0 || h <= 0) return 0; const i = w * h, A = (a[2] - a[0]) * (a[3] - a[1]), B = (b[2] - b[0]) * (b[3] - b[1]); return Math.max(i / (A + B - i), (i / Math.min(A, B)) * 0.7); };
+const iou = (a: number[], b: number[]) => { const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (w <= 0 || h <= 0) return 0; const i = w * h; return i / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i); };
 export const nms = <T extends { label: string; score: number; box: number[] }>(l: T[]): T[] => { const out: T[] = []; for (const x of [...l].sort((a, b) => b.score - a.score)) if (!out.some((o) => o.label === x.label && iou(o.box, x.box) > 0.45)) out.push(x); return out; };
-/** Foto di frigorifero o dispensa: etichette lette con l'OCR e forme riconosciute. Il risultato va sempre confermato. */
-export async function lookInside(f: Blob, cat: Catalog, vision: boolean, p: Progress): Promise<{ seen: Seen[]; bottles: number; text: string }> {
-  const c = await toCanvas(f, 2200, 1400); const seen = new Map<string, Seen>(); let bottles = 0;
-  if (vision) for (const s of await shapes(await toCanvas(f, 1100), p)) { const id = COCO[s.label]; if (!id) { bottles++; continue; } const o = seen.get(id); if (o) { o.count++; o.score = Math.max(o.score, s.score); } else seen.set(id, { food: cat.get(id)!, count: 1, score: s.score, by: 'forma' }); }
-  // Foto intera più quattro riquadri: ogni zona ha luce e colori diversi. In grigio, perché sul colore il lettore perde le scritte chiare.
-  gray(c); const half = [[0, 0, 1], [0, 0, 0.58], [0.42, 0, 0.58], [0, 0.42, 0.58], [0.42, 0.42, 0.58]].map(([x, y, z]) => { const k = document.createElement('canvas'); k.width = Math.round(c.width * z); k.height = Math.round(c.height * z); k.getContext('2d')!.drawImage(c, c.width * x, c.height * y, k.width, k.height, 0, 0, k.width, k.height); return k; });
-  const text = (await ocr(half, '11', p)).map((r) => r.words.filter((w) => (w.conf ?? 0) > 45).map((w) => w.t).join('\n') + '\n' + r.text).join('\n');
-  for (const g of scan(text, cat)) if (!seen.has(g.food.id)) seen.set(g.food.id, { food: g.food, count: 1, score: g.score * 0.9, by: 'etichetta' });
-  return { seen: [...seen.values()].sort((a, b) => b.score - a.score), bottles, text };
-}
-/** PDF: si usa il testo contenuto nel file; se manca, la pagina viene disegnata e letta con l'OCR. */
-export async function pdfWords(f: Blob, page: number, p: Progress): Promise<{ words: Word[]; pages: number; ocr: boolean }> {
-  p('Apro il PDF'); const pdf = await import('pdfjs-dist/legacy/build/pdf.mjs'); const w = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'); pdf.GlobalWorkerOptions.workerSrc = w.default;
-  const task = pdf.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false, useWasm: false, disableFontFace: true } as never); const doc = await task.promise;
-  try {
-    const pg = await doc.getPage(Math.min(page, doc.numPages)); const v = pg.getViewport({ scale: 1 }); const items = (await pg.getTextContent()).items as { str: string; transform: number[]; width: number; height: number }[];
-    const words = items.filter((i) => i.str?.trim()).map((i) => ({ t: i.str, x: i.transform[4], y: v.height - i.transform[5] - (i.height || 10), w: i.width, h: i.height || 10 })); if (words.length > 15) return { words, pages: doc.numPages, ocr: false };
-    const s = pg.getViewport({ scale: Math.min(3, 2000 / v.width) }); const c = document.createElement('canvas'); c.width = s.width; c.height = s.height; await pg.render({ canvas: c, canvasContext: c.getContext('2d')!, viewport: s } as never).promise; return { words: (await ocr([gray(c)], '11', p))[0].words.filter((x) => (x.conf ?? 0) > 40), pages: doc.numPages, ocr: true };
-  } finally { await task.destroy(); }
+/** Nomi letti sulle confezioni. */
+export async function labels(f: Blob, cat: Catalog, p: Progress): Promise<{ food: Food; score: number }[]> {
+  const c = gray(await toCanvas(f, 2200, 1400)); const part = [[0, 0, 1], [0, 0, 0.58], [0.42, 0, 0.58], [0, 0.42, 0.58], [0.42, 0.42, 0.58]].map(([x, y, z]) => { const k = document.createElement('canvas'); k.width = Math.round(c.width * z); k.height = Math.round(c.height * z); k.getContext('2d')!.drawImage(c, c.width * x, c.height * y, k.width, k.height, 0, 0, k.width, k.height); return k; });
+  return scan((await ocr(part, '11', p)).map((r) => r.words.filter((w) => (w.conf ?? 0) > 60).map((w) => w.t).join('\n') + '\n' + r.text).join('\n'), cat);
 }
 /** Riduce una foto da tenere nella ricetta: resta nel database locale e nel backup. */
 export async function thumb(f: Blob): Promise<string> { return (await toCanvas(f, 900)).toDataURL('image/jpeg', 0.78); }
