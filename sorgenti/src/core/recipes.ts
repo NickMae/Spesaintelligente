@@ -3,7 +3,7 @@ export type Meal = 'colazione' | 'pranzo' | 'cena' | 'spuntino';
 export const MEALS: Meal[] = ['colazione', 'pranzo', 'cena', 'spuntino'];
 export const MEAL_NAME: Record<Meal, string> = { colazione: 'Colazione', pranzo: 'Pranzo', cena: 'Cena', spuntino: 'Spuntino' };
 export const TYPES = ['primo', 'secondo', 'piatto unico', 'contorno', 'antipasto', 'dolce', 'pane', 'salsa', 'bevanda', 'colazione', 'spuntino'];
-export interface Ingredient { food: string; /** 0 = quanto basta: la fonte non dà una quantità */ qty: number; optional?: boolean; ahead?: 'taglio' | 'cotto' | 'base'; /** riga originale */ text?: string; /** altri alimenti nominati nella riga, per allergie e diete */ also?: string[] }
+export interface Ingredient { food: string; /** 0 = quanto basta: la fonte non dà una quantità */ qty: number; optional?: boolean; ahead?: 'taglio' | 'cotto' | 'base'; /** riga originale */ text?: string; /** da dove viene la quantità, se non è nella ricetta */ est?: 'pezzi' | 'porzione' | 'tuo' | 'mano'; /** altri alimenti nominati nella riga, per allergie e diete */ also?: string[] }
 export interface Recipe {
   id: string; name: string; type: string; minutes: number; level: 1 | 2 | 3; meals: Meal[]; icon: string; tools: string[]; servings: number;
   ingredients: Ingredient[]; steps: string[];

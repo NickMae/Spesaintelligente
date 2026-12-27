@@ -184,8 +184,10 @@ Nessun nuovo servizio, nessuna nuova voce di menu, formato dei dati ancora 3: so
 - **Prendi ricetta**: una pagina web non può leggere un altro sito, e gli indirizzi non bastano. Lo fa un comando rapido dell'iPhone, creato dall'utente una volta sola con `PAGE_CODE` (`core/importa.ts`): gira nella pagina aperta, prende la scheda `Recipe` che il sito pubblica per i motori di ricerca (o il testo, se manca) e la copia negli appunti. L'app la legge con un tocco; nessuna richiesta di rete
 - Ogni riga dell'elenco ingredienti diventa un alimento o resta tra le "Allergeni non verificabili": nessuna sparisce
 - `local.attesa`: pasto in attesa mentre si legge la ricetta, valido 45 minuti; serve se iOS chiude l'app
-- **Scritta a mano**: nell'editor gli ingredienti si scrivono tutti insieme (`readIngredients`). Pezzi di alimenti misurati a peso ("1 cipolla") restano senza grammi e l'app lo segnala
-- Provato: codice eseguito in Chromium su una pagina di prova. **Non provati**: il comando su iPhone vero e le pagine dei singoli siti
+- **Scritta a mano**: nell'editor gli ingredienti si scrivono tutti insieme (`readIngredients`). Per i pezzi vedi sotto
+- Provato: codice eseguito in Chromium su una pagina di prova. Non provati gli altri siti
 - Senza comando: PDF "Pagina intera" di Safari, screenshot o testo. Se qualcosa non va, il motivo resta scritto nella finestra
 - **Avvisi** (`Toast` in `ui/kit.tsx`): `popover`, così restano sopra le finestre aperte. Fino alla 2.1.0 erano coperti
 - **Scontrini salvati** (`ui/Receipts.tsx`): elenco per mese, ricerca e contenuto riga per riga, con il testo originale. In Spesa, Scontrini e in Spesa e sprechi. Foto e PDF non si conservano
+- **Pezzi in grammi** (`core/pezzi.ts`): "1 cipolla" diventa grammi con la tabella USDA dei pezzi (`src/data/pezzi.json`, generata da `scripts/pezzi.py`, parte edibile). Carne e pesce senza peso: porzione LARN 2024 per persona (150 g pesce, 100 g carne, al netto degli scarti). Un peso corretto a mano si ricorda (`prefs`, id `pezzo|alimento`) e vale più della tabella. Sempre mostrato come stima; senza fonte resta "quanto basta"
+- Il comando rapido è stato provato su un iPhone vero con una pagina di blog.giallozafferano.it: la scheda si legge

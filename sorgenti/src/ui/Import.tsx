@@ -21,7 +21,8 @@ function Setup({ v, open }: { v: View; open: boolean }) {
     <li>Copia il codice.<br /><button className="second" onClick={copy}>{ok ? 'Codice copiato' : 'Copia il codice'}</button></li>
     <li>Apri Comandi Rapidi e crea un comando nuovo.<a className="btn second" href="shortcuts://create-shortcut">Apri Comandi Rapidi</a></li>
     <li>Cerca <b>Esegui JavaScript sulla pagina web</b> e aggiungila. Cancella il testo di esempio e incolla il codice.</li>
-    <li>Cerca <b>Copia negli appunti</b> e aggiungila sotto.</li>
+    <li>Accanto a “Esegui JavaScript su” tocca <b>Pagina web</b>, se è spento, e scegli <b>Input comando rapido</b>. Senza questo il comando non parte.</li>
+    <li>Cerca <b>Copia negli appunti</b> e aggiungila sotto: deve copiare il risultato di JavaScript.</li>
     <li>Chiamalo “Prendi ricetta”. Nei dettagli attiva <b>Mostra in Condivisione</b>, poi Fine.</li></ol>
     <small>Il codice gira solo nella pagina che apri tu e non invia nulla. Per un altro telefono puoi condividere il comando da Comandi Rapidi.</small><details><summary>Vedi il codice</summary><textarea readOnly rows={6} value={PAGE_CODE} aria-label="Codice del comando" /></details></details>;
 }

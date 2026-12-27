@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { catalog } from '../src/core/catalog';
+import { count, fill, lesson } from '../src/core/pezzi';
 import { fromClip, PAGE_CODE, readIngredients, splitLines, type Draft } from '../src/core/importa';
 const cat = catalog();
 /** Esegue il codice del comando rapido su una pagina finta, come fa l'iPhone. */
@@ -12,4 +13,10 @@ describe('ricetta dal web', () => {
 });
 describe('ingredienti scritti a mano', () => {
   it('prima o dopo la quantità, decimali, coppie; nessuna riga sparisce', () => { const x = readIngredients(splitLines('320 g di spaghetti\n4 uova, latte 1,5 l; olio 2 cucchiai\nsale e pepe\nfarina q.b.\nzefirina'), cat); expect(x.ingredients.map((i) => [i.food, i.qty])).toEqual([[expect.stringMatching(/pasta|spaghetti/), 320], ['uova', 4], ['latte', 1500], ['olio', expect.any(Number)], ['sale', 0], ['pepe', 0], ['farina', 0]]); expect(x.unknown).toEqual(['zefirina']); });
+});
+describe('pezzi in grammi', () => {
+  const est = (line: string, servings = 2, prefs = new Map()) => { const x = fill(readIngredients([line], cat).ingredients, cat, servings, prefs as never)[0]; return [x.food, x.qty, x.est]; };
+  it('orata intera, spicchi e misure note', () => { expect(est('1 orata (Media)')).toEqual(['orata', 300, 'porzione']); expect(est('1 orata (Media)', 4)[1]).toBe(600); expect(est('2 spicchi aglio')).toEqual(['aglio', 2, 'mano']); expect(est('700 g patate')).toEqual(['patate', 700, undefined]); expect(est('1 cipolla')).toEqual(['cipolla', 110, 'pezzi']); expect(est('mezza cipolla')[1]).toBe(55); expect(est('2 zucchine grandi')[1]).toBe(646); expect(est('1 pomodoro')[1]).toBe(123); });
+  it('dove non c\'è una fonte non si indovina', () => { for (const l of ['sale q.b.', 'prezzemolo 1 ciuffo', 'burro 1 noce', 'un pizzico di sale', 'lievito 1 bustina', 'ricotta 1', 'basilico']) expect(est(l)[1], l).toBe(0); expect(count('Farina 00 200 g')).toBeNull(); });
+  it('un peso corretto a mano si ricorda, e non viene riscritto', () => { const i = { food: 'cipolla', qty: 160, text: '2 cipolle', est: 'mano' as const }; const l = lesson(i, cat)!; expect(l).toEqual({ id: 'pezzo|cipolla', g: 80 }); expect(est('3 cipolle', 2, new Map([[l.id, l]]))).toEqual(['cipolla', 240, 'tuo']); expect(fill([{ ...i, qty: 0 }], cat, 2)[0].qty).toBe(0); });
 });

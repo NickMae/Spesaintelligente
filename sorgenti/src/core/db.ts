@@ -25,7 +25,7 @@ export interface ReceiptLine { text: string; name: string; food?: string; qty: n
 export interface Receipt extends Row { hash: string; store: string; date: string; total: number; discount: number; lines: ReceiptLine[] }
 export interface PrepTask { id: string; kind: 'taglio' | 'cotto' | 'base' | 'intero' | 'porziona'; title: string; food?: string; recipe?: string; qty: number; unit: AnyUnit; active: number; passive: number; order: number; start: number; box: string; keep: string; until: string; freeze?: boolean; meals: string[]; uses: { food: string; qty: number }[]; done?: boolean; stock?: string }
 export interface Prep extends Row { date: string; tasks: PrepTask[]; total: number }
-export interface Pref extends Row { stars?: Record<string, number>; fav?: boolean; hidden?: boolean; /** giorni in cui è stato detto "Non mi interessa" */ no?: string[]; /** volte in cui è stato sostituito nel menu */ swap?: number }
+export interface Pref extends Row { /** solo per id "pezzo|alimento": grammi di un pezzo scritti dall'utente */ g?: number; stars?: Record<string, number>; fav?: boolean; hidden?: boolean; /** giorni in cui è stato detto "Non mi interessa" */ no?: string[]; /** volte in cui è stato sostituito nel menu */ swap?: number }
 /** Regole per alimento: scorta minima, acquisto periodico, preferito. */
 export interface FoodRule extends Row { min?: number; every?: number; everyQty?: number; fav?: boolean }
 export interface Learned extends Row { food: string; qty?: number }
