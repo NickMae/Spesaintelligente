@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { safety, saved } from '../core/protezione';
 import { addDays, fmt, rel } from '../core/dates';
 import { alertOf, expiring, label } from '../core/inventory';
 import { blocks, match, pantryUse } from '../core/match';
@@ -26,6 +27,11 @@ const vary = (l: Idea[]) => { const n = new Map<string, number>(); return l.map(
 export const fromPantry = (l: Idea[]) => vary(l.filter((x) => ['primo', 'secondo', 'piatto unico'].includes(x.r.type) && proposable(x.r) && (x.use.foods.length > 0 || x.use.usual.length > 0)).sort((a, b) => b.use.score - a.use.score || Number(!!a.r.src) - Number(!!b.r.src) || a.r.name.localeCompare(b.r.name)));
 export const useNote = (v: View, x: Idea) => { const of = (l: string[]) => l.slice(0, 2).map((f) => v.d.cat.get(f)?.name.toLowerCase()).join(' e '); if (!x.use.foods.length) return `Comprate spesso ${of(x.use.usual)}`; const n = of(x.use.foods); return x.m.ready ? `Hai tutto: ${n}` : `Usa ${n}, ${x.use.miss === 1 ? 'manca 1 cosa' : `mancano ${x.use.miss}`}`; };
 const ORDER: Meal[] = ['colazione', 'pranzo', 'spuntino', 'cena'];
+/** Promemoria: compare solo se non c'è una copia recente. "Più tardi" lo rimanda di una settimana, su questo telefono. */
+function BackupDue({ v }: { v: View }) {
+  const s = safety(v.d, v.fam.link, v.today); const [until, setUntil] = useState<number | null>(null); useEffect(() => { void v.db.local.get('backupDopo').then((x) => setUntil((x?.value as number) ?? 0)); }, []); if (!s.due || until === null || until > Date.now()) return null;
+  return <section className="card sun"><h3>{saved(s)}</h3><p>Se perdi il telefono perdi i dati. Bastano una password e un file da salvare.</p><div className="act"><button className="second" onClick={() => v.go('impostazioni', 'backup')}>Fai il backup</button><button className="second" onClick={() => { const t = Date.now() + 7 * 86400_000; setUntil(t); void v.db.local.put({ key: 'backupDopo', value: t }); }}>Più tardi</button></div></section>;
+}
 export function Home(v: View) {
   const { d, today, go } = v; const [log, setLog] = useState<{ date: string; meal: Meal } | null>(null); const hour = new Date().getHours();
   const now = ORDER.filter((_, i) => hour < [10, 15, 18, 24][i]); const upcoming = d.plan.filter((m) => !m.cooked && !m.out && (m.dishes.length || m.leftover) && (m.date > today || (m.date === today && now.includes(m.meal)))).sort((a, b) => a.date.localeCompare(b.date) || ORDER.indexOf(a.meal) - ORDER.indexOf(b.meal));
@@ -36,7 +42,7 @@ export function Home(v: View) {
   const due = [...new Set(d.people.flatMap((p) => p.reminders.filter((r) => r.on && r.time <= `${String(hour).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}` && !d.diary.some((x) => x.date === today && x.meal === r.meal && x.person === p.id)).map((r) => r.meal)))].at(-1);
   const where = (p: string) => d.stock.filter((s) => s.place === p).length;
   return <>
-    <Top v={v} title="Buon appetito" eyebrow={fmt(today)} /><Stuck v={v} />
+    <Top v={v} title="Buon appetito" eyebrow={fmt(today)} /><Stuck v={v} /><BackupDue v={v} />
     {due && <section className="card sun"><h3>{MEAL_NAME[due]}: cosa avete mangiato?</h3><button onClick={() => setLog({ date: today, meal: due })}>Registra il pasto</button></section>}
     {next && nr ? <section className="hero"><span className="pic" aria-hidden="true"><Pic r={nr} d={d} /></span><span className="eyebrow">{MEAL_NAME[next.meal]} {rel(next.date, today)}</span><h2>{nr.name}{next.dishes[1] ? ` e ${d.recipes.get(next.dishes[1])?.name.toLowerCase()}` : ''}</h2><small>{next.leftover ? 'Avanzi già pronti, da riscaldare bene' : `${nr.minutes ? `${nr.minutes} minuti, ` : ''}${match(nr, portionsOf(d.people, next.eaters), d.stock, d.cat, next.date, d.people.filter((p) => next.eaters.includes(p.id))).ready ? 'hai tutto in casa' : 'manca qualcosa: guarda la lista'}`}</small><div className="act"><button onClick={() => v.recipe(nr.id, { date: next.date, meal: next.meal })}>Apri la ricetta</button><button className="second" onClick={() => go('menu')}>Tutto il menu</button></div></section>
       : <section className="hero"><span className="pic" aria-hidden="true">📅</span><h2>La settimana è ancora vuota</h2><small>Ti propongo un menu con i vostri gusti e quello che c'è in casa.</small><button onClick={() => go('menu', 'genera')}>Crea il menu</button></section>}

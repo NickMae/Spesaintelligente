@@ -1,6 +1,6 @@
 {
   "name": "spesa-intelligente",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "PWA locale per menu, ricette, dispensa, spesa e nutrizione della famiglia",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "test": "vitest run",
     "build": "vite build && node scripts/sw.mjs",
     "nutrienti": "python3 scripts/nutrienti.py",
-    "e2e": "node test/e2e.mjs && node test/inventario.mjs && node test/famiglia.mjs",
+    "e2e": "node test/e2e.mjs && node test/inventario.mjs && node test/famiglia.mjs && node test/versioni.mjs",
     "pubblica": "node scripts/pubblica.mjs"
   },
   "dependencies": {

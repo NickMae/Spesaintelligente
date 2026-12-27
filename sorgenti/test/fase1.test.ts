@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { cook, cooked, generateWeek, replaceMeals } from '../src/core/actions';
+import { buy, cook, cooked, generateWeek, removeReceipt, replaceMeals, saveReceipt } from '../src/core/actions';
 import { canSwap, hinted, labels, UNKNOWN } from '../src/core/allergie';
 import { ALLERGENS, BUILTIN, catalog } from '../src/core/catalog';
 import { AppDB, uid, type Person, type PlanMeal, type Stock } from '../src/core/db';
@@ -15,6 +15,8 @@ import { collect, merge, open, plain, restore as restoreAll, type Payload } from
 import { add, edit, remove, restore, take } from '../src/core/inventory';
 import { balances, inTrash, stale } from '../src/core/movimenti';
 import { del, put } from '../src/core/store';
+import { arrived, doubles, pairs, reconcile } from '../src/core/spesa';
+import { safety } from '../src/core/protezione';
 const cat = catalog(); const today = iso();
 const person = (x: Partial<Person> = {}): Person => ({ id: 'p1', upd: 1, name: 'Anna', age: 35, diet: 'onnivora', allergies: [], likes: [], dislikes: [], portion: 1, reminders: [], hue: 0, ...x });
 const lot = (food: string, qty: number): Stock => ({ id: uid(), upd: 1, food, name: food, qty, full: qty, unit: cat.get(food)!.unit, place: 'dispensa', kind: 'crudo' });
@@ -79,4 +81,20 @@ describe('1.1 migrazione dalla 1.5', () => {
 });
 describe('1.3 cestino', () => {
   it('trenta giorni, su tutti i telefoni, e si rimette una volta sola', async () => { const { a, rows: [s] } = await fresh(['pasta', 1000]); const b = await copy(a); await remove(a, [s]); await take(b, [{ id: s.id, qty: 200 }], 'consumo'); await swap(a, b); let d = await load(b); expect(d.stock).toEqual([]); expect(d.trash.map((x) => x.id)).toEqual([s.id]); await restore(a, d.trash); await restore(b, d.trash); await swap(a, b); expect([await q(a, s.id), await q(b, s.id)]).toEqual([800, 800]); d = await load(a); expect(d.trash).toEqual([]); await remove(a, d.stock); const r = (await a.stock.get(s.id))!; const D = 86400e3; expect(inTrash(r, r.trash!.at + 29 * D)).toBe(true); expect(inTrash(r, r.trash!.at + 31 * D)).toBe(false); expect(stale([r], [], r.trash!.at + 35 * D)).toEqual([]); expect(stale([r], [], r.trash!.at + 41 * D)).toEqual([s.id]); await restore(a, [r]); expect(await q(a, s.id)).toBe(800); });
+});
+describe('1.2 lista e scontrino', () => {
+  const item = (food: string, buy: number) => ({ id: 'm|' + food, upd: 1, food, name: food, unit: cat.get(food)!.unit, need: buy, have: 0, buy, done: true }); const B = (food: string, n: number) => ({ item: item(food, n) as never, qty: n, place: 'dispensa' as const });
+  const rec = (date: string, l: [string, number][], total = 1000) => ({ store: 'Esselunga', date, dateRead: true, total, totalRead: true, discount: 0, sum: total, lines: l.map(([f, n], i) => ({ text: 'RIGA ' + f, name: f, food: f, qty: n, unit: cat.get(f)!.unit, cents: 100 + i, discount: 0 })) }) as never; const S = 's|esselunga';
+  const sum = async (db: AppDB, f: string) => (await load(db)).stock.filter((s) => s.food === f).reduce((a, s) => a + s.qty, 0); const shop = async (db: AppDB, ...l: [string, number][]) => { for (const [f, n] of l) await db.shop.put(item(f, n) as never); await buy(db, await load(db), l.map(([f, n]) => B(f, n))); }; const scan = async (db: AppDB, r: never, doubt = false) => saveReceipt(db, await load(db), r, S, 'Esselunga', true, doubt);
+  it('lista poi scontrino: una volta sola, con la quantità letta e ciò che è già usato', async () => { const db = new AppDB('c' + uid()); await shop(db, ['pasta', 500], ['latte', 1000]); const l = (await load(db)).stock.find((s) => s.food === 'pasta')!; await take(db, [{ id: l.id, qty: 100 }], 'consumo'); await scan(db, rec(today, [['pasta', 1000], ['latte', 0], ['riso', 1000]])); expect(await sum(db, 'pasta')).toBe(900); expect(await sum(db, 'latte')).toBe(1000); expect(await sum(db, 'riso')).toBe(1000); expect((await load(db)).stock).toHaveLength(3); expect(await db.shop.count()).toBe(0); });
+  it('scontrino poi lista: riconosce i prodotti già arrivati', async () => { const db = new AppDB('c' + uid()); await scan(db, rec(today, [['pasta', 1000]])); const d = await load(db); const g = arrived([item('pasta', 500), item('riso', 500)] as never, d.lots, today); expect(g.map((x) => [x.item.food, x.sure])).toEqual([['pasta', true]]); await buy(db, d, [B('pasta', 500), B('riso', 500)], undefined, new Set(['m|pasta'])); expect(await sum(db, 'pasta')).toBe(1000); expect(await sum(db, 'riso')).toBe(500); });
+  it('nel dubbio chiede: giorni o negozi diversi', async () => { const db = new AppDB('c' + uid()); await shop(db, ['pasta', 500]); const lots = (await load(db)).lots; const P = (n: number, store?: string) => pairs(new Set(['pasta']), addDays(today, -n), store, lots.map((s) => ({ ...s, store: 's|lidl' }))).map((x) => x.sure); expect(P(0, 's|lidl')).toEqual([true]); expect(P(0, S)).toEqual([false]); expect(P(3, 's|lidl')).toEqual([false]); expect(P(4, 's|lidl')).toEqual([]); const c = new AppDB('c' + uid()); await shop(c, ['pasta', 500]); await scan(c, rec(addDays(today, -3), [['pasta', 500]]), false); expect(await sum(c, 'pasta')).toBe(1000); expect(doubles((await load(c)).lots)).toEqual([]); await scan(db, rec(addDays(today, -3), [['pasta', 500]]), true); expect(await sum(db, 'pasta')).toBe(500); });
+  it('lo stesso scontrino da due telefoni, e lista su uno e scontrino sull\'altro', async () => {
+    const a = new AppDB('a' + uid()), b = new AppDB('b' + uid()); const r = rec(today, [['pasta', 500], ['pasta', 500], ['latte', 1000]]); await scan(a, r); await wait(); await scan(b, r); await swap(a, b); expect([await a.receipts.count(), await a.prices.count(), await sum(a, 'pasta'), await sum(b, 'latte')]).toEqual([1, 3, 1000, 1000]); await expect(scan(a, r)).rejects.toThrow('GIA_IMPORTATO');
+    const c = new AppDB('c' + uid()), e = new AppDB('e' + uid()); await shop(c, ['pasta', 500], ['uova', 6]); const l = (await load(c)).stock.find((s) => s.food === 'pasta')!; await take(c, [{ id: l.id, qty: 200 }], 'consumo'); await scan(e, rec(today, [['pasta', 500], ['uova', 6]])); await swap(c, e); expect(await sum(c, 'pasta')).toBe(800); await reconcile(c); await wait(); await reconcile(e); await swap(c, e); for (const db of [c, e]) expect([await sum(db, 'pasta'), await sum(db, 'uova')]).toEqual([300, 6]); expect(await reconcile(c)).toBe(0);
+  });
+  it('scontrino eliminato e reimportato non raddoppia', async () => { const db = new AppDB('c' + uid()); const r = rec(today, [['pasta', 1000]]); await scan(db, r); const s = (await load(db)).stock[0]; await take(db, [{ id: s.id, qty: 400 }], 'consumo'); await removeReceipt(db, (await db.receipts.toArray())[0].id); await scan(db, r); expect(await sum(db, 'pasta')).toBe(600); });
+});
+describe('1.5 protezione dei dati', () => {
+  it('promemoria e PIN: serve una copia recente', () => { const d = (backupAt: string | null, n = 10) => ({ backupAt, stock: Array(n).fill(0), receipts: [], diary: [] }) as never; const now = new Date(today + 'T12:00').getTime(); const ago = (n: number) => new Date(now - n * 86400e3).toISOString(); expect(safety(d(null), undefined, today, now)).toMatchObject({ ok: false, due: true }); expect(safety(d(null, 2), undefined, today, now).due).toBe(false); expect(safety(d(ago(5)), undefined, today, now)).toMatchObject({ ok: true, due: false, days: 5 }); expect(safety(d(ago(31)), undefined, today, now).due).toBe(true); expect(safety(d(null), { at: now - 86400e3 } as never, today, now)).toMatchObject({ ok: true, due: false, family: true }); expect(safety(d(null), { at: now - 9 * 86400e3 } as never, today, now)).toMatchObject({ ok: false, due: true }); });
 });

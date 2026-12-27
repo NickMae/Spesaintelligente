@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppDB, uid, type Person } from '../core/db';
 import { load, type Data } from '../core/data';
 import { iso } from '../core/dates';
+import { tidy } from '../core/inventory';
 import { hasPin, tryPin } from '../core/lock';
 import type { Meal } from '../core/recipes';
 import { put } from '../core/store';
@@ -29,7 +30,7 @@ export function App() {
   const [d, setD] = useState<Data | null>(null); const [err, setErr] = useState(''); const [route, setRoute] = useState<Route>('home'); const [param, setParam] = useState<string>(); const [toast, setToast] = useState<{ t: string; bad?: boolean } | null>(null); const [more, setMore] = useState(false);
   const [rec, setRec] = useState<{ id: string; date?: string; meal?: Meal } | null>(null); const [locked, setLocked] = useState<boolean | null>(null); const [wait, setWait] = useState<ServiceWorker | null>(null); const [today, setToday] = useState(iso()); const timer = useRef(0); const hiddenAt = useRef(0);
   const refresh = useCallback(async () => setD(await load(db)), []);
-  useEffect(() => { hasPin(db).then((l) => { setLocked(l); return refresh(); }).catch((e) => setErr(message(e))); navigator.storage?.persist?.().catch(() => undefined); }, [refresh]);
+  useEffect(() => { hasPin(db).then(async (l) => { setLocked(l); await tidy(db); return refresh(); }).catch((e) => setErr(message(e))); navigator.storage?.persist?.().catch(() => undefined); }, [refresh]);
   // Al rientro si aggiorna il giorno e, con il PIN attivo, dopo due minuti si blocca di nuovo.
   useEffect(() => { const f = async () => { if (document.hidden) { hiddenAt.current = Date.now(); return; } setToday(iso()); if (hiddenAt.current && Date.now() - hiddenAt.current > 120_000 && (await hasPin(db))) setLocked(true); }; document.addEventListener('visibilitychange', f); return () => document.removeEventListener('visibilitychange', f); }, []);
   useEffect(() => {

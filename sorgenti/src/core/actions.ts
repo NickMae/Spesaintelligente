@@ -11,6 +11,7 @@ import { fingerprint, type Parsed } from './receipt';
 import type { Meal, Recipe } from './recipes';
 import { build as buildShop, demand, restock } from './shopping';
 import { dishClass } from './storage';
+import { adopt, pairs, receiptId } from './spesa';
 import { del, put, tx } from './store';
 import { memo } from './text';
 
@@ -52,23 +53,28 @@ export async function syncShop(db: AppDB, d: Data, from: string, to: string) {
   await tx(db, async () => { await del(db, 'shop', drop); await put<ShopItem>(db, 'shop', rows); }); return rows.length;
 }
 export interface Bought { item: ShopItem; qty: number; place: Stock['place']; expires?: string; cents?: number }
-export const buy = (db: AppDB, d: Data, list: Bought[], store?: string) => tx(db, async () => {
+export const buy = (db: AppDB, d: Data, list: Bought[], store?: string, /** già entrati con lo scontrino: escono solo dalla lista */ same: Set<string> = new Set(), /** simili a uno scontrino, ma confermati diversi */ other: Set<string> = new Set()) => tx(db, async () => {
   const today = iso();
   for (const b of list) {
-    const f = d.cat.get(b.item.food ?? ''); const s = build({ food: f, name: f?.name ?? b.item.name, qty: b.qty, unit: b.item.unit, place: b.place, bought: today, ...(b.expires ? { expires: b.expires } : {}) }); await add(db, [{ ...s, src: 'lista', ...(store ? { store } : {}) }], 'Acquisto', { cents: () => b.cents });
+    if (same.has(b.item.id)) continue;
+    const f = d.cat.get(b.item.food ?? ''); const s = build({ food: f, name: f?.name ?? b.item.name, qty: b.qty, unit: b.item.unit, place: b.place, bought: today, ...(b.expires ? { expires: b.expires } : {}) }); await add(db, [{ ...s, src: 'lista', ...(store ? { store } : {}), ...(other.has(b.item.id) ? { single: true } : {}) }], 'Acquisto', { cents: () => b.cents });
     if (b.cents && f && store) await put<Price>(db, 'prices', { id: uid(), food: f.id, name: f.name, store, date: today, cents: b.cents, qty: b.qty, unit: f.unit, source: 'manuale' });
   }
   await del(db, 'shop', list.map((b) => b.item.id));
 });
 /** Scontrino confermato: prezzi pagati, storico, dispensa e abbinamenti ricordati per la prossima volta. */
-export const saveReceipt = (db: AppDB, d: Data, p: Parsed, storeId: string, storeName: string, toStock: boolean) => tx(db, async () => {
-  const id = uid(); const hash = fingerprint({ ...p, store: storeName }); if (await db.receipts.where('hash').equals(hash).count()) throw new Error('GIA_IMPORTATO');
-  await put<Receipt>(db, 'receipts', { id, hash, store: storeId, date: p.date, total: p.total, discount: p.discount, lines: p.lines });
-  for (const l of p.lines) {
-    if (l.skip || !l.food) continue; const f = d.cat.get(l.food)!; const paid = l.cents - l.discount;
-    if (l.qty > 0 && paid > 0) await put<Price>(db, 'prices', { id: uid(), food: f.id, name: f.name, store: storeId, date: p.date, cents: paid, qty: l.qty, unit: f.unit, source: 'scontrino', receipt: id, ...(l.discount ? { promo: true, from: p.date, to: p.date, normal: l.cents } : {}) });
-    const k = memo(l.text); if (k) await put(db, 'learned', { id: k, food: f.id, ...(l.qty > 0 ? { qty: l.qty } : {}) } as never);
-    if (toStock) { const old = d.stock.filter((s) => s.food === f.id && s.rough).map((s) => s.id); if (old.length) await del(db, 'stock', old); await add(db, [rough(f, iso(), p.date, l.qty)], 'Scontrino'); const s = await db.shop.get('m|' + f.id); if (s) await del(db, 'shop', s.id); }
+export const saveReceipt = (db: AppDB, d: Data, p: Parsed, storeId: string, storeName: string, toStock: boolean, /** risposta ai dubbi: sono gli stessi già segnati dalla lista? */ doubt = false) => tx(db, async () => {
+  const hash = fingerprint({ ...p, store: storeName }); const id = receiptId(storeName, p.date, p.total); if ((await db.receipts.get(id)) || (await db.receipts.where('hash').equals(hash).count())) throw new Error('GIA_IMPORTATO'); const rec: Receipt = { id, upd: 0, hash, store: storeId, date: p.date, total: p.total, discount: p.discount, lines: p.lines };
+  // Id ricavati dallo scontrino: caricato da due telefoni resta uno solo, con le stesse righe.
+  await put<Receipt>(db, 'receipts', rec); const nth = new Map<string, number>(); const good = p.lines.filter((l) => !l.skip && l.food); const pair = toStock ? pairs(new Set(good.map((l) => l.food!)), p.date, storeId, await db.stock.toArray()) : []; const taken = new Set<string>();
+  for (const x of pair) { if (!x.sure && !doubt) { await put<Stock>(db, 'stock', { ...x.lot, single: true }); continue; } if (taken.has(x.lot.food!)) continue; taken.add(x.lot.food!); await adopt(db, x.lot, rec, good.filter((l) => l.food === x.lot.food)); }
+  for (const l of good) {
+    const f = d.cat.get(l.food!)!; const paid = l.cents - l.discount; const k = nth.get(f.id) ?? 0; nth.set(f.id, k + 1); const key = `${id}|${f.id}|${k}`;
+    if (l.qty > 0 && paid > 0) await put<Price>(db, 'prices', { id: 'p|' + key, food: f.id, name: f.name, store: storeId, date: p.date, cents: paid, qty: l.qty, unit: f.unit, source: 'scontrino', receipt: id, ...(l.discount ? { promo: true, from: p.date, to: p.date, normal: l.cents } : {}) });
+    const m = memo(l.text); if (m) await put(db, 'learned', { id: m, food: f.id, ...(l.qty > 0 ? { qty: l.qty } : {}) } as never); if (!toStock) continue;
+    const item = await db.shop.get('m|' + f.id); if (item) await del(db, 'shop', item.id); if (taken.has(f.id)) continue;
+    const old = d.stock.filter((s) => s.food === f.id && s.rough && s.src !== 'scontrino'); if (old.length) await take(db, old.map((s) => ({ id: s.id, qty: s.qty })), 'correzione', 'Sostituito dallo scontrino');
+    await add(db, [{ ...rough(f, iso(), p.date, l.qty), id: 's|' + key, src: 'scontrino', store: storeId, receipt: id }], 'Scontrino');
   }
 });
 export const removeReceipt = (db: AppDB, id: string) => tx(db, async () => { await del(db, 'prices', (await db.prices.filter((p) => p.receipt === id).primaryKeys()) as string[]); await del(db, 'receipts', id); });

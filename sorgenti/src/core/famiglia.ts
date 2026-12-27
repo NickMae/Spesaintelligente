@@ -2,6 +2,7 @@ import { changed, collect, keyFor, merge, newSalt, openWith, saltOf, sealWith, t
 import { DATA, type AppDB, type Dead, type Move, type Row } from './db';
 import { sameMove } from './movimenti';
 import { NetError, script } from './net';
+import { reconcile } from './spesa';
 
 /** Spazio di famiglia: un file cifrato nel Google Drive di uno dei due, letto e scritto dal suo script personale (src/data/famiglia-script.js). */
 export interface Link { /** indirizzo e chiave, da dare all'altra persona */ code: string; url: string; key: CryptoKey; salt: string; giro: number; sig?: string; /** ultimo allineamento riuscito */ at?: number }
@@ -39,7 +40,7 @@ export async function join(db: AppDB, code: string, how: 'sostituisci' | 'unisci
 export async function sync(db: AppDB, app: string): Promise<{ news: boolean; sent: boolean } | null> {
   const l = await link(db); if (!l) return null; const same = async () => (await link(db))?.code === l.code; let news = false, sent = false, local = await mine(db); let r = await ask(l.url, { op: 'leggi', giro: l.giro }); let push = sigOf(local) !== l.sig;
   for (let i = 0; ; i++) {
-    if (r.testo) { if (saltOf(r.testo) !== l.salt) throw new Error('FAMIGLIA_CAMBIATA'); const far = await openWith(r.testo, l.key); if (!(await same())) return null; news = changed(await merge(db, far)) || news; local = await mine(db); push = ahead(local, far); }
+    if (r.testo) { if (saltOf(r.testo) !== l.salt) throw new Error('FAMIGLIA_CAMBIATA'); const far = await openWith(r.testo, l.key); if (!(await same())) return null; news = changed(await merge(db, far)) || news; if (await reconcile(db)) news = true; local = await mine(db); push = ahead(local, far); }
     // File cestinato: si ricrea da questo telefono.
     else if (r.testo === '') push = true;
     if (!push || !(await same())) break; if (i === 5) throw new NetError('script');
