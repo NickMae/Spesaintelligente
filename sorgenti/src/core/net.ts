@@ -6,4 +6,4 @@ export async function read<T>(url: string): Promise<T> {
   try { r = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(15000) }); } catch { throw new NetError('rete'); }
   if (r.status === 429) throw new NetError('limite'); if (!r.ok && r.status !== 404) throw new NetError('fonte'); return r.json() as Promise<T>;
 }
-export const why = (e: unknown) => (e instanceof NetError ? { rete: 'Non c\'è connessione: uso gli ultimi dati salvati.', limite: 'Troppe richieste ravvicinate: riprova tra un minuto.', fonte: 'La fonte non risponde: uso gli ultimi dati salvati.' }[e.code] : 'Operazione non riuscita.');
+export const why = (e: unknown) => (e instanceof NetError ? { rete: navigator.onLine === false ? 'Non c\'è connessione: uso gli ultimi dati salvati.' : 'La fonte non è raggiungibile adesso: uso gli ultimi dati salvati.', limite: 'Troppe richieste ravvicinate: riprova tra un minuto.', fonte: 'La fonte non risponde: uso gli ultimi dati salvati.' }[e.code] : 'Operazione non riuscita.');

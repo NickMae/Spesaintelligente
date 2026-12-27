@@ -1,4 +1,4 @@
-# Titoli scritti a mano. Tra le ricette inglesi solo queste entrano nel menu automatico; le altre si trovano con la ricerca.
+# Titoli scritti a mano. Tra le ricette inglesi solo queste entrano nel menu automatico; le altre, e quelle con ! davanti, si trovano con la ricerca.
 albanian-vegetable-pie|Torta salata albanese di spinaci e feta
 20-minute-beef-stroganoff|Manzo alla Stroganoff veloce
 40-cloves-in-a-roast-chicken|Pollo arrosto con 40 spicchi d'aglio
@@ -35,7 +35,7 @@ bean-balls|Polpette di fagioli
 black-eyed-peas-and-kale|Fagioli dall'occhio e cavolo nero
 bobotie|Bobotie, sformato sudafricano di carne
 boeuf-bourguignon|Boeuf bourguignon
-boiled-yellow-split-peas|Piselli spezzati gialli bolliti
+boiled-yellow-split-peas|!Piselli spezzati gialli bolliti
 boxty-irish-potato-cakes|Boxty, frittelle irlandesi di patate
 breaded-potato-wedges|Spicchi di patate impanati
 booyah-chicken-vegetable-stew|Stufato di pollo e verdure
@@ -83,9 +83,9 @@ country-roast-chicken|Pollo arrosto alla campagnola
 crab-and-corn-salad|Insalata di granchio e mais
 cuban-picadillo|Picadillo cubano di carne
 crispy-roast-potatoes|Patate arrosto croccanti
-creamed-corn|Mais alla panna
+creamed-corn|!Mais alla panna
 creamy-tomato-and-bean-soup|Crema di pomodoro e fagioli
-curried-rice|Riso al curry
+curried-rice|!Riso al curry
 dahi-baingana-fried-eggplant-in-yogurt|Melanzane fritte nello yogurt
 curry-chicken-ii|Pollo al curry, seconda versione
 cullen-skink-haddock-and-potato-soup|Zuppa scozzese di pesce affumicato e patate
@@ -99,7 +99,7 @@ dutch-oven-beans|Fagioli in casseruola
 duck-a-orange|Anatra all'arancia
 east-african-beef-pilaf|Riso pilaf con manzo
 eggplant-and-chickpea-skillet|Melanzane e ceci in padella
-eggplant-and-tahini-moutabbal|Crema di melanzane e tahina
+eggplant-and-tahini-moutabbal|!Crema di melanzane e tahina
 egyptian-lentil-stew|Stufato egiziano di lenticchie
 ensalada-rusa-uruguayan-potato-salad|Insalata russa all'uruguaiana
 english-pea-salad|Insalata di piselli
@@ -110,7 +110,7 @@ fast-food-french-fries|Patatine fritte
 family-pizza|Pizza di famiglia
 french-omelette|Omelette francese
 french-canadian-shepherd-s-pie-pate-chinois|Pasticcio di carne, mais e patate
-fresh-egg-pasta-pasta-fresca-uovo|Pasta fresca all'uovo
+fresh-egg-pasta-pasta-fresca-uovo|!Pasta fresca all'uovo
 fribourg-omelet|Omelette di Friburgo
 fried-eggs|Uova fritte
 fried-chicken|Pollo fritto
@@ -137,7 +137,7 @@ hashbrown-casserole|Sformato di patate grattugiate
 hamburgers-encrusted-with-black-pepper|Hamburger al pepe nero
 home-fries|Patate in padella
 huevos-rancheros|Huevos rancheros
-indian-rice|Riso all'indiana
+indian-rice|!Riso all'indiana
 indian-potatoes|Patate all'indiana
 indian-butter-chicken-i|Pollo al burro all'indiana
 italian-chicken-rolls|Involtini di pollo
@@ -181,7 +181,7 @@ midwestern-chicken-wings|Alette di pollo
 microwaved-artichoke|Carciofo al microonde
 mexican-rice-i|Riso alla messicana
 microwave-salmon-in-a-parchment-envelope|Salmone al cartoccio nel microonde
-microwaved-basmati-rice|Riso basmati al microonde
+microwaved-basmati-rice|!Riso basmati al microonde
 moqueca-de-peixe-brazilian-seafood-stew|Moqueca, pesce in umido alla brasiliana
 moussaka-bulgarian|Moussaka alla bulgara
 ragu-with-pasta|Pasta al ragù
@@ -191,7 +191,7 @@ new-england-clam-chowder|Crema di vongole del New England
 murghi-korma-chicken-korma|Pollo korma
 nigerian-rice-and-beans-jollof|Riso jollof con fagioli
 creamy-tomato-basil-soup|Crema di pomodoro e basilico
-onion-confit|Cipolle confit
+onion-confit|!Cipolle confit
 paella-valenciana|Paella valenciana
 pabellon-criollo-venezuelan-rice-and-beans-with-steak|Riso, fagioli e manzo alla venezuelana
 oven-roasted-potatoes|Patate arrosto
@@ -260,9 +260,9 @@ shakshuka-bil-lahm-libyan-meat-shakshuka|Shakshuka con carne
 sirene-po-shopski-bulgarian-cheese-and-tomatoes|Formaggio e pomodori al forno alla bulgara
 simple-tarragon-quiche|Quiche al dragoncello
 skillet-lasagna|Lasagne in padella
-simple-spaghetti|Spaghetti semplici
+simple-spaghetti|!Spaghetti semplici
 sindhi-spiced-moong-dal|Lenticchie moong speziate
-simple-boiled-chickpeas|Ceci bolliti
+simple-boiled-chickpeas|!Ceci bolliti
 smoking-shrimp-creole|Gamberi alla creola
 smokey-millet-super-grain-bowl-with-crispy-tofu|Ciotola di miglio con tofu croccante
 soso-coconut-rice|Riso al cocco
@@ -280,10 +280,10 @@ spiced-chicken-with-sour-cream|Pollo speziato con panna acida
 spice-rubbed-grilled-chicken-breast|Petto di pollo alle spezie alla griglia
 spinach-mushroom-pesto-spaghetti|Spaghetti al pesto con spinaci e funghi
 spinach-mushroom-omelet|Omelette con spinaci e funghi
-steamed-basmati-rice|Riso basmati al vapore
+steamed-basmati-rice|!Riso basmati al vapore
 steamed-artichoke|Carciofo al vapore
 steak-and-peppers|Bistecca e peperoni
-steamed-rice|Riso al vapore
+steamed-rice|!Riso al vapore
 stir-fried-seafood-with-noodles|Noodles saltati con frutti di mare
 steak-bacon-and-arugula-salad|Insalata di bistecca, pancetta e rucola
 steak-au-poivre-pepper-steak|Bistecca al pepe

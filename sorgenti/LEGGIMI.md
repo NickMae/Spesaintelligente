@@ -85,10 +85,10 @@ Provato in automatico (Chromium con schermo da iPhone e WebKitGTK), **non ancora
 | Dispensa, scadenze, avanzi, congelati, scorte minime, sprechi | completa |
 | Lista della spesa, acquisto, QR, confronto negozi | completa |
 | Scontrini con OCR | funziona su uno scontrino di prova; con quelli veri serve controllo |
-| Offerte dei supermercati | da API; provata con risposte finte della stessa forma di quelle vere; copre solo i prodotti in volantino |
+| Offerte dei supermercati | da API; provate sul sito pubblicato (Milano, 27 dicembre 2026: 322 offerte per 60 prodotti, circa 65 abbinamenti sbagliati poi esclusi con regole); qualche errore resta possibile; coprono solo i prodotti in volantino |
 | Foto di frigo e dispensa | da confermare. Su 648 foto reali di frutta, verdura e cartoni, un prodotto per foto: giusto al primo posto 80%, tra i primi 5 99%. Copre 356 alimenti su 392; con molti prodotti sovrapposti qualcosa sfugge |
 | Codici a barre | provato con un codice e una scheda di prova |
-| Ricettario | 4.350 da Wikibooks (658 italiane, 3.692 tradotte in automatico) più 72 dell'app; 417 di Wikibooks entrano nel menu automatico |
+| Ricettario | 4.350 da Wikibooks (658 italiane, 3.692 tradotte in automatico) più 72 dell'app; 405 di Wikibooks entrano nel menu automatico |
 | Meal prep, nutrizione, analisi, backup, unione, PIN | completa |
 | Promemoria | tramite Calendario |
 

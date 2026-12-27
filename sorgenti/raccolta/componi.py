@@ -39,8 +39,8 @@ for r in base:
         r['i'] = [{**i, 'x': x or i['x']} for i, x in zip(r['i'], ing)]; r['p'] = [x or s for x, s in zip(st, r['p'])]
         r['n'] = re.sub(r'^Utente:[^/]+/', '', r['n']); r['n'] = re.sub(r'\b(i{1,3}|iv|vi{0,3}|ix|x)$', lambda m: m[0].upper(), r['n'])
         hand = TIT.pop(r['id'][4:], None)
-        if hand: r['n'] = hand
-        if miss or not hand: r['g'] = 0
+        if hand: r['n'] = hand.lstrip('!')
+        if miss or not hand or hand[0] == '!': r['g'] = 0
     else:
         if r['id'][4:] in DOLCI: r['y'], r['e'] = 'dolce', '🍰'
         if r['n'] in SECONDI: r['y'] = 'secondo'

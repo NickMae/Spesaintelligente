@@ -58,7 +58,7 @@ export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
         const s = starch(r); if (s) v -= weekStarch.filter((x) => x.s === s && Math.abs(diff(x.d, date)) <= 1).length * 1.5 + weekStarch.filter((x) => x.s === s).length * 0.25;
         const k = kcal.get(r.id)!; if (k && (k < 330 || k > 900)) v -= 0.8; if (meal === 'pranzo' && r.minutes > 45) v -= 0.8;
       }
-      if (r.minutes <= limit * 0.6) v += 0.3; if (r.src) v -= r.src.wiki === 'en' ? 1.5 : 0.7; if (r.guess?.servings) v -= 0.4;
+      if (r.minutes <= limit * 0.6) v += 0.3; if (r.src) v -= r.src.wiki === 'en' ? 0.5 : 0.15; if (r.guess?.servings) v -= 0.2;
       if (o.budget) { const c = recipeCost(r, portions, i.prices, i.cat, o.today); if (c.known && !c.missing.length) { const share = o.budget / slots.length * (isMain ? 1.35 : 0.5); if (c.cents > share) v -= Math.min(4, (c.cents / share - 1) * 2.5); if (spent + c.cents > o.budget) v -= 3; } }
       return { r, v: v + rand() * 1.1, why };
     };
