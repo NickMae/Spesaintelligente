@@ -10,7 +10,7 @@ export interface Recipe {
   /** Classe di conservazione se tutto il piatto si può preparare prima. */
   whole?: string; freezes?: boolean; rawEgg?: boolean; /** pesce o carne crudi */ raw?: boolean; custom?: boolean; upd?: number;
   /** Ingredienti che il catalogo non conosce. */
-  extra?: string[]; src?: { wiki: 'it' | 'en' | 'art'; page: string; rev: number }; guess?: { time?: boolean; servings?: boolean }; /** abbastanza completa per il menu automatico */ grade?: boolean; /** italiana con tutti gli ingredienti riconosciuti: si può proporre in base alla dispensa */ fit?: boolean; /** indirizzo da cui l'hai importata */ url?: string; orig?: string;
+  extra?: string[]; src?: { wiki: 'it' | 'en' | 'art'; page: string; rev: number }; guess?: { time?: boolean; servings?: boolean }; /** abbastanza completa per il menu automatico */ grade?: boolean; /** italiana con tutti gli ingredienti riconosciuti: si può proporre in base alla dispensa */ fit?: boolean; /** indirizzo da cui l'hai importata */ url?: string; /** importata con il controllo di tutte le righe */ checked?: boolean; orig?: string;
 }
 const M: Record<string, Meal> = { C: 'colazione', P: 'pranzo', D: 'cena', S: 'spuntino' };
 function parseAll(text: string): Recipe[] {

@@ -16,7 +16,7 @@ export interface Food {
   g: number;
   place: Place; allergens: string[]; icon: string; alias: string[]; keep?: string; days?: number;
   /** Valori per 100 g, null se il dato non esiste. */
-  nutr: Vec | null; approx: boolean; source: string; custom?: boolean;
+  nutr: Vec | null; approx: boolean; source: string; custom?: boolean; /** creato a mano: allergeni letti sull'etichetta */ checked?: boolean;
 }
 export const ALLERGENS = ['glutine', 'latte', 'uova', 'pesce', 'crostacei', 'molluschi', 'soia', 'arachidi', 'frutta a guscio', 'sedano', 'senape', 'sesamo', 'solfiti', 'lupini'];
 export const CATS = ['verdura', 'frutta', 'carne', 'pesce', 'salumi', 'uova', 'latticini', 'formaggi', 'legumi', 'cereali', 'pane', 'conserve', 'condimenti', 'spezie', 'dolci', 'frutta secca', 'bevande', 'altro'];

@@ -13,7 +13,7 @@ export function demand(meals: PlanMeal[], recipes: Map<string, Recipe>, people: 
   const d = (food: string) => { let x = m.get(food); if (!x) m.set(food, (x = { food, need: 0, have: 0, buy: 0, why: [] })); return x; };
   for (const meal of [...meals].filter((x) => !x.out && !x.cooked && x.date >= today).sort((a, b) => a.date.localeCompare(b.date) || a.meal.localeCompare(b.meal))) for (const id of meal.dishes) {
     const r = recipes.get(id); if (!r) continue; const portions = portionsOf(people, meal.eaters); const base = rows.some((s) => s.kind === 'base' && s.recipe === r.id && s.qty >= portions - 0.01);
-    if (base) { rows = usage(r, portions, rows, cat, meal.date, false).rows; }
+    if (base) { rows = usage(r, portions, rows, cat, meal.date, people, false).rows; }
     for (const i of r.ingredients) {
       if (i.food === 'acqua' || (base && i.ahead === 'base')) continue;
       const need = (i.qty * portions) / r.servings; const x = d(i.food); x.need += need; if (!x.why.includes(r.name)) x.why.push(r.name); if (!i.qty) { if (!i.optional && !available(rows, i.food, meal.date)) x.some = true; continue; }

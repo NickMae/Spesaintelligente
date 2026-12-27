@@ -12,7 +12,7 @@ export interface Person extends Row { name: string; age?: number; sex?: 'f' | 'm
 export interface Stock extends Row { /** quantità non misurata: confezione tipica */ rough?: boolean; food?: string; name: string; brand?: string; qty: number; full: number; unit: AnyUnit; place: Place; bought?: string; expires?: string; /** scadenza stimata, non letta sulla confezione */ est?: boolean; /** durata di sola qualità: passata la data si controlla, non si butta */ soft?: boolean; opened?: string; prepared?: string; frozen?: string; kind: Kind; recipe?: string; note?: string }
 export type MoveKind = 'carico' | 'consumo' | 'buttato' | 'correzione';
 export interface Move extends Row { date: string; food?: string; name: string; qty: number; unit: AnyUnit; kind: MoveKind; reason?: string; cents?: number }
-export interface PlanMeal extends Row { date: string; meal: Meal; dishes: string[]; text?: string; out?: boolean; locked?: boolean; eaters: string[]; cooked?: boolean; /** usa avanzi già pronti */ leftover?: string; why?: string[] }
+export interface PlanMeal extends Row { date: string; meal: Meal; dishes: string[]; text?: string; out?: boolean; locked?: boolean; eaters: string[]; cooked?: boolean; /** usa avanzi già pronti */ leftover?: string; why?: string[]; /** avvisi letti e accettati da chi ha scelto il piatto */ seen?: string }
 export interface SavedMenu extends Row { name: string; days: { offset: number; meal: Meal; dishes: string[]; text?: string; out?: boolean }[] }
 export interface DiaryItem { recipe?: string; food?: string; name: string; qty: number; unit: AnyUnit; nutr: (number | null)[] | null; est?: boolean }
 export interface Diary extends Row { date: string; meal: Meal; person: string; items: DiaryItem[]; out?: boolean; planned?: string[] }

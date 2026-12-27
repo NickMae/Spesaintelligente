@@ -31,14 +31,14 @@ export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
   const count: Record<string, number> = {}; const weekStarch: { d: string; s: string }[] = []; const used = new Map<string, string[]>(); let spent = 0;
   const slots = Array.from({ length: o.days }, (_, k) => addDays(o.start, k)).flatMap((date) => ORDER.filter((m) => o.meals.includes(m) || fixed.has(mealId(date, m))).map((meal) => ({ date, meal })));
   const main = slots.filter((s) => s.meal === 'pranzo' || s.meal === 'cena').length; const f = main / 14;
-  const commit = (r: Recipe, date: string, portions: number) => { stock = usage(r, portions, stock, i.cat, date).rows; used.set(r.id, [...(used.get(r.id) ?? []), date]); spent += recipeCost(r, portions, i.prices, i.cat, o.today, i.typical).cents; };
+  const commit = (r: Recipe, date: string, portions: number) => { stock = usage(r, portions, stock, i.cat, date, i.people).rows; used.set(r.id, [...(used.get(r.id) ?? []), date]); spent += recipeCost(r, portions, i.prices, i.cat, o.today, i.typical).cents; };
   const note = (r: Recipe, date: string) => { if (r.meals.includes('pranzo') || r.meals.includes('cena')) { const p = prot.get(r.id)!; count[p] = (count[p] ?? 0) + 1; const s = starch(r); if (s) weekStarch.push({ d: date, s }); } };
   for (const m of i.fixed) if (m.leftover && !m.cooked) { const k = left.findIndex((s) => s.recipe === m.leftover); if (k >= 0) left.splice(k, 1); }
   // I pasti bloccati contano per varietà e scorte già prima di scegliere gli altri.
   for (const m of i.fixed) if (!m.out && !m.cooked) for (const d of m.dishes) { const r = byId.get(d); if (r) { note(r, m.date); used.set(r.id, [...(used.get(r.id) ?? []), m.date]); } }
   for (const { date, meal } of slots) {
     const id = mealId(date, meal); const keep = fixed.get(id);
-    if (keep) { if (!keep.out && !keep.cooked) for (const d of keep.dishes) { const r = byId.get(d); if (r) stock = usage(r, portionsOf(i.people, keep.eaters), stock, i.cat, date).rows; } continue; }
+    if (keep) { if (!keep.out && !keep.cooked) for (const d of keep.dishes) { const r = byId.get(d); if (r) stock = usage(r, portionsOf(i.people, keep.eaters), stock, i.cat, date, i.people.filter((p) => keep.eaters.includes(p.id))).rows; } continue; }
     if (date < o.today) continue;
     const eaters = i.people.map((p) => p.id); const portions = portionsOf(i.people, eaters); const isMain = meal === 'pranzo' || meal === 'cena';
     // Avanzi già pronti che bastano per tutti: si consumano per primi, entro la loro scadenza.
@@ -49,7 +49,7 @@ export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
     const wd = parse(date).getDay(); const limit = meal === 'colazione' || meal === 'spuntino' ? 20 : wd === 0 || wd === 6 ? o.timeWeekend : o.timeWeek;
     const soon = expiring(stock, date, 4); const near = new Set(soon.flatMap((s) => (s.food ? [s.food] : [])));
     const score = (r: Recipe) => {
-      const why: string[] = []; const m = match(r, portions, stock, i.cat, date); let v = (m.pct / 100) * 3; if (m.ready) why.push('Hai già tutto');
+      const why: string[] = []; const m = match(r, portions, stock, i.cat, date, i.people); let v = (m.pct / 100) * 3; if (m.ready) why.push('Hai già tutto');
       // La dispensa pesa più di ogni altro criterio, dopo allergie e varietà.
       if (stock.length || i.usual?.size) { const u = pantryUse(m, i.cat, near, i.usual); v += stock.length ? Math.max(-1.5, u.score / 22) : (u.score + 100) / 12; if (!u.foods.length && u.usual.length) why.push(`Con ${u.usual.slice(0, 2).map((x) => i.cat.get(x)?.name.toLowerCase()).join(' e ')} che comprate spesso`); if (!m.ready && u.foods.length) why.push(`Con ${u.foods.slice(0, 2).map((x) => i.cat.get(x)?.name.toLowerCase()).join(' e ')} che hai in casa`); }
       for (const s of soon) if (s.food && r.ingredients.some((x) => x.food === s.food)) { v += 2.4 - Math.max(0, diff(date, s.expires!)) * 0.35; why.push(`Usa ${s.name.toLowerCase()} in scadenza`); }
@@ -75,4 +75,10 @@ export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
   }
   return out;
 }
+/** Pasti da oggi in poi non adatti a chi li mangia: capita quando si aggiunge un'allergia a menu già fatto, o si riusa un menu vecchio. */
+export function issues(plan: PlanMeal[], recipes: Map<string, Recipe>, people: Person[], cat: Catalog, today: string): { m: PlanMeal; why: string[] }[] {
+  return plan.filter((m) => m.date >= today && !m.out && !m.cooked).flatMap((m) => { const eat = people.filter((p) => m.eaters.includes(p.id)); const why = [...m.dishes, ...(m.leftover ? [m.leftover] : [])].flatMap((id) => { const r = recipes.get(id); return r ? eat.flatMap((p) => blocks(r, p, cat).map((b) => `${p.name}, ${r.name}: ${b}`)) : []; }); return why.length && m.seen !== why.join('|') ? [{ m, why }] : []; });
+}
+/** Testo degli avvisi di un pasto, da ricordare quando qualcuno lo sceglie comunque: se cambiano, l'avviso torna. */
+export const accepted = (m: PlanMeal, recipes: Map<string, Recipe>, people: Person[], cat: Catalog) => issues([{ ...m, seen: undefined }], recipes, people, cat, m.date)[0]?.why.join('|');
 export const summary = (meals: PlanMeal[], recipes: Map<string, Recipe>, cat: Catalog) => { const c: Record<string, number> = {}; for (const m of meals) if (!m.out && (m.meal === 'pranzo' || m.meal === 'cena')) { const id = m.dishes[0] ?? m.leftover; const r = id ? recipes.get(id) : undefined; if (r) { const p = proteinOf(r, cat); c[p] = (c[p] ?? 0) + 1; } } return c; };

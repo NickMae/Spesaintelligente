@@ -1,7 +1,7 @@
 import type { Data } from './data';
 import { rough } from './inventario';
 import { uid, type AppDB, type Diary, type DiaryItem, type PlanMeal, type Prep, type PrepTask, type Price, type Receipt, type ShopItem, type Stock } from './db';
-import { iso } from './dates';
+import { iso, monday, week } from './dates';
 import { add, allocate, build, take } from './inventory';
 import { usage } from './match';
 import { recipeItem } from './nutrition';
@@ -19,7 +19,7 @@ export const diaryId = (date: string, meal: Meal, person: string) => `${date}|${
 export const saveDiary = (db: AppDB, date: string, meal: Meal, person: string, items: DiaryItem[], extra: Partial<Diary> = {}) => put<Diary>(db, 'diary', { id: diaryId(date, meal, person), date, meal, person, items, ...extra });
 /** Cucinato: scala la dispensa, registra chi ha mangiato quanto e mette via gli avanzi con la loro scadenza. */
 export const cook = (db: AppDB, d: Data, r: Recipe, o: { date: string; meal: Meal; eat: { person: string; portions: number }[]; cooked: number; plan?: PlanMeal; place?: 'frigo' | 'freezer' }) => tx(db, async () => {
-  const u = usage(r, o.cooked, await db.stock.toArray(), d.cat, o.date); await take(db, u.take, 'consumo', r.name);
+  const u = usage(r, o.cooked, await db.stock.toArray(), d.cat, o.date, d.people.filter((p) => o.eat.some((e) => e.person === p.id && e.portions > 0))); await take(db, u.take, 'consumo', r.name);
   for (const e of o.eat) if (e.portions > 0) { const id = diaryId(o.date, o.meal, e.person); const old = await db.diary.get(id); const rest = (old?.items ?? []).filter((x) => x.recipe !== r.id); await saveDiary(db, o.date, o.meal, e.person, [...rest, recipeItem(r, e.portions, d.cat)], o.plan ? { planned: o.plan.dishes } : {}); }
   const left = Math.round((o.cooked - o.eat.reduce((a, e) => a + e.portions, 0)) * 100) / 100;
   if (left >= 0.25) await add(db, [build({ name: r.name, qty: left, unit: 'porz', place: o.place ?? 'frigo', kind: 'avanzo', recipe: r.id, dish: dishClass(r), prepared: o.date })], 'Avanzi');
@@ -32,10 +32,15 @@ export const eatLeftover = (db: AppDB, d: Data, s: Stock, date: string, meal: Me
   if (r) for (const e of eat) if (e.portions > 0) { const old = await db.diary.get(diaryId(date, meal, e.person)); await saveDiary(db, date, meal, e.person, [...(old?.items ?? []), recipeItem(r, e.portions, d.cat)]); }
   if (plan) await put<PlanMeal>(db, 'plan', { ...plan, cooked: true });
 });
-export async function generateWeek(db: AppDB, d: Data, o: PlanOptions, days: string[]) {
-  const cur = d.plan.filter((m) => days.includes(m.date)); const fixed = cur.filter((m) => m.locked || m.cooked || m.out || m.date < o.today);
+export async function generateWeek(db: AppDB, d: Data, o: PlanOptions, days: string[], only?: Set<string>) {
+  const cur = d.plan.filter((m) => days.includes(m.date)); const fixed = cur.filter((m) => only ? !only.has(m.id) : m.locked || m.cooked || m.out || m.date < o.today);
   const out = generate({ recipes: [...d.recipes.values()], people: d.people, stock: d.stock, prefs: d.prefs, diary: d.diary, past: d.plan, prices: d.prices, typical: d.typical, usual: d.usual, cat: d.cat, fixed }, o);
+  if (only) out.splice(0, out.length, ...out.filter((m) => only.has(m.id)));
   await tx(db, async () => { await del(db, 'plan', cur.filter((m) => !fixed.includes(m)).map((m) => m.id)); await put<PlanMeal>(db, 'plan', out); }); return out;
+}
+/** Sostituisce solo i pasti indicati, anche se bloccati. Gli altri restano come sono. */
+export async function replaceMeals(db: AppDB, d: Data, ids: string[], seed: number, today = iso()) {
+  const starts = [...new Set(ids.map((i) => monday(i.slice(0, 10))))]; for (const start of starts) { const days = week(start); const cur = d.plan.filter((m) => days.includes(m.date)); await generateWeek(db, d, { start, days: 7, meals: [...new Set([...d.set.meals, ...cur.map((m) => m.meal)])], timeWeek: d.set.timeWeek, timeWeekend: d.set.timeWeekend, ...(d.set.budget ? { budget: d.set.budget } : {}), seed, today, sides: d.set.sides, leftovers: d.set.leftovers }, days, new Set(ids)); }
 }
 /** Ricalcola la lista dal menu, dalle scorte minime e dagli acquisti periodici. */
 export async function syncShop(db: AppDB, d: Data, from: string, to: string) {
