@@ -9,7 +9,7 @@ import type { Meal } from '../core/recipes';
 import { mend } from '../core/settimana';
 import { put } from '../core/store';
 import { message } from '../core/backup';
-import { Chips, Ico, Sheet, type P, type Route, type View } from './kit';
+import { Chips, Ico, Sheet, Toast, type P, type Route, type View } from './kit';
 import { Home } from './Home';
 import { Menu } from './Menu';
 import { Recipes } from './Recipes';
@@ -58,7 +58,7 @@ export function App() {
     <nav className="tab" aria-label="Principale">{TABS.map(([r, n, i]) => <button key={r} aria-current={route === r ? 'page' : undefined} onClick={() => go(r)}><Ico n={i} />{n}</button>)}</nav>
     {more && <Sheet title="Tutte le sezioni" close={() => setMore(false)}><section className="card list">{MORE.map(([r, i, n, s]) => <button key={r} className="li" onClick={() => go(r)}><span className="em">{i}</span><span className="g"><strong>{n}</strong><small>{s}</small></span></button>)}</section></Sheet>}
     {rec && <RecipeSheet key={rec.id} v={v} {...rec} close={() => setRec(null)} />}
-    {toast && <div className={toast.bad ? 'toast bad' : 'toast'} role={toast.bad ? 'alert' : 'status'}>{toast.t}</div>}
+    <Toast toast={toast} />
   </>;
 }
 function Pin({ open }: { open: () => void }) {
@@ -68,8 +68,8 @@ function Pin({ open }: { open: () => void }) {
 }
 function Welcome({ v, toast }: { v: View; toast: { t: string; bad?: boolean } | null }) {
   const [names, setNames] = useState(['', '']); const [al, setAl] = useState<string[][]>([[], []]); const list = names.map((n, i) => ({ name: n.trim(), allergies: al[i] ?? [] })).filter((x) => x.name); const [imp, setImp] = useState(false); const [fam, setFam] = useState(false);
-  if (fam) return <main><FamilySpace v={v} /><button className="plain" onClick={() => { setFam(false); }}>Indietro</button>{toast && <div className={toast.bad ? 'toast bad' : 'toast'} role="status">{toast.t}</div>}</main>;
-  if (imp) return <main><Settings {...v} only="ripristina" /><button className="plain" onClick={() => setImp(false)}>Indietro</button>{toast && <div className={toast.bad ? 'toast bad' : 'toast'} role="status">{toast.t}</div>}</main>;
+  if (fam) return <main><FamilySpace v={v} /><button className="plain" onClick={() => { setFam(false); }}>Indietro</button><Toast toast={toast} /></main>;
+  if (imp) return <main><Settings {...v} only="ripristina" /><button className="plain" onClick={() => setImp(false)}>Indietro</button><Toast toast={toast} /></main>;
   return <main>
     <div className="hero"><span className="pic" aria-hidden="true">🍅</span><h2>La cucina di casa, organizzata</h2><p>Menu, ricette, dispensa e spesa. I dati restano su questo telefono, o nel vostro spazio di famiglia.</p></div>
     <section className="card"><h2>Chi mangia a casa?</h2>{names.map((n, i) => <Fieldish key={i} n={n} i={i} set={(x) => setNames(names.map((y, j) => (j === i ? x : y)))} al={al[i] ?? []} setAl={(l) => setAl(names.map((_, j) => (j === i ? l : al[j] ?? [])))} />)}<button className="second" onClick={() => setNames([...names, ''])}>Aggiungi una persona</button></section>

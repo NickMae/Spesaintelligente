@@ -52,3 +52,9 @@ export async function share(name: string, data: string, type: string) {
   const f = new File([data], name, { type }); if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
+
+/** Avviso breve. Sta nello strato più alto del browser, altrimenti una finestra aperta lo copre. */
+export function Toast({ toast }: { toast: { t: string; bad?: boolean } | null }) {
+  const ref = useRef<HTMLDivElement>(null); useEffect(() => { const e = ref.current; if (e?.showPopover) { if (e.matches(':popover-open')) e.hidePopover(); e.showPopover(); } }, [toast]);
+  return toast && <div ref={ref} popover="manual" className={toast.bad ? 'toast bad' : 'toast'} role={toast.bad ? 'alert' : 'status'}>{toast.t}</div>;
+}

@@ -186,3 +186,6 @@ Nessun nuovo servizio, nessuna nuova voce di menu, formato dei dati ancora 3: so
 - `local.attesa`: pasto in attesa mentre si legge la ricetta, valido 45 minuti; serve se iOS chiude l'app
 - **Scritta a mano**: nell'editor gli ingredienti si scrivono tutti insieme (`readIngredients`). Pezzi di alimenti misurati a peso ("1 cipolla") restano senza grammi e l'app lo segnala
 - Provato: codice eseguito in Chromium su una pagina di prova. **Non provati**: il comando su iPhone vero e le pagine dei singoli siti
+- Senza comando: PDF "Pagina intera" di Safari, screenshot o testo. Se qualcosa non va, il motivo resta scritto nella finestra
+- **Avvisi** (`Toast` in `ui/kit.tsx`): `popover`, così restano sopra le finestre aperte. Fino alla 2.1.0 erano coperti
+- **Scontrini salvati** (`ui/Receipts.tsx`): elenco per mese, ricerca e contenuto riga per riga, con il testo originale. In Spesa, Scontrini e in Spesa e sprechi. Foto e PDF non si conservano
