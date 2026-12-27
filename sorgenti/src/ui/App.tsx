@@ -32,7 +32,9 @@ export function App() {
   const [d, setD] = useState<Data | null>(null); const [err, setErr] = useState(''); const [route, setRoute] = useState<Route>('home'); const [param, setParam] = useState<string>(); const [toast, setToast] = useState<{ t: string; bad?: boolean } | null>(null); const [more, setMore] = useState(false);
   const [rec, setRec] = useState<{ id: string; date?: string; meal?: Meal } | null>(null); const [locked, setLocked] = useState<boolean | null>(null); const [wait, setWait] = useState<ServiceWorker | null>(null); const [today, setToday] = useState(iso()); const timer = useRef(0); const hiddenAt = useRef(0);
   const refresh = useCallback(async () => setD(await load(db)), []);
-  useEffect(() => { hasPin(db).then(async (l) => { setLocked(l); await tidy(db); return refresh(); }).catch((e) => setErr(message(e))); navigator.storage?.persist?.().catch(() => undefined); }, [refresh]);
+  /** Si stava cercando una ricetta sul web per un pasto: si torna lì. */
+  const resume = useCallback(async () => { const w = (await db.local.get('attesa'))?.value as { date: string; meal: string; mode: string; at: number } | undefined; if (w && Date.now() - w.at < 45 * 60_000) { setRoute('menu'); setParam(`attesa:${w.date}|${w.meal}|${w.mode}`); } else { if (w) await db.local.delete('attesa'); setParam((p) => (p?.startsWith('attesa:') ? undefined : p)); } }, []);
+  useEffect(() => { hasPin(db).then(async (l) => { setLocked(l); await tidy(db); await refresh(); if (!l) await resume(); }).catch((e) => setErr(message(e))); navigator.storage?.persist?.().catch(() => undefined); }, [refresh, resume]);
   // Al rientro si aggiorna il giorno e, con il PIN attivo, dopo due minuti si blocca di nuovo.
   useEffect(() => { const f = async () => { if (document.hidden) { hiddenAt.current = Date.now(); return; } setToday(iso()); if (hiddenAt.current && Date.now() - hiddenAt.current > 120_000 && (await hasPin(db))) setLocked(true); }; document.addEventListener('visibilitychange', f); return () => document.removeEventListener('visibilitychange', f); }, []);
   useEffect(() => {
@@ -45,7 +47,7 @@ export function App() {
   const fam = useFamily(db, d, refresh);
   if (err) return <main><h1>Archivio non disponibile</h1><p>Il database non si apre. Non cancellare l'app: chiudila e riaprila.</p><small>{err}</small></main>;
   if (locked === null || !d) return <main><p className="busy" role="status">Apro la dispensa</p></main>;
-  if (locked) return <Pin open={() => setLocked(false)} />;
+  if (locked) return <Pin open={() => { void resume().finally(() => setLocked(false)); }} />;
   const v: View = { fam, db, d, today, refresh, go, param, say, run, menu: () => setMore(true), recipe: (id, c) => setRec({ id, date: c?.date, meal: c?.meal as Meal }) };
   if (!d.people.length) return <Welcome v={v} toast={toast} />;
   return <>

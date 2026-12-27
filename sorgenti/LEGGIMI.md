@@ -178,3 +178,11 @@ Nessun nuovo servizio, nessuna nuova voce di menu, formato dei dati ancora 3: so
 - Niente avviso ad app chiusa
 - Offerte e scorte valgono solo per i prodotti in volantino e per i negozi scelti
 - Fascia da 1 a 5 anni: solo indicazioni su tagli e cibi a rischio, nessuna quantità consigliata
+
+## Ricette dal web e scritte a mano (2.1)
+
+- **Prendi ricetta**: una pagina web non può leggere un altro sito, e gli indirizzi non bastano. Lo fa un comando rapido dell'iPhone, creato dall'utente una volta sola con `PAGE_CODE` (`core/importa.ts`): gira nella pagina aperta, prende la scheda `Recipe` che il sito pubblica per i motori di ricerca (o il testo, se manca) e la copia negli appunti. L'app la legge con un tocco; nessuna richiesta di rete
+- Ogni riga dell'elenco ingredienti diventa un alimento o resta tra le "Allergeni non verificabili": nessuna sparisce
+- `local.attesa`: pasto in attesa mentre si legge la ricetta, valido 45 minuti; serve se iOS chiude l'app
+- **Scritta a mano**: nell'editor gli ingredienti si scrivono tutti insieme (`readIngredients`). Pezzi di alimenti misurati a peso ("1 cipolla") restano senza grammi e l'app lo segnala
+- Provato: codice eseguito in Chromium su una pagina di prova. **Non provati**: il comando su iPhone vero e le pagine dei singoli siti

@@ -1,6 +1,6 @@
 {
   "name": "spesa-intelligente",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "PWA locale per menu, ricette, dispensa, spesa e nutrizione della famiglia",
   "private": true,
   "type": "module",
