@@ -147,3 +147,200 @@ pinoli|Pinoli|frutta secca|g|1|dispensa||🌰|Nuts, pine nuts, dried||
 uvetta|Uvetta|frutta secca|g|1|dispensa|solfiti|🍇|Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)|uva sultanina|
 succo-arancia|Succo d'arancia|bevande|ml|1.04|frigo||🧃|Orange juice, raw (Includes foods for USDA's Food Distribution Program)|succo arancia;spremuta|
 acqua|Acqua|bevande|ml|1|dispensa||💧||acqua naturale;acqua minerale;acqua frizzante|
+quinoa|Quinoa|cereali|g|1|dispensa||🌾|Quinoa, uncooked||
+bulgur|Bulgur|cereali|g|1|dispensa|glutine|🌾|Bulgur, dry|bulghur|
+miglio|Miglio|cereali|g|1|dispensa||🌾|Millet, raw||
+grano-saraceno|Grano saraceno|cereali|g|1|dispensa||🌾|Buckwheat|saraceno|
+riso-integrale|Riso integrale|cereali|g|1|dispensa||🍚|Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)||
+riso-basmati|Riso basmati|cereali|g|1|dispensa||🍚|Rice, white, long-grain, regular, raw, unenriched|riso thai;riso jasmine|
+semolino|Semola|cereali|g|1|dispensa|glutine|🌾|Semolina, unenriched|semolino;semola di grano duro;semola rimacinata|
+farina-integrale|Farina integrale|cereali|g|1|dispensa|glutine|🌾|Wheat flour, whole-grain, soft wheat||
+farina-riso|Farina di riso|cereali|g|1|dispensa||🍚|Rice flour, white, unenriched||
+farina-ceci|Farina di ceci|legumi|g|1|dispensa||🫘|Chickpea flour (besan)||
+maizena|Amido di mais|cereali|g|1|dispensa||🌽|Cornstarch|maizena;fecola;fecola di patate;amido|
+muesli|Muesli|cereali|g|1|dispensa|glutine,frutta a guscio|🥣|Cereals ready-to-eat, granola, homemade|granola|
+noodles|Noodles|cereali|g|1|dispensa|glutine,uova|🍜|Noodles, egg, dry, enriched|spaghetti cinesi;ramen|
+vermicelli-riso|Vermicelli di riso|cereali|g|1|dispensa||🍜|Rice noodles, dry|spaghetti di riso;noodles di riso|
+pasta-uovo|Pasta all'uovo|cereali|g|1|dispensa|glutine,uova|🍝|Noodles, egg, dry, unenriched|tagliatelle;pappardelle;fettuccine;tagliolini;sfoglie per lasagne;lasagne all'uovo;maltagliati|
+ravioli|Pasta ripiena|cereali|g|1|frigo|glutine,uova,latte|🥟|Tortellini, pasta with cheese filling, fresh-refrigerated, as purchased|ravioli;tortellini;agnolotti;cappelletti;tortelli|
+croissant|Cornetto|pane|pz|60|dispensa|glutine,latte,uova|🥐|Croissants, butter|croissant;brioche;cornetti|
+bagel|Bagel|pane|pz|100|dispensa|glutine|🥯|Bagels, plain, unenriched, with calcium propionate (includes onion, poppy, sesame)||
+pane-pita|Pane pita|pane|pz|60|dispensa|glutine|🫓|Bread, pita, white, unenriched|pita;pane arabo|
+focaccia|Focaccia|pane|g|1|dispensa|glutine|🫓||schiacciata;pizza bianca|
+taralli|Taralli|pane|g|1|dispensa|glutine|🥨||tarallini|
+pretzel|Salatini|pane|g|1|dispensa|glutine|🥨|Snacks, pretzels, hard, plain, salted|pretzel|
+gallette|Gallette di riso|pane|g|1|dispensa||🍘|Snacks, rice cakes, brown rice, plain, unsalted|gallette;gallette di mais|
+pasta-frolla|Pasta frolla|pane|g|1|frigo|glutine,latte,uova|🥧|~Pie crust, refrigerated, regular, unbaked|frolla;pasta brisee;brisee|
+pasta-fillo|Pasta fillo|pane|g|1|frigo|glutine|🥐|Phyllo dough|fillo|
+patate-dolci|Patate dolci|verdura|g|1|dispensa||🍠|Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)|patata dolce;patate americane|
+patatine|Patatine in busta|dolci|g|1|dispensa||🥔|Snacks, potato chips, plain, salted|patatine;chips|
+patate-fritte|Patate fritte surgelate|verdura|g|1|freezer||🍟|Potatoes, french fried, all types, salt added in processing, frozen, unprepared|patatine fritte;patatine surgelate|
+barbabietola|Barbabietole|verdura|g|1|frigo||🟣|Beets, raw|barbabietola;rape rosse|7
+rape|Rape|verdura|g|1|frigo||🥬|Turnips, raw|rapa|7
+ravanelli|Ravanelli|verdura|g|1|frigo||🔴|Radishes, raw|ravanello|10
+cavoletti|Cavoletti di Bruxelles|verdura|g|1|frigo||🥬|Brussels sprouts, raw|cavolini;cavoletti|
+cavolo-rosso|Cavolo cappuccio rosso|verdura|g|1|frigo||🥬|Cabbage, red, raw|cavolo rosso|7
+cavolo-cinese|Cavolo cinese|verdura|g|1|frigo||🥬|Cabbage, chinese (pak-choi), raw|pak choi;bok choy|
+cime-rapa|Cime di rapa|verdura|g|1|frigo||🥬|Broccoli raab, raw|friarielli|
+cipollotti|Cipollotti|verdura|g|1|frigo||🧅|Onions, spring or scallions (includes tops and bulb), raw|cipolline;cipolla novella;erba cipollina|7
+cicoria|Cicoria|verdura|g|1|frigo||🥬|Chicory greens, raw|catalogna;puntarelle|
+indivia|Indivia|verdura|g|1|frigo||🥬|Endive, raw|scarola;indivia belga|
+songino|Valeriana|verdura|g|1|frigo||🥬|Cornsalad, raw|songino;soncino|
+crescione|Crescione|verdura|g|1|frigo||🌿|Watercress, raw||
+topinambur|Topinambur|verdura|g|1|frigo||🥔|Jerusalem-artichokes, raw||
+okra|Okra|verdura|g|1|frigo||🫛|Okra, raw|gombo|
+zenzero|Zenzero|spezie|g|1|frigo||🫚|Ginger root, raw|radice di zenzero|7
+peperoncino|Peperoncino|spezie|g|1|dispensa||🌶️|Peppers, hot chili, red, raw|peperoncini;chili;peperoncino secco|
+mais-pannocchia|Pannocchie|verdura|g|1|frigo||🌽|Corn, sweet, yellow, raw|pannocchia;mais fresco|1
+fave|Fave|legumi|g|1|frigo||🫛|Broadbeans, immature seeds, raw|fave fresche|3
+piselli-freschi|Piselli freschi|legumi|g|1|frigo||🫛|Peas, green, raw|piselli in baccello;taccole|3
+edamame|Edamame|legumi|g|1|freezer|soia|🫛|Edamame, frozen, unprepared|soia verde|
+germogli|Germogli|verdura|g|1|frigo||🌱|Mung beans, mature seeds, sprouted, raw|germogli di soia|
+porcini|Funghi porcini|verdura|g|1|frigo||🍄||porcini;porcini secchi|2
+funghi-misti|Altri funghi|verdura|g|1|frigo||🍄|Mushrooms, oyster, raw|pleurotus;shiitake;finferli;chiodini;funghi misti;pioppini|2
+tartufo|Tartufo|verdura|g|1|frigo||🍄||tartufo nero;tartufo bianco|
+pomodori-secchi|Pomodori secchi|conserve|g|1|dispensa||🍅|Tomatoes, sun-dried||
+fagioli-secchi|Fagioli secchi|legumi|g|1|dispensa||🫘|Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)|borlotti secchi;cannellini secchi|
+ceci-secchi|Ceci secchi|legumi|g|1|dispensa||🫘|Chickpeas (garbanzo beans, bengal gram), mature seeds, raw||
+fagioli-neri|Fagioli neri|legumi|g|1|dispensa||🫘|Beans, black turtle, mature seeds, canned|fagioli rossi;kidney|
+lenticchie-scatola|Lenticchie in scatola|legumi|g|1|dispensa||🫘|~Lentils, mature seeds, cooked, boiled, without salt|lenticchie lessate|
+hummus|Hummus|legumi|g|1|frigo|sesamo|🫘|Hummus, commercial||
+tempeh|Tempeh|legumi|g|1|frigo|soia|🧊|Tempeh||
+seitan|Seitan|legumi|g|1|frigo|glutine|🧊|||
+albicocche|Albicocche|frutta|pz|45|frigo||🍑|Apricots, raw|albicocca|2
+prugne|Prugne|frutta|pz|65|frigo||🟣|Plums, raw|prugna;susine|3
+prugne-secche|Prugne secche|frutta secca|g|1|dispensa|solfiti|🟣|Plums, dried (prunes), uncooked|prugne denocciolate|
+ciliegie|Ciliegie|frutta|g|1|frigo||🍒|Cherries, sweet, raw|ciliegia;amarene|1
+lamponi|Lamponi|frutta|g|1|frigo||🍓|Raspberries, raw|lampone|1
+more|More|frutta|g|1|frigo||🫐|Blackberries, raw||1
+ribes|Ribes|frutta|g|1|frigo||🔴|Currants, red and white, raw||1
+anguria|Anguria|frutta|g|1|frigo||🍉|Watermelon, raw|cocomero|
+melone-bianco|Melone bianco|frutta|g|1|frigo||🍈|Melons, honeydew, raw||
+ananas|Ananas|frutta|g|1|frigo||🍍|Pineapple, raw, all varieties||
+mango|Mango|frutta|pz|300|frigo||🥭|Mangos, raw||7
+papaya|Papaya|frutta|g|1|frigo||🟠|Papayas, raw||
+melagrana|Melagrana|frutta|pz|280|frigo||🔴|Pomegranates, raw|melograno|
+fichi|Fichi|frutta|pz|50|frigo||🟣|Figs, raw|fico|
+datteri|Datteri|frutta secca|g|1|dispensa||🟤|Dates, deglet noor|dattero|
+cachi|Cachi|frutta|pz|170|frigo||🟠|Persimmons, japanese, raw|kaki;cachi mela|
+pompelmo|Pompelmi|frutta|pz|250|frigo||🍊|Grapefruit, raw, pink and red, all areas|pompelmo;pompelmo rosa|7
+lime|Lime|frutta|pz|65|frigo||🍋|Limes, raw||7
+cocco|Cocco|frutta|g|1|frigo||🥥|Nuts, coconut meat, raw|noce di cocco;cocco grattugiato;farina di cocco|
+maracuja|Frutto della passione|frutta|pz|35|frigo||🟣|Passion-fruit, (granadilla), purple, raw|maracuja|
+litchi|Litchi|frutta|g|1|frigo||⚪|Litchis, raw|lychee|
+castagne|Castagne|frutta secca|g|1|dispensa||🌰|Nuts, chestnuts, european, raw, unpeeled|castagna;marroni|
+albicocche-secche|Albicocche secche|frutta secca|g|1|dispensa|solfiti|🟠|Apricots, dried, sulfured, uncooked||
+macedonia|Macedonia in scatola|frutta|g|1|dispensa||🍑|Fruit cocktail, (peach and pineapple and pear and grape and cherry), canned, juice pack, solids and liquids|frutta sciroppata;pesche sciroppate|
+nocciole|Nocciole|frutta secca|g|1|dispensa|frutta a guscio|🌰|Nuts, hazelnuts or filberts|granella di nocciole|
+pistacchi|Pistacchi|frutta secca|g|1|dispensa|frutta a guscio|🌰|Nuts, pistachio nuts, raw|pistacchio|
+anacardi|Anacardi|frutta secca|g|1|dispensa|frutta a guscio|🌰|Nuts, cashew nuts, raw|anacardo|
+arachidi|Arachidi|frutta secca|g|1|dispensa|arachidi|🥜|Peanuts, all types, raw|noccioline|
+burro-arachidi|Burro di arachidi|dolci|g|1|dispensa|arachidi|🥜|Peanut butter, smooth style, without salt||
+noci-pecan|Noci pecan|frutta secca|g|1|dispensa|frutta a guscio|🌰|Nuts, pecans|pecan;noci brasiliane;macadamia|
+semi-zucca|Semi di zucca|frutta secca|g|1|dispensa||🎃|Seeds, pumpkin and squash seed kernels, dried||
+semi-girasole|Semi di girasole|frutta secca|g|1|dispensa||🌻|Seeds, sunflower seed kernels, dried||
+semi-lino|Semi di lino|frutta secca|g|1|dispensa||🌾|Seeds, flaxseed|semi di chia;chia|
+sesamo|Sesamo|frutta secca|g|1|dispensa|sesamo|⚪|Seeds, sesame seeds, whole, dried|semi di sesamo|
+tahina|Tahina|condimenti|g|1|dispensa|sesamo|🥣|Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)|tahin|
+pollo-intero|Pollo intero|carne|g|1|frigo||🍗|Chicken, broilers or fryers, meat and skin, raw||pollame
+ali-pollo|Ali di pollo|carne|g|1|frigo||🍗|Chicken, broilers or fryers, wing, meat and skin, raw|alette di pollo|pollame
+wurstel|Würstel|salumi|g|1|frigo||🌭|Frankfurter, pork|wurstel;wuerstel;hot dog|
+agnello|Agnello|carne|g|1|frigo||🍖|~Lamb, ground, raw|abbacchio;costolette di agnello;montone|carne
+coniglio|Coniglio|carne|g|1|frigo||🍖|Game meat, rabbit, domesticated, composite of cuts, raw||carne
+anatra|Anatra|carne|g|1|frigo||🍗|Duck, domesticated, meat and skin, raw|petto d'anatra;oca|pollame
+costine|Costine di maiale|carne|g|1|frigo||🍖|Pork, fresh, spareribs, separable lean and fat, raw|puntine;stinco di maiale;pancetta fresca|carne
+fegato|Fegato|carne|g|1|frigo||🥩|Beef, variety meats and by-products, liver, raw|fegatini;frattaglie;trippa|macinata
+macinato-maiale|Macinato di maiale|carne|g|1|frigo||🥩|Pork, fresh, ground, raw|carne di maiale macinata;macinato misto|macinata
+mortadella|Mortadella|salumi|g|1|frigo|frutta a guscio|🍖|Mortadella, beef, pork||salumi
+fesa-affettata|Tacchino affettato|salumi|g|1|frigo||🍖|Turkey breast, sliced, prepackaged|petto di tacchino affettato;pollo affettato|salumi
+tonno-fresco|Tonno fresco|pesce|g|1|frigo|pesce|🐟|Fish, tuna, fresh, yellowfin, raw|trancio di tonno|pesce
+pesce-spada|Pesce spada|pesce|g|1|frigo|pesce|🐟|Fish, swordfish, raw||pesce
+trota|Trota|pesce|g|1|frigo|pesce|🐟|Fish, trout, rainbow, farmed, raw||pesce
+sgombro|Sgombro|pesce|g|1|frigo|pesce|🐟|Fish, mackerel, Atlantic, raw|sgombro in scatola;maccarello|pesce
+sardine|Sardine|pesce|g|1|frigo|pesce|🐟|Fish, sardine, Atlantic, canned in oil, drained solids with bone|sarde;sardina;aringa|pesce
+alici-fresche|Alici fresche|pesce|g|1|frigo|pesce|🐟|Fish, anchovy, european, raw|acciughe fresche|pesce
+baccala|Baccalà|pesce|g|1|frigo|pesce|🐟|Fish, cod, Atlantic, dried and salted|stoccafisso|
+salmone-affumicato|Salmone affumicato|pesce|g|1|frigo|pesce|🐟|Fish, salmon, chinook, smoked|lox|
+sogliola|Sogliola|pesce|g|1|frigo|pesce|🐟|Fish, flatfish (flounder and sole species), raw|platessa fresca;rombo;halibut|pesce
+polpo|Polpo|pesce|g|1|frigo|molluschi|🐙|Mollusks, octopus, common, raw|polipo;moscardini|pesce
+seppie|Seppie|pesce|g|1|frigo|molluschi|🦑|Mollusks, cuttlefish, mixed species, raw|seppia|pesce
+vongole|Vongole|pesce|g|1|frigo|molluschi|🦪|Mollusks, clam, mixed species, raw|lupini di mare;telline|pesce
+capesante|Capesante|pesce|g|1|frigo|molluschi|🦪|Mollusks, scallop, mixed species, raw|cappesante|pesce
+ostriche|Ostriche|pesce|g|1|frigo|molluschi|🦪|Mollusks, oyster, eastern, wild, raw||pesce
+granchio|Granchio|pesce|g|1|frigo|crostacei|🦀|Crustaceans, crab, blue, raw|polpa di granchio|pesce
+aragosta|Aragosta|pesce|g|1|frigo|crostacei|🦞|Crustaceans, lobster, northern, raw|astice;scampi|pesce
+surimi|Surimi|pesce|g|1|frigo|pesce,crostacei|🦀|Fish, surimi|bastoncini di granchio|
+bastoncini-pesce|Bastoncini di pesce|pesce|g|1|freezer|pesce,glutine|🐟||bastoncini;findus|
+caviale|Uova di pesce|pesce|g|1|frigo|pesce|🟠|Fish, caviar, black and red, granular|caviale;bottarga|
+latte-scremato|Latte scremato|latticini|ml|1.03|frigo|latte|🥛|Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim)||
+latte-mandorla|Bevanda di mandorla|latticini|ml|1|dispensa|frutta a guscio|🥛|Beverages, almond milk, unsweetened, shelf stable|latte di mandorla|
+latte-avena|Bevanda di avena|latticini|ml|1|dispensa|glutine|🥛||latte di avena|
+latte-condensato|Latte condensato|latticini|g|1|dispensa|latte|🥛|Milk, canned, condensed, sweetened||
+kefir|Kefir|latticini|ml|1.03|frigo|latte|🥛|Kefir, lowfat, plain, LIFEWAY|latticello|
+panna-montare|Panna fresca da montare|latticini|ml|1|frigo|latte|🥛|Cream, fluid, heavy whipping|panna da montare;panna montata|
+panna-acida|Panna acida|latticini|g|1|frigo|latte|🥛|Cream, sour, cultured|creme fraiche|
+yogurt-frutta|Yogurt alla frutta|latticini|g|1|frigo|latte|🍓|Yogurt, fruit, low fat, 10 grams protein per 8 ounce||
+mascarpone|Mascarpone|formaggi|g|1|frigo|latte|🧀||mascarp|
+burrata|Burrata|formaggi|g|1|frigo|latte|🧀||stracciatella|
+brie|Brie|formaggi|g|1|frigo|latte|🧀|Cheese, brie|camembert|
+taleggio|Taleggio|formaggi|g|1|frigo|latte|🧀||casatella;caciotta|
+caprino|Caprino|formaggi|g|1|frigo|latte|🧀|Cheese, goat, soft type|formaggio di capra|
+cheddar|Cheddar|formaggi|g|1|frigo|latte|🧀|Cheese, cheddar, sharp, sliced|formaggio cheddar|
+emmental|Emmental|formaggi|g|1|frigo|latte|🧀|Cheese, swiss|groviera;gruyere;leerdammer|
+fiocchi-latte|Fiocchi di latte|formaggi|g|1|frigo|latte|🧀|Cheese, cottage, creamed, large or small curd|jocca;cottage|
+sottilette|Formaggio a fette|formaggi|g|1|frigo|latte|🧀|Cheese, pasteurized process, American, without added vitamin D|sottilette;formaggini|
+quartirolo|Asiago|formaggi|g|1|frigo|latte|🧀|~Cheese, fontina|asiago;montasio;latteria|
+gelato|Gelato|dolci|g|1|freezer|latte,uova|🍨|Ice creams, vanilla|gelati;sorbetto;ghiaccioli|
+torta|Torta|dolci|g|1|frigo|glutine,latte,uova|🍰|Cake, pound, commercially prepared, other than all butter, enriched|crostata;plumcake;panettone;pandoro;ciambellone|
+muffin|Muffin|dolci|pz|70|dispensa|glutine,latte,uova|🧁|Muffins, blueberry, commercially prepared (Includes mini-muffins)|cupcake|
+ciambella|Ciambella fritta|dolci|pz|55|dispensa|glutine,latte,uova|🍩|Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)|donut;bombolone;krapfen|
+wafer|Wafer|dolci|g|1|dispensa|glutine,latte,frutta a guscio|🍪|Cookies, vanilla wafers, higher fat||
+savoiardi|Savoiardi|dolci|g|1|dispensa|glutine,uova|🍪|Cookies, ladyfingers, with lemon juice and rind||
+cioccolato-latte|Cioccolato al latte|dolci|g|1|dispensa|latte,soia|🍫|Candies, milk chocolate|cioccolatini;barretta di cioccolato;cioccolato bianco;gocce di cioccolato|
+caramelle|Caramelle|dolci|g|1|dispensa||🍬|Candies, hard|gomme;gommose;liquirizia|
+budino|Budino|dolci|g|1|frigo|latte|🍮|Puddings, vanilla, ready-to-eat|creme caramel;panna cotta|
+gelatina|Gelatina in fogli|dolci|g|1|dispensa||🟡|Gelatins, dry powder, unsweetened|colla di pesce;gelatina|
+zucchero-velo|Zucchero a velo|dolci|g|1|dispensa||🍚|Sugars, powdered||
+sciroppo-acero|Sciroppo d'acero|dolci|ml|1.32|dispensa||🍁|Syrups, maple|sciroppo d'agave;melassa|
+vaniglia|Vaniglia|spezie|g|1|dispensa||🌼||vanillina;estratto di vaniglia;bacca di vaniglia|
+timo|Timo|spezie|g|1|dispensa||🌿|Thyme, fresh|maggiorana;santoreggia|
+menta|Menta|spezie|g|1|frigo||🌿|Spearmint, fresh|mentuccia|
+aneto|Aneto|spezie|g|1|frigo||🌿|Dill weed, fresh|finocchietto|
+coriandolo|Coriandolo|spezie|g|1|frigo||🌿|Coriander (cilantro) leaves, raw|coriandolo fresco|
+alloro|Alloro|spezie|g|1|dispensa||🌿|Spices, bay leaf|foglie di alloro|
+curcuma|Curcuma|spezie|g|1|dispensa||🟡|Spices, turmeric, ground||
+cumino|Cumino|spezie|g|1|dispensa||🟤|Spices, cumin seed|semi di cumino|
+zafferano|Zafferano|spezie|g|1|dispensa||🟠|Spices, saffron||
+chiodi-garofano|Chiodi di garofano|spezie|g|1|dispensa||🟤|Spices, cloves, ground|cardamomo;anice stellato|
+semi-finocchio|Semi di finocchio|spezie|g|1|dispensa||🌿|Spices, fennel seed|anice;semi di anice|
+maionese|Maionese|condimenti|g|1|frigo|uova,senape|🥚|Salad dressing, mayonnaise, regular|salsa tartara|
+ketchup|Ketchup|condimenti|g|1|frigo|sedano|🍅|Catsup|salsa barbecue|
+salsa-piccante|Salsa piccante|condimenti|g|1|frigo||🌶️|Sauce, ready-to-serve, pepper, TABASCO|tabasco;harissa|
+salsa-pesce|Salsa di pesce|condimenti|ml|1.2|dispensa|pesce|🐟|Sauce, fish, ready-to-serve|worcester;salsa worcestershire;salsa di ostriche|
+aceto-balsamico|Aceto balsamico|condimenti|ml|1.1|dispensa|solfiti|🍶|Vinegar, balsamic|glassa balsamica|
+ragu-pronto|Ragù pronto|condimenti|g|1|dispensa|sedano|🍝|~Sauce, pasta, spaghetti/marinara, ready-to-serve|sugo pronto;ragu;sugo al pomodoro|
+besciamella|Besciamella|condimenti|g|1|frigo|latte,glutine|🥛||besciam|
+brodo-carne|Brodo di carne|condimenti|ml|1|dispensa|sedano|🍲|~Soup, beef broth or bouillon canned, ready-to-serve|brodo di pollo;fondo bruno;brodo di manzo|
+strutto|Strutto|condimenti|g|1|frigo||⚪|Lard|lardo|
+margarina|Margarina|latticini|g|1|frigo||🧈|Margarine, regular, 80% fat, composite, stick, with salt|burro vegetale|
+sottaceti|Sottaceti|conserve|g|1|dispensa|solfiti|🥒|Pickles, cucumber, dill or kosher dill|cetriolini;giardiniera|
+crauti|Crauti|conserve|g|1|dispensa||🥬|Sauerkraut, canned, solids and liquids||
+carciofini|Carciofini sott'olio|conserve|g|1|dispensa||🌿||cuori di carciofo sott'olio;funghi sott'olio|
+vino-rosso|Vino rosso|bevande|ml|1|dispensa|solfiti|🍷||vino;marsala;vino rosato;porto|
+birra|Birra|bevande|ml|1|dispensa|glutine|🍺|Alcoholic beverage, beer, regular, all|birre|
+liquore|Liquore|bevande|ml|1|dispensa||🥃|Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof|rum;brandy;grappa;cognac;vodka;limoncello;whisky;gin|
+spumante|Spumante|bevande|ml|1|dispensa|solfiti|🍾||prosecco;champagne|
+bibita|Bibita gassata|bevande|ml|1.04|dispensa||🥤|Beverages, carbonated, cola, regular|coca cola;aranciata;cola;gassosa;chinotto|
+te-freddo|Tè freddo|bevande|ml|1|dispensa||🧋||estathe|
+succo-frutta|Succo di frutta|bevande|ml|1.05|dispensa||🧃|Apple juice, canned or bottled, unsweetened, without added ascorbic acid|succo di mela;nettare;succo ace;succo di pera|
+succo-pomodoro|Succo di pomodoro|bevande|ml|1.03|dispensa||🍅|Tomato juice, canned, without salt added||
+caffe|Caffè|bevande|g|1|dispensa||☕||caffe macinato;caffe in cialde;capsule caffe;espresso;caffe solubile|
+te|Tè|bevande|g|1|dispensa||🫖||te verde;te nero;tisana;camomilla;bustine di te|
+energy-drink|Bevanda energetica|bevande|ml|1|dispensa||⚡|Beverages, Energy drink, RED BULL|red bull;gatorade|
+pizza-surgelata|Pizza pronta|cereali|g|1|freezer|glutine,latte|🍕|Pizza, cheese topping, regular crust, frozen, cooked|pizza surgelata;pizza margherita surgelata|
+lasagne-pronte|Lasagne pronte|cereali|g|1|frigo|glutine,latte,uova|🍝|Lasagna with meat & sauce, frozen entree|lasagne;cannelloni|avanzi
+minestrone-surgelato|Minestrone surgelato|verdura|g|1|freezer||🥬|Vegetables, mixed, frozen, unprepared|verdure miste;misto verdure|
+zuppa-pronta|Zuppa pronta|condimenti|g|1|frigo|sedano|🍲|~Soup, minestrone, canned, prepared with equal volume water|zuppa;vellutata pronta|avanzi
+nuggets|Crocchette di pollo|carne|g|1|freezer|glutine|🍗||nuggets;cotoletta;cotoletta di pollo|
+hamburger-vegetale|Burger vegetale|legumi|g|1|frigo|soia,glutine|🍔|Veggie burgers or soyburgers, unprepared|burger vegano;polpette vegetali|
+sushi|Sushi|pesce|g|1|frigo|pesce,soia|🍣||sashimi;maki;poke|pesce
