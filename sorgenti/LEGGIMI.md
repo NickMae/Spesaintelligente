@@ -4,7 +4,7 @@
 - `npm ci`, poi `npm run dev`
 - `npm run typecheck`, `npm test`
 - `npm run build` crea `dist`; `npm run pubblica` lo copia nella cartella principale, da cui GitHub Pages serve l'app
-- `python3 test/fixtures.py test/tmp` crea scontrino, scaffale e codice a barre finti (serve anche una foto di frutta in `test/tmp/frutta.jpg`)
+- `python3 test/fixtures.py test/tmp` crea scontrini, scaffale e confezione finti (serve anche una foto di frutta in `test/tmp/frutta.jpg`)
 - `CHROMIUM=percorso npm run e2e`: percorso completo in Chromium
 - `MINIBROWSER=percorso xvfb-run -a node test/webkit.mjs`: percorso su WebKitGTK
 - `ALTRA=cartella-AnalisiMov V1=dist V2=dist-2 CHROMIUM=percorso node test/convivenza.mjs`: due app sullo stesso dominio
@@ -24,7 +24,6 @@ Un solo modulo esce in rete, `core/net.ts`, e la Content-Security-Policy blocca 
 | Fonte | Cosa si invia | Quando | Senza rete |
 |---|---|---|---|
 | Prezzi in Vista `/api/v1/offers` | nome del prodotto, comune, raggio | prodotti in lista o fotografati, ogni 12 ore al massimo, 2 richieste al secondo | ultime offerte salvate, con la data |
-| Open Food Facts `/api/v2/product` | codice a barre | quando fotografi un codice mai visto | i codici già visti funzionano |
 | Prezzi in Vista `/api/v1/offers` | fino a 3 parole, le più grandi lette sulla confezione | dopo una foto, per trovare marca, formato e prezzo | si legge solo l'etichetta |
 | Prezzi in Vista `/api/v1/prices` | nome del prodotto | prezzo tipico in Italia, ogni 3 giorni al massimo | ultimo valore salvato |
 | Google | ingredienti o nome del prodotto | solo se tocchi il collegamento | non disponibile |
@@ -33,11 +32,11 @@ Un solo modulo esce in rete, `core/net.ts`, e la Content-Security-Policy blocca 
 Le fonti vedono anche l'indirizzo di rete del telefono, come ogni sito. Condizioni di Prezzi in Vista: citare la fonte con un link accanto ai dati, massimo 120 richieste al minuto, niente copie in blocco.
 
 ### Riconoscimento delle foto
-1. Se per caso c'è un codice a barre, ZXing lo legge; non serve inquadrarlo
-2. SSD MobileNet trova dove sono gli oggetti, senza dire cosa sono
+1. Le foto si leggono una alla volta in un processo separato (`src/core/vision.worker.ts`): lo schermo resta utilizzabile e ci si può fermare
+2. Si guardano la foto intera e una griglia di zone; con una o due foto anche riquadri a cavallo
 3. SigLIP 2 base (4 bit, 63 MB) confronta ogni zona con le descrizioni in `src/data/vision.txt`
 4. Tesseract legge le etichette
-5. Marca e nome della confezione si cercano online (`core/etichetta.ts`)
+5. Marca e nome della confezione si cercano online (`core/etichetta.ts`), solo con una o due foto alla volta
 6. L'utente conferma. Toccando la foto si guarda un solo punto; una correzione salva 768 numeri in `visual`, non la foto
 
 Misura su 648 foto reali di supermercato (GroceryStoreDataset, un prodotto per foto): vedi "Stato".
@@ -95,7 +94,8 @@ Provato in automatico (Chromium con schermo da iPhone e WebKitGTK), **non ancora
 | Scontrini | foto con OCR: da controllare; PDF Esselunga: letto uno vero, totale esatto; ZIP e gruppi provati con file inventati |
 | Offerte dei supermercati | da API; provate sul sito pubblicato (Milano, 27 dicembre 2026: 322 offerte per 60 prodotti, circa 65 abbinamenti sbagliati poi esclusi con regole); qualche errore resta possibile; coprono solo i prodotti in volantino |
 | Foto di frigo e dispensa | da confermare. Su 648 foto reali di frutta, verdura e cartoni, un prodotto per foto: giusto al primo posto 80%, tra i primi 5 99%. Copre 356 alimenti su 394; con molti prodotti sovrapposti qualcosa sfugge |
-| Codici a barre | provato con un codice e una scheda di prova |
+| 15 foto insieme | 181 s su un computer a 2 core, schermata ferma al massimo 157 ms. Su iPhone non misurato |
+| Inventario rapido | provato in Chrome; regole di durata nei test |
 | Ricettario | 5164 ricette: 72 dell'app, 658 di Wikibooks italiano, 742 dell'Artusi, 3.692 tradotte in automatico (solo nella ricerca) |
 | Meal prep, nutrizione, analisi, backup, unione, PIN | completa |
 | Promemoria | tramite Calendario |
@@ -122,7 +122,12 @@ Il budget e il costo delle ricette entrano in gioco solo con prezzi registrati.
 3. "Ripristina o unisci": "Sostituisci tutto" per tornare a un backup, "Unisci" per lo scambio tra telefoni
 
 ## Componenti inclusi
-pdfjs-dist, react, react-dom, qrcode-generator, tesseract.js, fflate, dexie, jsqr, zxing-wasm, onnxruntime-web, TensorFlow.js: licenze MIT o Apache 2.0.
-`public/vision`: SigLIP 2 base di Google in versione ONNX, Apache 2.0; SSD MobileNet v2 lite allenato su COCO, Apache 2.0. `public/ocr`: Tesseract e lingua italiana, Apache 2.0.
-Valori nutrizionali: USDA FoodData Central, SR Legacy 2018, pubblico dominio. Prodotti da codice a barre: Open Food Facts, ODbL.
+pdfjs-dist, react, react-dom, qrcode-generator, tesseract.js, fflate, dexie, jsqr, onnxruntime-web: licenze MIT o Apache 2.0.
+`public/vision`: SigLIP 2 base di Google in versione ONNX, Apache 2.0. `public/ocr`: Tesseract e lingua italiana, Apache 2.0.
+Valori nutrizionali: USDA FoodData Central, SR Legacy 2018, pubblico dominio.
 Ricette: autori di Wikibooks, CC BY-SA 4.0; Pellegrino Artusi, pubblico dominio (Project Gutenberg 59047), elenchi e passaggi da mcanever/artusi-scienza-cucina-ai-augmented, MIT. Traduzione: OPUS-MT, Helsinki-NLP, CC BY 4.0.
+
+## Inventario rapido
+
+`src/core/inventario.ts`. Propone ciò che dovrebbe esserci in casa: ultimo acquisto negli scontrini, confrontato con quanto dura quel tipo di alimento (`HOLD`, regola pratica nostra; per carne e pesce il limite in frigorifero di `storage.ts`) e con il ritmo d'acquisto della famiglia. Si tocca solo ciò che non torna.
+Senza peso noto la riga è `rough`: usa una confezione tipica e nell'app compare sempre come stimata. Senza una data d'acquisto vera non si stima nessuna scadenza e l'app chiede di guardare la data.

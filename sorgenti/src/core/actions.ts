@@ -1,4 +1,5 @@
 import type { Data } from './data';
+import { rough } from './inventario';
 import { uid, type AppDB, type Diary, type DiaryItem, type PlanMeal, type Prep, type PrepTask, type Price, type Receipt, type ShopItem, type Stock } from './db';
 import { iso } from './dates';
 import { add, allocate, build, take } from './inventory';
@@ -59,7 +60,7 @@ export const saveReceipt = (db: AppDB, d: Data, p: Parsed, storeId: string, stor
     if (l.skip || !l.food) continue; const f = d.cat.get(l.food)!; const paid = l.cents - l.discount;
     if (l.qty > 0 && paid > 0) await put<Price>(db, 'prices', { id: uid(), food: f.id, name: f.name, store: storeId, date: p.date, cents: paid, qty: l.qty, unit: f.unit, source: 'scontrino', receipt: id, ...(l.discount ? { promo: true, from: p.date, to: p.date, normal: l.cents } : {}) });
     const k = memo(l.text); if (k) await put(db, 'learned', { id: k, food: f.id, ...(l.qty > 0 ? { qty: l.qty } : {}) } as never);
-    if (toStock && l.qty > 0) { await add(db, [build({ food: f, name: f.name, qty: l.qty, unit: f.unit, place: f.place, bought: p.date })], 'Scontrino'); const s = await db.shop.get('m|' + f.id); if (s) await del(db, 'shop', s.id); }
+    if (toStock) { const old = d.stock.filter((s) => s.food === f.id && s.rough).map((s) => s.id); if (old.length) await del(db, 'stock', old); await add(db, [rough(f, iso(), p.date, l.qty)], 'Scontrino'); const s = await db.shop.get('m|' + f.id); if (s) await del(db, 'shop', s.id); }
   }
 });
 export const removeReceipt = (db: AppDB, id: string) => tx(db, async () => { await del(db, 'prices', (await db.prices.filter((p) => p.receipt === id).primaryKeys()) as string[]); await del(db, 'receipts', id); });

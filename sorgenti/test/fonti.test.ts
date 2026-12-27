@@ -4,8 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { catalog } from '../src/core/catalog';
 import { AppDB, uid, type Person, type Stock } from '../src/core/db';
 import { monday } from '../src/core/dates';
-import { check, parse } from '../src/core/barcode';
-import { NetError, OFF, PV, read } from '../src/core/net';
+import { NetError, PV, read } from '../src/core/net';
 import { accept, query, refreshOffers, slug, toPrice, type ApiOffer } from '../src/core/offers';
 import { group, half, names, pack8, rank, unit, unpack8, zones, type Found } from '../src/core/vision';
 import { BOOK, expand, link } from '../src/core/recipes';
@@ -19,6 +18,7 @@ import { proposable } from '../src/core/recipes';
 import { optimize, recipeCost, refPrice, type Typicals } from '../src/core/prices';
 import { refreshTypical, toTypical, TYPICAL } from '../src/core/offers';
 import { due, habits } from '../src/core/abitudini';
+import { align, COMMON, nominal, probable, rough } from '../src/core/inventario';
 import { split } from '../src/core/massa';
 import { labelWords, pick } from '../src/core/etichetta';
 import { parseRecipe, siteSearch, SITES } from '../src/core/importa';
@@ -31,7 +31,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('rete', () => {
   it('rifiuta ogni indirizzo non previsto', async () => { const f = vi.fn(); vi.stubGlobal('fetch', f); await expect(read('https://example.org/')).rejects.toThrow('non ammesso'); await expect(read('https://www.prezzinvista.it.evil.org/api/v1/')).rejects.toThrow('non ammesso'); expect(f).not.toHaveBeenCalled(); });
-  it('distingue limite, rete assente e fonte guasta', async () => { vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 429 }))); await expect(read(PV + 'offers')).rejects.toMatchObject({ code: 'limite' }); vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError(); })); await expect(read(PV + 'offers')).rejects.toMatchObject({ code: 'rete' }); vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500 }))); await expect(read(OFF + '1')).rejects.toBeInstanceOf(NetError); });
+  it('distingue limite, rete assente e fonte guasta', async () => { vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 429 }))); await expect(read(PV + 'offers')).rejects.toMatchObject({ code: 'limite' }); vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError(); })); await expect(read(PV + 'offers')).rejects.toMatchObject({ code: 'rete' }); vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500 }))); await expect(read(PV + 'x')).rejects.toBeInstanceOf(NetError); });
 });
 describe('offerte', () => {
   const ok = (name: string, f: string) => accept(offer({ name }), cat.get(f)!, cat);
@@ -54,6 +54,13 @@ describe('prezzi senza scontrini', () => {
   it('chiede ogni voce una volta sola e non ripete per tre giorni', async () => { const db = new AppDB('t' + uid()); const f = vi.fn(async () => Response.json({ prices_are: 'per kg', typical_price_eur: 3 })); vi.stubGlobal('fetch', f); await refreshTypical(db, cat, ['pomodori', 'pomodorini', 'sale']); expect(f).toHaveBeenCalledTimes(1); await refreshTypical(db, cat, ['pomodori']); expect(f).toHaveBeenCalledTimes(1); });
   it('lo stesso negozio non si sdoppia tra scontrino e offerte', async () => { const db = new AppDB('s' + uid()); await db.stores.put({ id: 'mio', upd: 1, name: 'LIDL', km: 1, on: true }); vi.stubGlobal('fetch', vi.fn(async () => Response.json({ offers: [offer({ name: 'Pasta Barilla', quantity: 0.5, quantity_unit: 'kg' })] }))); await refreshOffers(db, cat, ['pasta'], 'Bergamo', 10); expect((await db.stores.toArray()).map((x) => x.id)).toEqual(['mio']); expect((await db.prices.toArray())[0].store).toBe('mio'); });
 });
+describe('inventario senza foto', () => {
+  const R = (date: string, foods: [string, number][]) => ({ id: uid(), upd: 1, hash: date + foods.length, store: 'a', date, total: 1, discount: 0, lines: foods.map(([f, q]) => ({ text: f, name: f, food: f, qty: q, unit: 'g', cents: 100, discount: 0 })) }) as never;
+  const T = '2026-12-27';
+  it('propone ciò che è ragionevole avere ancora', () => { const l = [R('2026-12-24', [['pasta', 500], ['zucchine', 0], ['petto-pollo', 400]]), R('2026-12-26', [['petto-pollo', 0]]), R('2026-10-01', [['zucca', 0], ['yogurt', 125], ['farina', 1000]])]; const p = probable(l, habits(l, cat, T), cat, T).map((x) => x.food); expect(p).toEqual(expect.arrayContaining(['pasta', 'zucchine', 'petto-pollo'])); expect(p).not.toContain('yogurt'); const old = [R('2026-12-20', [['petto-pollo', 400]])]; expect(probable(old, habits(old, cat, T), cat, T)).toEqual([]); });
+  it('la quantità ignota è una stima dichiarata, la scadenza non si inventa', () => { const f = cat.get('petto-pollo')!; const a = rough(f, T); expect(a).toMatchObject({ rough: true, qty: 400 }); expect(a.expires).toBeUndefined(); expect(a.bought).toBeUndefined(); const b = rough(f, T, T, 300); expect(b.rough).toBeUndefined(); expect(b.expires).toBe('2026-12-29'); expect(rough(cat.get('salame')!, T, '2026-12-15').expires).toBeUndefined(); for (const x of cat.values()) expect(nominal(x)).toBeGreaterThan(0); for (const l of Object.values(COMMON)) for (const x of l) expect(cat.has(x), x).toBe(true); });
+  it('allinea la dispensa ai tocchi', async () => { const db = new AppDB('i' + uid()); await db.stock.bulkPut([s('pasta', 500), s('riso', 700)].map((x) => ({ ...x, upd: 1 }))); const r = await align(db, await db.stock.toArray(), cat, new Set(['pasta', 'uova']), new Set(['pasta', 'riso', 'uova']), new Map(), T); expect(r).toEqual({ added: 1, gone: 1 }); const k = await db.stock.toArray(); expect(k.map((x) => x.food).sort()).toEqual(['pasta', 'uova']); expect(k.find((x) => x.food === 'pasta')!.qty).toBe(500); });
+});
 describe('scontrini passati e abitudini', () => {
   const R = (date: string, foods: string[]) => ({ id: uid(), upd: 1, hash: date, store: 'a', date, total: 1, discount: 0, lines: foods.map((f) => ({ text: f, name: f, food: f, qty: 0, unit: 'g', cents: 100, discount: 0 })) }) as never;
   it('conta gli acquisti ripetuti, recenti per primi', () => { const h = habits([R('2026-12-20', ['zucchine', 'uova']), R('2026-12-06', ['zucchine', 'uova']), R('2026-11-22', ['zucchine', 'tonno'])], cat, D); expect(h.get('zucchine')).toMatchObject({ score: 1, times: 3, every: 14 }); expect(h.get('uova')!.score).toBeGreaterThan(h.get('tonno')!.score); expect(habits([], cat, D).size).toBe(0); });
@@ -73,15 +80,11 @@ describe('dispensa e ricette italiane', () => {
   it('importa una ricetta incollata', () => { const x = parseRecipe('Pasta di prova\nDifficoltà: Facile\nPreparazione: 15 min\nCottura: 10 min\nDosi per: 4 persone\nINGREDIENTI\nSpaghetti 320 g\nZucchine\n400 g\nUova 2\nOlio extravergine d\'oliva q.b.\nParmigiano Reggiano DOP 50 g\nFrobbule 30 g\nPREPARAZIONE\nCome preparare la pasta di prova\nTagliate le zucchine a rondelle sottili 1 e rosolatele in padella 2.\nCuocete gli spaghetti e unite tutto fuori dal fuoco.\nConservazione\nMangiatela subito perché non si conserva bene.', cat, 'mia-1')!; const q = Object.fromEntries(x.recipe.ingredients.map((i) => [i.food, i.qty])); expect(x.recipe.name).toBe('Pasta di prova'); expect(x.recipe.servings).toBe(4); expect(x.recipe.minutes).toBe(25); expect(q).toMatchObject({ pasta: 320, zucchine: 400, uova: 2, olio: 0, parmigiano: 50 }); expect(x.recipe.extra).toEqual(['Frobbule 30 g']); expect(x.recipe.steps).toHaveLength(2); expect(x.recipe.steps[0]).toContain('in padella.'); expect(parseRecipe('ciao, che bella giornata', cat, 'x')).toBeNull(); });
   it('apre i siti italiani con gli ingredienti', () => { expect(SITES.map((x) => x.host)).toEqual(expect.arrayContaining(['giallozafferano.it', 'fattoincasadabenedetta.it'])); const u = new URL(siteSearch('zucchine uova', SITES[0].host)); expect(u.searchParams.get('q')).toBe('ricetta zucchine uova site:giallozafferano.it'); });
 });
-describe('codici a barre', () => {
-  it('controlla la cifra finale', () => { expect(check('8076800195057')).toBe(true); expect(check('8076800195058')).toBe(false); expect(check('abc')).toBe(false); });
-  it('usa i dati dell\'etichetta e non riempie i vuoti', () => { const p = parse('8076800195057', { status: 1, product: { product_name: 'Spaghetti n.5', brands: 'Barilla, X', quantity: '500 g', categories_tags: ['en:pastas', 'en:spaghetti'], allergens_tags: ['en:gluten'], nutriments: { 'energy-kcal_100g': 359, carbohydrates_100g: 71, salt_100g: 0.01 } } }, cat)!; expect(p.food!.id).toBe('pasta'); expect(p.qty).toBe(500); expect(p.own!.allergens).toEqual(['glutine']); expect(p.own!.nutr![0]).toBe(359); expect(p.own!.nutr![1]).toBeNull(); expect(parse('1', { status: 0 }, cat)).toBeNull(); });
-});
 describe('visione', () => {
   const J = JSON.parse(readFileSync('public/vision/vettori.json', 'utf8')); const N = names(J);
   it('legge i vettori e ogni voce esiste nel catalogo', () => { expect(N.length).toBeGreaterThan(300); expect([...new Set(N.map((n) => n.id))].filter((x) => x !== '-' && !cat.has(x))).toEqual([]); for (const n of N.slice(0, 20)) expect(Math.hypot(...n.v)).toBeCloseTo(1, 1); expect(half(new Uint16Array([0x3c00, 0xc000, 0]))).toEqual(new Float32Array([1, -2, 0])); });
   it('impara dalle correzioni', () => { const M = { names: N, scale: J.scale, bias: J.bias }; const v = unit(Float32Array.from(N[3].v)); expect(rank(v, M, []).hits[0].food).toBe(N[3].id); const r = rank(v, M, [{ food: 'zucchine', v: unpack8(pack8(v)) }]); expect(r.hits[0]).toMatchObject({ food: 'zucchine', mine: true }); });
-  it('unisce i doppioni e conta quelli separati', () => { const f = (food: string, box: number[], p = 0.9): Found => ({ box, hits: [{ food, p }], v: new Float32Array(1), count: 1 }); const g = group([f('mele', [0, 0, 1, 1], 0.5), f('mele', [0, 0, 0.2, 0.2]), f('mele', [0.5, 0, 0.7, 0.2]), f('latte', [0, 0, 0.2, 0.2])]); expect(g.find((x) => x.hits[0].food === 'mele')!.count).toBe(2); expect(g.length).toBe(2); expect(zones([[0.1, 0.1, 0.3, 0.3], [0.1, 0.1, 0.3, 0.3]], 100, 100).length).toBe(8); });
+  it('unisce i doppioni e conta quelli separati', () => { const f = (food: string, box: number[], p = 0.9): Found => ({ box, hits: [{ food, p }], v: new Float32Array(1), count: 1 }); const g = group([f('mele', [0, 0, 1, 1], 0.5), f('mele', [0, 0, 0.2, 0.2]), f('mele', [0.5, 0, 0.7, 0.2]), f('latte', [0, 0, 0.2, 0.2])]); expect(g.find((x) => x.hits[0].food === 'mele')!.count).toBe(2); expect(g.length).toBe(2); expect(zones(100, 100, true).length).toBe(7); expect(zones(100, 100).length).toBe(14); for (const z of zones(100, 60)) for (const n of z) expect(n >= 0 && n <= 1).toBe(true); });
 });
 describe('ricettario grande', () => {
   it('ha migliaia di ricette con riferimenti validi', () => { expect(wiki.length).toBeGreaterThan(3500); expect(new Set(wiki.map((r) => r.id)).size).toBe(wiki.length); for (const r of wiki) { expect(r.steps.length, r.id).toBeGreaterThan(0); expect(r.servings, r.id).toBeGreaterThan(0); for (const i of r.ingredients) { expect(cat.has(i.food), `${r.id} ${i.food}`).toBe(true); expect(i.qty >= 0, r.id).toBe(true); for (const a of i.also ?? []) expect(cat.has(a), a).toBe(true); } } expect(link(wiki[0].src!)).toMatch(/^https:\/\/(it|en)\.wikibooks\.org\/w\/index\.php\?title=.+&oldid=\d+$/); });

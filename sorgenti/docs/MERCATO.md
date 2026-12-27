@@ -29,7 +29,7 @@ Le app non sono state installate: il confronto si basa su recensioni e schede pu
 | Notifiche locali | lo standard non prevede notifiche programmate; su iOS servono push e installazione | file per il Calendario e promemoria interno |
 | Conservazione dati | l'app installata non segue la regola dei 7 giorni di Safari | richiesta di archivio persistente e backup |
 | Volantini | Prezzi in Vista: API pubblica senza chiave, leggibile da una pagina web | integrata, verificata a dicembre 2026 |
-| Open Food Facts | API pubblica; vede solo il codice a barre | integrata per i codici a barre |
+| Open Food Facts | API pubblica; vede solo il codice a barre | tolta nella 1.3: i codici a barre non servono più |
 | Dati CREA | condizioni di riuso non trovate | USDA, pubblico dominio |
 | Riconoscimento visivo | Google Lens non offre un'API; SigLIP 2 base gira nel browser, 63 MB, Apache 2.0 | SigLIP 2 sul telefono, etichette con OCR, condivisione manuale con Lens |
 

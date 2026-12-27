@@ -19,36 +19,27 @@ export function clean(c: HTMLCanvasElement): HTMLCanvasElement {
   x.putImageData(d, 0, 0); return c;
 }
 export function gray(c: HTMLCanvasElement) { const x = c.getContext('2d', { willReadFrequently: true })!; const d = x.getImageData(0, 0, c.width, c.height); const a = d.data; for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11; x.putImageData(d, 0, 0); return c; }
+type Reader = import('tesseract.js').Worker; let kept: Promise<Reader> | undefined;
+/** Tiene acceso il lettore fra una foto e l'altra; keepReader(false) lo spegne e libera la memoria. */
+export const keepReader = (on: boolean) => { if (on) kept ??= reader(); else { void kept?.then((w) => w.terminate()).catch(() => 0); kept = undefined; } };
+async function reader(): Promise<Reader> { const { createWorker } = await import('tesseract.js'); const base = at('./ocr/'); return createWorker('ita', 1, { workerPath: base + 'worker.min.js', corePath: base + 'core.wasm.js', langPath: base.replace(/\/$/, ''), workerBlobURL: false, gzip: false, cacheMethod: 'none', errorHandler: () => undefined }); }
 export async function ocr(images: (Blob | HTMLCanvasElement)[], mode: '6' | '11' | '4', p: Progress): Promise<{ text: string; words: Word[] }[]> {
-  p('Preparo il lettore di testo'); const { createWorker } = await import('tesseract.js'); const base = at('./ocr/');
-  const w = await createWorker('ita', 1, { workerPath: base + 'worker.min.js', corePath: base + 'core.wasm.js', langPath: base.replace(/\/$/, ''), workerBlobURL: false, gzip: false, cacheMethod: 'none', errorHandler: () => undefined });
+  p('Preparo il lettore di testo'); const mine = kept; const w = await (mine ?? reader());
   try {
     await w.setParameters({ tessedit_pageseg_mode: mode as never, preserve_interword_spaces: '1' }); const out = [];
     for (const [i, im] of images.entries()) { p(images.length > 1 ? `Leggo l'immagine ${i + 1} di ${images.length}` : 'Leggo il testo'); const r = (await w.recognize(im, {}, { text: true, blocks: true })).data; const words: Word[] = (r.blocks ?? []).flatMap((b) => b.paragraphs.flatMap((q) => q.lines.flatMap((l) => l.words.map((x) => ({ t: x.text, x: x.bbox.x0, y: x.bbox.y0, w: x.bbox.x1 - x.bbox.x0, h: x.bbox.y1 - x.bbox.y0, conf: x.confidence }))))); out.push({ text: r.text, words }); }
     return out;
-  } finally { await w.terminate(); }
+  } finally { if (!mine) await w.terminate(); }
 }
-/** Trova dove sono gli oggetti, senza dire cosa sono: SSD MobileNet v2 allenato su COCO (Apache 2.0). */
-export async function objects(c: HTMLCanvasElement, p: Progress): Promise<number[][]> {
-  p('Cerco gli oggetti nella foto'); const tf = await import('@tensorflow/tfjs-core'); const { loadGraphModel } = await import('@tensorflow/tfjs-converter'); await import('@tensorflow/tfjs-backend-cpu'); await import('@tensorflow/tfjs-backend-webgl');
-  if (!(await tf.setBackend('webgl').catch(() => false))) await tf.setBackend('cpu'); await tf.ready(); const model = await loadGraphModel(at('./vision/coco/model.json')); const out: { label: string; score: number; box: number[] }[] = [];
-  try {
-    for (const [x, y, w, h] of [[0, 0, 1, 1], [0, 0, 0.6, 0.6], [0.4, 0, 0.6, 0.6], [0, 0.4, 0.6, 0.6], [0.4, 0.4, 0.6, 0.6]]) {
-      const k = document.createElement('canvas'); k.width = Math.round(c.width * w); k.height = Math.round(c.height * h); k.getContext('2d')!.drawImage(c, c.width * x, c.height * y, c.width * w, c.height * h, 0, 0, k.width, k.height); const t = tf.tidy(() => tf.expandDims(tf.cast(tf.browser.fromPixels(k), 'int32'))); const r = (await model.executeAsync(t)) as import('@tensorflow/tfjs-core').Tensor[]; const S = await r[0].data(), B = await r[1].data(); const [, N, C] = r[0].shape as number[]; const Q = r[1].shape.length === 4 ? 4 : r[1].shape[2]!;
-      for (let i = 0; i < N; i++) { let m = 0; for (let j = 0; j < C; j++) m = Math.max(m, S[i * C + j]); if (m < 0.18) continue; const o = i * Q; out.push({ label: 'x', score: m, box: [x + B[o + 1] * w, y + B[o] * h, x + B[o + 3] * w, y + B[o + 2] * h].map((v) => Math.min(1, Math.max(0, v))) }); } tf.dispose([t, ...r]);
-    }
-  } finally { model.dispose(); }
-  return nms(out).slice(0, 20).map((o) => o.box);
-}
-const iou = (a: number[], b: number[]) => { const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (w <= 0 || h <= 0) return 0; const i = w * h; return i / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i); };
-export const nms = <T extends { label: string; score: number; box: number[] }>(l: T[]): T[] => { const out: T[] = []; for (const x of [...l].sort((a, b) => b.score - a.score)) if (!out.some((o) => o.label === x.label && iou(o.box, x.box) > 0.45)) out.push(x); return out; };
 /** Nomi letti sulle confezioni. */
-export async function labels(f: Blob, cat: Catalog, p: Progress): Promise<{ food: Food; score: number }[]> {
-  const c = gray(await toCanvas(f, 2200, 1400)); const part = [[0, 0, 1], [0, 0, 0.58], [0.42, 0, 0.58], [0, 0.42, 0.58], [0.42, 0.42, 0.58]].map(([x, y, z]) => { const k = document.createElement('canvas'); k.width = Math.round(c.width * z); k.height = Math.round(c.height * z); k.getContext('2d')!.drawImage(c, c.width * x, c.height * y, k.width, k.height, 0, 0, k.width, k.height); return k; });
-  // Le scritte molto grandi si leggono meglio in piccolo.
-  const s = document.createElement('canvas'); s.width = 800; s.height = Math.round((c.height * 800) / c.width); s.getContext('2d')!.drawImage(c, 0, 0, s.width, s.height); part.push(s);
-  return scan((await ocr(part, '11', p)).map((r) => r.words.filter((w) => (w.conf ?? 0) > 60).map((w) => w.t).join('\n') + '\n' + r.text).join('\n'), cat);
+export async function labels(img: HTMLCanvasElement, cat: Catalog, p: Progress, quick = false): Promise<{ food: Food; score: number }[]> {
+  const cut = (x: number, y: number, z: number, w: number) => { const k = document.createElement('canvas'); k.width = w; k.height = Math.round((w * img.height) / img.width); k.getContext('2d')!.drawImage(img, img.width * x, img.height * y, img.width * z, img.height * z, 0, 0, k.width, k.height); return gray(k); };
+  // Intera, in piccolo per le scritte grandi; con una foto sola anche quattro riquadri ingranditi.
+  const part = [cut(0, 0, 1, img.width), cut(0, 0, 1, 800), ...(quick ? [] : [[0, 0], [0.42, 0], [0, 0.42], [0.42, 0.42]].map(([x, y]) => cut(x, y, 0.58, 1300)))]; const r = await ocr(part, '11', p); part.forEach(drop);
+  return scan(r.map((o) => o.words.filter((w) => (w.conf ?? 0) > 60).map((w) => w.t).join('\n') + '\n' + o.text).join('\n'), cat);
 }
+/** Libera subito la memoria: su iPhone quella delle immagini è poca. */
+export const drop = (c: HTMLCanvasElement) => { c.width = c.height = 0; };
 /** Testo di un PDF, riga per riga come si vede. Se è una scansione, le pagine si leggono con l'OCR. */
 export async function pdfText(f: Blob, p: Progress): Promise<string> {
   const pdf = await import('pdfjs-dist/legacy/build/pdf.mjs'); const w = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'); pdf.GlobalWorkerOptions.workerSrc = w.default;
