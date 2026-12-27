@@ -44,6 +44,10 @@ export const take = (db: AppDB, list: { id: string; qty: number }[], kind: 'cons
     await put(db, 'moves', move(s, kind === 'correzione' ? -q : q, kind, reason, cost?.(s, q)));
   }
 });
+/** Elimina righe dalla dispensa: né consumo né spreco. */
+export const remove = (db: AppDB, l: Stock[]) => take(db, l.map((s) => ({ id: s.id, qty: s.qty })), 'correzione', 'Eliminato');
+/** Rimette una riga eliminata per sbaglio, con le stesse date e quantità. */
+export const restore = (db: AppDB, l: Stock[]) => tx(db, async () => { const rows = l.map((s) => ({ ...s, id: uid() })); await put(db, 'stock', rows); await put(db, 'moves', rows.map((s) => move(s, s.qty, 'correzione', 'Rimesso'))); });
 /** Correzione manuale della quantità: registra la differenza, non la conta come consumo o spreco. */
 export const edit = (db: AppDB, next: Stock) => tx(db, async () => { const old = await db.stock.get(next.id); await put(db, 'stock', next); if (old && old.qty !== next.qty) await put(db, 'moves', move(next, next.qty - old.qty, 'correzione')); });
 /** Quando si apre una confezione i giorni ripartono, senza mai superare la data stampata. */

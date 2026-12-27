@@ -1,5 +1,5 @@
-const CACHE='spesa-f57e9446f64929d1',MODEL='spesa-modelli-3';
-const FILES=["./assets/index-B5G0inl_.js","./assets/index-qx_K5Xd4.css","./assets/jsQR-CBt_NVEl.js","./assets/pdf-Dtn7RWci.js","./assets/pdf.worker.min-B5Yc7dP4.mjs","./assets/pdf.worker.min-KjUCs6t_.js","./assets/qrcode-Dcoq6G-a.js","./assets/src-Bduy__mj.js","./assets/vision.worker-CAjk_wvO.js","./icon-180.png","./icon-192.png","./icon-512.png","./","./manifest.webmanifest","./ocr/core.wasm.js","./ocr/ita.traineddata","./ocr/worker.min.js","./ricette.json"];
+const CACHE='spesa-a9081b72729c58e0',MODEL='spesa-modelli-3';
+const FILES=["./assets/index-C51m6Rpr.js","./assets/index-qx_K5Xd4.css","./assets/jsQR-ZFlB7vvt.js","./assets/pdf-Dtn7RWci.js","./assets/pdf.worker.min-B5Yc7dP4.mjs","./assets/pdf.worker.min-KjUCs6t_.js","./assets/qrcode-Dcoq6G-a.js","./assets/src-B9pZApub.js","./assets/vision.worker-CAjk_wvO.js","./icon-180.png","./icon-192.png","./icon-512.png","./","./manifest.webmanifest","./ocr/core.wasm.js","./ocr/ita.traineddata","./ocr/worker.min.js","./ricette.json"];
 self.addEventListener('install',(e)=>e.waitUntil(caches.open(CACHE).then((c)=>c.addAll(FILES.map((u)=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('activate',(e)=>e.waitUntil(caches.keys().then((ks)=>Promise.all(ks.filter((k)=>k.startsWith('spesa-')&&k!==CACHE&&k!==MODEL).map((k)=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('message',(e)=>{if(e.data==='ATTIVA')self.skipWaiting();});
