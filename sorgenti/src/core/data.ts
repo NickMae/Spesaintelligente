@@ -6,8 +6,8 @@ import { EPS, inTrash, valid } from './movimenti';
 import type { Typical, Typicals } from './prices';
 import { allRecipes, loadWiki, type Meal, type Recipe } from './recipes';
 
-export interface Settings { meals: Meal[]; timeWeek: number; timeWeekend: number; budget?: number; perKm: number; perStop: number; maxStops: number; sides: boolean; leftovers: boolean; /** comune per le offerte */ city?: string; radius: number }
-export const DEFAULTS: Settings = { meals: ['colazione', 'pranzo', 'cena'], timeWeek: 45, timeWeekend: 90, perKm: 20, perStop: 100, maxStops: 2, sides: true, leftovers: true, radius: 10 };
+export interface Settings { meals: Meal[]; timeWeek: number; timeWeekend: number; budget?: number; perKm: number; perStop: number; maxStops: number; sides: boolean; leftovers: boolean; /** cucina una volta, mangia due */ batch: boolean; trip?: { from: string; to: string } | null; /** comune per le offerte */ city?: string; radius: number }
+export const DEFAULTS: Settings = { meals: ['colazione', 'pranzo', 'cena'], timeWeek: 45, timeWeekend: 90, perKm: 20, perStop: 100, maxStops: 2, sides: true, leftovers: true, batch: true, radius: 10 };
 export interface Data { people: Person[]; cat: Catalog; recipes: Map<string, Recipe>; prefs: Map<string, Pref>; stock: Stock[]; /** tutte le righe, anche finite: servono per riconoscere la stessa spesa */ lots: Stock[]; /** eliminati negli ultimi 30 giorni */ trash: Stock[]; moves: Move[]; plan: PlanMeal[]; menus: SavedMenu[]; diary: Diary[]; shop: ShopItem[]; stores: Store[]; prices: Price[]; receipts: Receipt[]; preps: Prep[]; rules: Map<string, FoodRule>; learned: Map<string, Learned>; photos: Map<string, Photo>; visual: Visual[]; set: Settings; /** prezzi tipici online */ typical: Typicals; /** abitudini dagli scontrini */ usual: Habits; backupAt: string | null }
 const CAT = catalog();
 export async function load(db: AppDB): Promise<Data> {
