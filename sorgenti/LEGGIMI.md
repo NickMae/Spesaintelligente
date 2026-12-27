@@ -97,7 +97,7 @@ Provato in automatico (Chromium con schermo da iPhone e WebKitGTK), **non ancora
 | Foto di frigo e dispensa | da confermare. Su 648 foto reali di frutta, verdura e cartoni, un prodotto per foto: giusto al primo posto 80%, tra i primi 5 99%. Copre 356 alimenti su 394; con molti prodotti sovrapposti qualcosa sfugge |
 | 15 foto insieme | 181 s su un computer a 2 core, schermata ferma al massimo 157 ms. Su iPhone non misurato |
 | Inventario rapido | provato in Chrome; regole di durata nei test |
-| Ricettario | 5164 ricette: 72 dell'app, 658 di Wikibooks italiano, 742 dell'Artusi, 3.692 tradotte in automatico (solo nella ricerca) |
+| Ricettario | 5174 ricette: 82 dell'app, 658 di Wikibooks italiano, 742 dell'Artusi, 3.692 tradotte in automatico (solo nella ricerca) |
 | Meal prep, nutrizione, analisi, backup, unione, PIN | completa |
 | Promemoria | tramite Calendario |
 
@@ -111,7 +111,7 @@ Il budget e il costo delle ricette entrano in gioco solo con prezzi registrati.
 
 ## Limiti
 - **Notifiche**: una web app su iOS non programma notifiche locali. Riceve solo push da un server, escluso dal progetto
-- **Sincronizzazione**: tra iPhone non è automatica. Si passa un file con AirDrop e si sceglie "Unisci". Il secondo telefono deve partire dal file del primo, altrimenti i profili si duplicano
+- **Sincronizzazione**: automatica solo con lo spazio di famiglia; altrimenti si passa un file con AirDrop e si sceglie "Unisci"
 - **Rete locale**: il browser non può scoprire altri dispositivi né fare da server
 - **PIN**: protegge l'apertura, non cifra il database
 - **Allergie**: l'app conosce l'ingrediente, non la marca né le contaminazioni
@@ -157,3 +157,24 @@ Un solo file, `spesa-famiglia.json`, nel Google Drive di chi lo crea. Lo legge e
 ## Grafica
 
 Titoli in Sansita (Omnibus-Type, licenza OFL 1.1, `src/ui/sansita.woff2`). `src/ui/Plate.tsx` disegna ogni piatto con i colori dei suoi ingredienti: è un'illustrazione, non una foto.
+
+## Anticipare (2.0)
+
+Nessun nuovo servizio, nessuna nuova voce di menu, formato dei dati ancora 3: solo campi facoltativi, che la 1.6 conserva anche se non li conosce (`test/misti.mjs`, `VECCHIA` = commit fce6086).
+
+- **Proposte di stasera** (`core/proposte.ts`): prima il piatto in menu, poi gli avanzi che bastano per tutti, poi ciò che si può fare con quello che c'è, con il motivo. "Non mi interessa" vale 14 giorni e raddoppia a ogni rifiuto; un ingrediente presente in due piatti rifiutati pesa contro
+- **Domanda**: una sola, su ciò che è incerto (acquisto che di solito a questo punto è finito, o recente ma assente dalla dispensa). Si calcola la schermata con le due risposte: se le proposte non cambiano, non si chiede. Saltata, tace 5 giorni
+- **Consigli** (`core/suggerimenti.ts`): al massimo tre, domanda compresa; un rifiuto li spegne 7 giorni, poi 14, poi 28
+- **Quando finisce** (`core/previsione.ts`): almeno tre acquisti, altrimenti "non lo so ancora". `backtest` rifà ogni previsione passata con i soli dati di allora e confronta la media semplice con quella che pesa gli intervalli recenti e le quantità. La seconda si usa solo con almeno 12 casi e se sbaglia meno. L'errore si vede in "Spesa e sprechi". Verificato solo su serie costruite: qui c'era un solo scontrino vero
+- **Prezzi** (`core/prezzi.ts`): prezzo per grammo, millilitro o pezzo solo dalle righe con quantità letta; nello scontrino vero disponibile erano 11 su 53. Rincaro: stesso prodotto e negozio, almeno tre acquisti, scarto dell'8%. Confezione ridotta: solo se il formato è scritto sullo scontrino. Scorta: solo con durata nota da fonte o etichetta e consumo noto
+- **Settimana pronta** (`core/settimana.ts`): una proposta che non scrive nulla finché non si approva; poi menu, lista e preparazioni in una sola transazione. Impara da cucinato, saltato, sostituito e rifiutato. Un pasto non registrato non insegna nulla
+- **Cambi di programma**: si sposta solo il piatto colpito, entro la prima scadenza dei suoi ingredienti; al massimo un secondo piatto scivola. Pasti bloccati, con ospiti, fuori casa o cucinati non si toccano
+- **Cucina una volta**: `cook` = porzioni da fare, `from` = pasto da cui arrivano gli avanzi, entro i giorni di `storage.ts`. `mend` corregge quando il primo pasto salta
+- **Una cena per tutti** (`core/varianti.ts`): cambia la porzione, non il piatto. Tagli per bambini, miele, uova e crudo hanno la fonte accanto (`CARE`); sotto l'anno l'app rimanda al pediatra
+- **Partenze e ospiti**: `trip` nelle impostazioni e sui pasti; per ogni ospite una porzione intera e le allergie indicate
+
+### Limiti
+- Il consumo non registrato si stima solo dagli acquisti: chi non carica scontrini vede "non lo so ancora"
+- Niente avviso ad app chiusa
+- Offerte e scorte valgono solo per i prodotti in volantino e per i negozi scelti
+- Fascia da 1 a 5 anni: solo indicazioni su tagli e cibi a rischio, nessuna quantità consigliata
