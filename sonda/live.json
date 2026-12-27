@@ -1,0 +1,2745 @@
+{
+ "lista": [
+  "aceto",
+  "aglio",
+  "avena",
+  "banane",
+  "basilico",
+  "biscotti",
+  "burro",
+  "cannella",
+  "cannellini",
+  "capperi",
+  "carote",
+  "ceci",
+  "cetrioli",
+  "cipolla",
+  "cornflakes",
+  "couscous",
+  "curry",
+  "fontina",
+  "gamberi",
+  "insalata",
+  "kiwi",
+  "latte",
+  "lenticchie",
+  "limoni",
+  "macinato",
+  "maionese",
+  "marmellata",
+  "melanzane",
+  "mele",
+  "miele",
+  "mozzarella",
+  "noci",
+  "olio",
+  "pane",
+  "pangrattato",
+  "paprika",
+  "parmigiano",
+  "passata",
+  "pasta",
+  "patate",
+  "peperoni",
+  "petto-pollo",
+  "piadina",
+  "piselli",
+  "pomodori",
+  "pomodorini",
+  "prezzemolo",
+  "prosciutto-cotto",
+  "ricotta",
+  "riso",
+  "rosmarino",
+  "sale",
+  "salmone",
+  "salsiccia",
+  "salvia",
+  "spinaci-surgelati",
+  "tonno",
+  "uova",
+  "yogurt",
+  "zucchine"
+ ],
+ "prezzi": [
+  [
+   "biscotti",
+   "PAVESI BISCOTTI GOCCIOLE",
+   239,
+   500,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "cipolla",
+   "Cipolle Gialle",
+   99,
+   800,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "gamberi",
+   "Launis Gamberetti sgusciati e precotti in salamoia",
+   349,
+   125,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "gamberi",
+   "Selex Gamberi rosa del mediterraneo sgusciati surgelati",
+   419,
+   200,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "insalata",
+   "Cuor di Scelta Tenere Insalate Maxxi",
+   139,
+   200,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "insalata",
+   "Insalata Scarola",
+   199,
+   400,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "kiwi",
+   "KIWI BIOLOGICI",
+   199,
+   6.667,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "limoni",
+   "Limoni IGP",
+   149,
+   8.333,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "mele",
+   "MELINDA MELE GOLDEN",
+   149,
+   4.167,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "noci",
+   "Selex Noci in guscio biologiche",
+   279,
+   350,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "parmigiano",
+   "PARMAREGGIO PARMIGIANO REGGIANO DOP OLTRE 30 MESI",
+   1290,
+   500,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "pasta",
+   "DE CECCO PASTA DI SEMOLA FORMATI ASSORTITI",
+   79,
+   500,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "patate",
+   "Naturviva Patate al Rosmarino",
+   259,
+   300,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "patate",
+   "Patate di Bologna D.O.P.",
+   199,
+   1500,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "piselli",
+   "OROGEL DOLCE ITALIA PISELLINI EXTRAFINI SURGELATI",
+   199,
+   450,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "piselli",
+   "SELEX PISELLI FINI SURGELATI",
+   223,
+   1000,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "pomodorini",
+   "Pomodorini Ciliegini",
+   199,
+   500,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "prosciutto-cotto",
+   "NEGRONI PROSCIUTTO COTTO ALTA QUALITA'",
+   259,
+   110,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "ricotta",
+   "GALBANI SANTA LUCIA RICOTTA",
+   99,
+   250,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "riso",
+   "PRINCIPE RISO SUPERFINO ARBORIO",
+   249,
+   1000,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "riso",
+   "SCOTTI RISO CARNAROLI",
+   299,
+   1000,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "spinaci-surgelati",
+   "SELEX SPINACI FOGLIA SU FOGLIA SURGELATI",
+   92,
+   450,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "tonno",
+   "MARUZZELLA TONNO ALL'OLIO D'OLIVA",
+   279,
+   240,
+   "pv-a-o",
+   "2026-12-31"
+  ],
+  [
+   "carote",
+   "I COLORI DEL SAPORE CAROTE 1 KG",
+   79,
+   1000,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "ceci",
+   "KING'S CROWN CECI IN CONFEZIONE MULTIPACK",
+   129,
+   630,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "cipolla",
+   "I COLORI DEL SAPORE CIPOLLE DORATE 1 KG",
+   79,
+   1000,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "gamberi",
+   "GOLDEN SEAFOOD GAMBERI SGUSCIATI",
+   299,
+   225,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "maionese",
+   "LE GUSTO MAIONESE",
+   139,
+   500,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "mele",
+   "Pink Lady Mele 1 kg",
+   199,
+   5.556,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "miele",
+   "ANTICA APICOLTURA SCARINZI MIELE D'ACACIA",
+   399,
+   500,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "pane",
+   "MULINO BIANCO CUOR DI PANE",
+   189,
+   325,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "passata",
+   "CUCINA PASSATA RUSTICA",
+   79,
+   690,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "patate",
+   "SELENELLA PATATE 1,5 KG",
+   199,
+   1500,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "ricotta",
+   "CUCINA RICOTTA",
+   65,
+   250,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "ricotta",
+   "PAN DEL DÌ MINI CROISSANT RICOTTA E OLIVE",
+   49,
+   28,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "riso",
+   "Riso Scotti Riso Carnaroli",
+   249,
+   1000,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "salmone",
+   "GOLDEN SEAFOOD FILETTI DI SALMONE XXL",
+   899,
+   500,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "salsiccia",
+   "IL PODERE SALSICCIA LUGANEGA",
+   179,
+   300,
+   "pv-aldi",
+   "2026-12-27"
+  ],
+  [
+   "biscotti",
+   "Gentilini Biscotti Novellini 240 g",
+   169,
+   240,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "burro",
+   "Parmareggio Burro",
+   95,
+   100,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "latte",
+   "Granarolo Latte Parzialmente Scremato UHT",
+   119,
+   1000,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "maionese",
+   "Calvé Maionese Vaso",
+   139,
+   225,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "marmellata",
+   "Terre d'Italia Marmellate o Confetture Extra Gusti Assortiti 340 g",
+   279,
+   340,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "mele",
+   "Mele Cripps Pink 800 g",
+   260,
+   4.444,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "mozzarella",
+   "Galbani Mozzarella Santa Lucia Tris",
+   269,
+   375,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "pasta",
+   "Antico Pastificio di Gragnano Pasta Formati Assortiti",
+   199,
+   500,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "pasta",
+   "Barilla Pasta di Semola Formati Assortiti",
+   55,
+   500,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "ricotta",
+   "Galbani Ricotta Santa Lucia",
+   109,
+   250,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "uova",
+   "Le Naturelle 6 Uova Fresche Bianche a Terra",
+   179,
+   5.455,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "zucchine",
+   "Zucchine Scure 800 g",
+   200,
+   800,
+   "pv-carrefour-express",
+   "2026-12-27"
+  ],
+  [
+   "salmone",
+   "Rio Mare Filetti di Salmone al Vapore o Grigliati",
+   529,
+   125,
+   "pv-carrefour",
+   "2026-12-27"
+  ],
+  [
+   "biscotti",
+   "DIVELLA BISCOTTI FROLLINI INTEGRALI",
+   129,
+   400,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "biscotti",
+   "Doria Biscotti Bucaneve",
+   125,
+   400,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "biscotti",
+   "Pavesi Biscotti Gocciole",
+   199,
+   500,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "gamberi",
+   "ARBI GAMBERI ARGENTINI XXL SGUSCIATI",
+   599,
+   250,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "insalata",
+   "Dimmidisì Insalata delle Feste",
+   149,
+   350,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "insalata",
+   "Ortoromi Insalata Idea Julienne",
+   99,
+   200,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "kiwi",
+   "Sapori Idee Conad Kiwi Verde",
+   199,
+   4.4,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "latte",
+   "PARMALAT LATTE UHT BONTA E LINEA parzialmente scremato",
+   89,
+   1000,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "limoni",
+   "SORBISSIMO sorbetto al limone",
+   399,
+   8.333,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "maionese",
+   "CALVÈ MAIONESE",
+   149,
+   450,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "mele",
+   "Val Venosta Mele Golden IGP",
+   149,
+   16.667,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "mozzarella",
+   "PERLA OVOLINE DI MOZZARELLA",
+   229,
+   200,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "mozzarella",
+   "SAPORI & DINTORNI CONAD BOCCONCINI DI MOZZARELLA DI BUFALA CAMPANA DOP",
+   339,
+   270,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "noci",
+   "Ventura Noci Buone",
+   189,
+   350,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "pane",
+   "Conad Pane Bianco",
+   75,
+   400,
+   "pv-conad",
+   "2026-12-31"
+  ],
+  [
+   "parmigiano",
+   "Conad Parmigiano Reggiano DOP stagionatura minima 24 mesi",
+   1890,
+   1000,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "passata",
+   "Conad Passata",
+   75,
+   700,
+   "pv-conad",
+   "2026-12-31"
+  ],
+  [
+   "passata",
+   "Mutti Passata di pomodoro",
+   99,
+   700,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "pasta",
+   "Barilla Pasta di semola vari tipi",
+   48,
+   500,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "pasta",
+   "Conad Pasta",
+   50,
+   500,
+   "pv-conad",
+   "2026-12-31"
+  ],
+  [
+   "pasta",
+   "Mosconi Pasta nidi e pastine vari tipi",
+   119,
+   250,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "patate",
+   "FROSTA PATATE ROSMARINE LA VALLE DEGLI ORTI",
+   199,
+   450,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "patate",
+   "Sapori&Dintorni Conad Patate IGP della Sila",
+   249,
+   1500,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "piadina",
+   "RICCIONE 5 PIADINE ALLA RIMINESE IGP",
+   339,
+   5,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "prosciutto-cotto",
+   "Fratelli Emiliani Prosciutto Cotto Langhirello",
+   990,
+   1000,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "prosciutto-cotto",
+   "LIBERAMENTE GRANTERRE PROSCIUTTO COTTO",
+   199,
+   110,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "ricotta",
+   "Galbani Ricotta di mucca Santa Lucia",
+   109,
+   250,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "riso",
+   "Gallo Riso Blond",
+   209,
+   1000,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "riso",
+   "Knorr Risotti",
+   129,
+   175,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "riso",
+   "Scotti Riso Carnaroli",
+   245,
+   1000,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "rosmarino",
+   "Conad Bruschettine rosmarino olive",
+   139,
+   150,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "tonno",
+   "Conad Filetto di tonno classico naturale",
+   399,
+   200,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "tonno",
+   "Conad Tonno all'olio di oliva",
+   289,
+   280,
+   "pv-conad",
+   "2026-12-31"
+  ],
+  [
+   "uova",
+   "NATURELLE 10 UOVA MEDIE",
+   229,
+   11.818,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "yogurt",
+   "Conad Yogurt bianco dolce",
+   119,
+   500,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "yogurt",
+   "ZYMIL YOGURT PARMALAT SENZA LATTOSIO",
+   89,
+   250,
+   "pv-conad",
+   "2026-12-27"
+  ],
+  [
+   "burro",
+   "BOTALLA IL BURRO",
+   340,
+   250,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "cannellini",
+   "VALFRUTTA FAGIOLI BORLOTTI, CANNELLINI, SPAGNA O CECI",
+   199,
+   1200,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "cornflakes",
+   "Kellogg's Cereali Special K",
+   199,
+   290,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "insalata",
+   "Coop Insalate",
+   89,
+   125,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "insalata",
+   "Gusto Qui Insalata russa",
+   110,
+   300,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "maionese",
+   "Calvé Maionese Classica",
+   259,
+   610,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "mozzarella",
+   "CASEIFICIO LA BUFALAT BOCCONCINI DI MOZZARELLA DI BUFALA CAMPANA D.O.P.",
+   255,
+   250,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "mozzarella",
+   "Invernizzi Mozzarella Mozarì",
+   239,
+   300,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "mozzarella",
+   "MOZZARELLA FIOR DI LATTE PALLA O BOCCONCINI",
+   229,
+   250,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "parmigiano",
+   "Parmareggio Parmigiano Reggiano D.O.P.",
+   2090,
+   450,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "parmigiano",
+   "Virgilio Parmigiano Reggiano D.O.P. grattugiato",
+   179,
+   100,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "passata",
+   "CASA CORICELLI PASSATA CLASSICA DI POMODORO",
+   99,
+   690,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "pasta",
+   "Pastai in Brianza Tagliolini",
+   149,
+   250,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "pasta",
+   "Voiello Pasta di semola",
+   75,
+   500,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "riso",
+   "Principe Riso Carnaroli",
+   299,
+   1000,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "salmone",
+   "Rio Mare Filetti di Salmone",
+   499,
+   125,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "tonno",
+   "Rio Mare Tonno in olio di oliva",
+   759,
+   455,
+   "pv-coop-lombardia",
+   "2027-01-06"
+  ],
+  [
+   "biscotti",
+   "Colussi Biscotti Zuppalatte",
+   249,
+   1000,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "ceci",
+   "Crai Ceci",
+   169,
+   500,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "cipolla",
+   "SACLÀ Cipolle Grigliate",
+   259,
+   280,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "insalata",
+   "CRAI Insalata Capricciosa/Russa",
+   159,
+   200,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "maionese",
+   "Calvé Maionese",
+   209,
+   450,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "melanzane",
+   "Giovanni Rana Lasagne Vari Tipi/Parmigiana Di Melanzane",
+   399,
+   300,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "noci",
+   "VENTURA NOCI CAL-BEST 500 g",
+   299,
+   500,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "pane",
+   "PANE CROCE DEL NORD",
+   490,
+   460,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "passata",
+   "Cirio Passata Di Pomodoro Rustica",
+   99,
+   680,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "pasta",
+   "Barilla Pasta Di Semola Vari Formati",
+   59,
+   500,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "pasta",
+   "DE CECCO Pasta di semola le specialità",
+   179,
+   500,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "patate",
+   "Crai Patate precotte",
+   199,
+   500,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "patate",
+   "Pizzoli Patate Iodi",
+   249,
+   1250,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "pomodori",
+   "Pomodoro Piccadilly",
+   249,
+   500,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "prosciutto-cotto",
+   "Raspini Prosciutto Cotto Alta Qualità",
+   199,
+   110,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "salsiccia",
+   "I Toscanacci Ragù Salsiccia di Bra/Carne Piemontese",
+   299,
+   180,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "tonno",
+   "Rio Mare Tonno all'olio di oliva",
+   749,
+   560,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "yogurt",
+   "Crai Yogurt Intero Vari Tipi",
+   79,
+   250,
+   "pv-crai",
+   "2026-12-27"
+  ],
+  [
+   "burro",
+   "PARMAREGGIO BURRO",
+   299,
+   400,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "carote",
+   "Carote del Fucino IGP",
+   119,
+   800,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "carote",
+   "Cuor di Scelta Briosa con carote Maxxi formato convenienza",
+   139,
+   350,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "cipolla",
+   "Cipolle gialle",
+   99,
+   800,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "cipolla",
+   "DELIDOR INSALATA TONNO E CIPOLLA / BOSCAIOLA / RUSSA TONNATA",
+   299,
+   250,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "cipolla",
+   "LEDUC ANELLI DI CIPOLLA PANATI",
+   149,
+   450,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "cornflakes",
+   "Cereals Praline assortite",
+   699,
+   850,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "cornflakes",
+   "PANFIORE AI 7 CEREALI ITALIANO",
+   170,
+   210,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "kiwi",
+   "KIWI CESTINO",
+   199,
+   10,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "latte",
+   "STERILGARDA LATTE PARZIALMENTE SCREMATO",
+   474,
+   6000,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "limoni",
+   "DELIDOR SORBETTO AL LIMONE",
+   399,
+   2.889,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "limoni",
+   "LIMONI IGP",
+   149,
+   8.333,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "mele",
+   "Melegatti Panettondoro",
+   499,
+   4.167,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "mele",
+   "Melinda MELE GOLDEN",
+   149,
+   4.167,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "mozzarella",
+   "CUOR DI MALGA MOZZARELLA JULIENNE",
+   159,
+   200,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "noci",
+   "NOCI DI GRENOBLE NOCI DI GRENOBLE",
+   159,
+   500,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "pane",
+   "TEXAS INN PANE SANDWICH BIANCO",
+   119,
+   750,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "patate",
+   "Cuor di Scelta Purè di patate con patate fresche coltivate in Italia",
+   169,
+   420,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "patate",
+   "PIÙ ROK PATATE DA FORNO",
+   89,
+   750,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "patate",
+   "Selenella Patata",
+   249,
+   1500,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "patate",
+   "SI FA BONTÀ PATATE GRIGLIATE CON ROSMARINO",
+   119,
+   450,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "piselli",
+   "CUOR DI SCELTA PISELLI FINISSIMI",
+   89,
+   450,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "prosciutto-cotto",
+   "SALUMERIA DEL CORSO PROSCIUTTO COTTO ALTA QUALITÀ",
+   159,
+   120,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "ricotta",
+   "MORO RICOTTA",
+   99,
+   450,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "riso",
+   "Terre Sapienti Riso Arborio",
+   199,
+   1000,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "tonno",
+   "PORTO ROSE TONNO ALL'OLIO DI OLIVA",
+   399,
+   420,
+   "pv-dpiu",
+   "2026-12-27"
+  ],
+  [
+   "aglio",
+   "Garlit Spicchi di Aglio Pelati e Surgelati 100 g",
+   119,
+   25,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "burro",
+   "Botalla il Burro 250 g",
+   399,
+   250,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "burro",
+   "Burro formato contadino 500 g",
+   395,
+   500,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "burro",
+   "Lurpak Burro classico 200 g",
+   299,
+   200,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "burro",
+   "Lurpak Burro leggermente salato 200 g",
+   299,
+   200,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "ceci",
+   "Fiorentini Tesori Regionali le Toscanacce ai Ceci della Maremma 70 g",
+   125,
+   70,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "cipolla",
+   "Cucina Esselunga nervetti con cipolla 250 g",
+   1319,
+   250,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "fontina",
+   "Alpintavola Fonduta di Fontina D.O.P. 290 g",
+   759,
+   290,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "gamberi",
+   "Iberia Tris Cozze, Vongole e Gamberi sgusciati congelati 250 g",
+   297,
+   250,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "gamberi",
+   "Ice Class Surgelati Gamberi sgusciati Surgelati 400 g",
+   413,
+   400,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "gamberi",
+   "PanaPesca Gambero Argentino sgusciato e devenato surgelato 250 g",
+   559,
+   250,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "latte",
+   "parmalat Bontà e Linea con Vitamina D Latte Parzialmente Scremato 100% Latte d'Italia 1000 ml",
+   139,
+   1000,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "latte",
+   "parmalat Bontà e Linea con Vitamina D Latte Parzialmente Scremato 100% Latte d'Italia 6 x 1000 ml",
+   834,
+   6000,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "maionese",
+   "Biffi la Maionese Italiana 480 g",
+   199,
+   480,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "melanzane",
+   "ortoCori alla Brace Melanzane 320 g",
+   349,
+   320,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "mele",
+   "Esselunga Tortine alle mele 6 x 46 g",
+   169,
+   1.533,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "noci",
+   "Alfano Noci Italia 350 g",
+   299,
+   350,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "noci",
+   "Murano Noci Sgusciate 250 g",
+   449,
+   250,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "pane",
+   "Esselunga Pane da farcire",
+   179,
+   200,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "pane",
+   "L'ALBERO DEL PANE Lingue Croccanti",
+   156,
+   160,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "parmigiano",
+   "993.it  Parmigiano Reggiano DOP 24 Mesi Prodotto di Montagna 0,400 kg",
+   990,
+   400,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "parmigiano",
+   "993.it Parmigiano Reggiano DOP 30 Mesi Prodotto di Montagna 0,400 kg",
+   1090,
+   400,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "parmigiano",
+   "Ferrari Parmigiano Reggiano Dop Prodotto di Montagna oltre 24 Mesi Grattugiato Fresco 60 g",
+   164,
+   60,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "parmigiano",
+   "Parmareggio Parmigiano Reggiano Grattugiato Fresco 100 g",
+   169,
+   100,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "passata",
+   "Valfrutta Passata Fresca di Giornata di pomodori italiani 700 g",
+   78,
+   700,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "pasta",
+   "RUMMO PASTA DI SEMOLA",
+   65,
+   500,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "peperoni",
+   "Esselunga Peperoni in agrodolce 350 g",
+   159,
+   350,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "peperoni",
+   "ortoCori alla Brace Peperoni 320 g",
+   349,
+   320,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "pomodorini",
+   "Mastrototaro food Pomodorini alla Pugliese Essiccati al Sole 280 g",
+   389,
+   280,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "pomodori",
+   "Pomodoro di Pachino IGP 300 g",
+   138,
+   300,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "ricotta",
+   "Scoiattolo Sfoglia Sottile Ricotta e Spinaci 250 g",
+   119,
+   250,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "ricotta",
+   "Vallelata Cuor di Ricotta Extra Cremosa 230 g",
+   135,
+   230,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "ricotta",
+   "Vallelata Ricotta Fresca 450 g",
+   139,
+   450,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "riso",
+   "GALLO RISO",
+   199,
+   1000,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "salmone",
+   "Esselunga Filetti di salmone surgelati 4 x 125 g",
+   1079,
+   500,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "salsiccia",
+   "Giovanni Rana Oro Rosso Ravioli con Salsiccia e Brie 250 g",
+   299,
+   250,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "salsiccia",
+   "Sila & Sila Salsiccia Piccante 300 g",
+   479,
+   300,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "spinaci-surgelati",
+   "Esselunga Spinaci foglia a foglia surgelati 450 g",
+   106,
+   450,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "yogurt",
+   "DANONE Skyr, Yogurt ispirato all'Islanda, 0% grassi, Cremoso, Ricco in Proteine, Bianco, 480g",
+   251,
+   480,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "zucchine",
+   "Esselunga Zucchine a disco surgelate 600 g",
+   139,
+   600,
+   "pv-esselunga",
+   "2026-12-31"
+  ],
+  [
+   "biscotti",
+   "Pipino e Fino Biscotti assortiti",
+   229,
+   270,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "burro",
+   "PREALPI BURRO ZANGOLA",
+   239,
+   250,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "cornflakes",
+   "Nestlé Cereali integrali Nesquik",
+   249,
+   375,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "gamberi",
+   "Iberia Tris cozze, vongole e gamberi sgusciati",
+   359,
+   250,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "gamberi",
+   "Oggi Pesce Gamberi indiani sgusciati e precotti",
+   399,
+   400,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "latte",
+   "GRANAROLO LATTE UHT PARZIALMENTE SCREMATO",
+   89,
+   1000,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "mozzarella",
+   "GALBANI MOZZARELLA SANTA LUCIA TRIS",
+   179,
+   300,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "mozzarella",
+   "PETTINICCHIO MOZZARELLA DI LATTE DI BUFALA 3x100 g",
+   349,
+   300,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "parmigiano",
+   "PARMISSIMO PARMIGIANO REGGIANO DOP grattugiato fresco 90 g",
+   169,
+   90,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "prosciutto-cotto",
+   "Negroni Prosciutto cotto alta qualità",
+   160,
+   110,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "ricotta",
+   "GALBANI RICOTTA SANTA LUCIA",
+   99,
+   250,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "riso",
+   "RISO PRINCIPE RISO SUPERFINO CARNAROLI 1 kg",
+   199,
+   1000,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "rosmarino",
+   "Stuffer Baguette pomodoro e olive / pomodoro e rosmarino",
+   118,
+   175,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "salmone",
+   "As Do Mar Filetto di salmone",
+   349,
+   150,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "tonno",
+   "Rio Mare Tonno al naturale",
+   599,
+   480,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "tonno",
+   "Rio Mare Tonno all'olio di oliva",
+   669,
+   65,
+   "pv-il-gigante",
+   "2027-01-03"
+  ],
+  [
+   "aglio",
+   "Aglio rosso",
+   139,
+   37.5,
+   "pv-in-s-mercato",
+   "2026-12-27"
+  ],
+  [
+   "gamberi",
+   "del Veliere Gamberetti sgusciati e precotti",
+   479,
+   300,
+   "pv-in-s-mercato",
+   "2026-12-27"
+  ],
+  [
+   "gamberi",
+   "iN's Gamberi argentini sgusciati e devenati",
+   699,
+   240,
+   "pv-in-s-mercato",
+   "2026-12-27"
+  ],
+  [
+   "insalata",
+   "il buongustaio Insalata russa/capricciosa",
+   99,
+   250,
+   "pv-in-s-mercato",
+   "2026-12-27"
+  ],
+  [
+   "insalata",
+   "Insalata mista",
+   99,
+   200,
+   "pv-in-s-mercato",
+   "2026-12-27"
+  ],
+  [
+   "limoni",
+   "Limone Primofiore di Siracusa IGP buccia edibile",
+   169,
+   8.333,
+   "pv-in-s-mercato",
+   "2026-12-27"
+  ],
+  [
+   "pasta",
+   "Selezione Più Pasta trafilata al bronzo formati assortiti",
+   79,
+   500,
+   "pv-in-s-mercato",
+   "2026-12-27"
+  ],
+  [
+   "salsiccia",
+   "Italia Salsiccia di pollo e tacchino",
+   299,
+   450,
+   "pv-in-s-mercato",
+   "2026-12-27"
+  ],
+  [
+   "banane",
+   "Yomo Fragola, Albicocca, Ciliegia e Amarena, Banana 8 x 125 g",
+   199,
+   8.333,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "gamberi",
+   "Gamberetti Boreali sgusciati cotti e congelati 180 g",
+   399,
+   180,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "latte",
+   "Latte parzialmente scremato UHT a lunga conservazione 1 l",
+   89,
+   1000,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "latte",
+   "Latte UHT parzialmente scremato 1 l",
+   79,
+   1000,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "limoni",
+   "Limoni 1 kg",
+   149,
+   11.111,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "macinato",
+   "Macinato di bovino adulto 400 g",
+   690,
+   400,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "maionese",
+   "Maionese 143 g",
+   79,
+   143,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "maionese",
+   "Maionese classica 450 ml",
+   149,
+   450,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "miele",
+   "Mielizia Miele di Acacia Non Pastorizzato Italia e Ungheria 700 g",
+   786,
+   700,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "noci",
+   "Noci francesi 1 kg",
+   399,
+   1000,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "noci",
+   "Noci Sgusciate 400 g",
+   398,
+   400,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "patate",
+   "Patate a pasta gialla per tutti gli usi 2,5 kg",
+   247,
+   2500,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "peperoni",
+   "Iper Peperoni Grigliati Surgelati 450 g",
+   194,
+   450,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "petto-pollo",
+   "Amadori Qualità 10+ Petto di Pollo Cotto al Forno 100 g",
+   199,
+   100,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "riso",
+   "Riso Arborio 1 kg",
+   239,
+   1000,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "riso",
+   "Riso Carnaroli 850 g",
+   499,
+   850,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "riso",
+   "Riso per risotti Gourmet 1 kg",
+   199,
+   1000,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "rosmarino",
+   "Costine con rosmarino 600 g",
+   649,
+   600,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "salmone",
+   "Asdomar Filetto di Salmone all'olio di oliva 115 g",
+   279,
+   115,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "spinaci-surgelati",
+   "Spinaci Cubello Foglia Più surgelati 900 g",
+   199,
+   900,
+   "pv-iper",
+   "2026-12-31"
+  ],
+  [
+   "carote",
+   "PICCOLI AMICI FIENO TARASSACO, CAMOMILLA, CAROTA",
+   512,
+   500,
+   "pv-l-isola-dei-tesori",
+   "2026-12-31"
+  ],
+  [
+   "avena",
+   "CROWNFIELD Fiocchi d'avena",
+   89,
+   1000,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "biscotti",
+   "PLASMON Biscotti",
+   429,
+   600,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "burro",
+   "MILBONA Burro XXL",
+   549,
+   1000,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "carote",
+   "Lidl Carote",
+   89,
+   1000,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "cipolla",
+   "LET'S HAVE A PARTY! Anelli di cipolla impanati",
+   199,
+   450,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "insalata",
+   "CHEF SELECT Insalata russa o capricciosa",
+   75,
+   300,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "insalata",
+   "VALLERICCA Insalata mista",
+   99,
+   500,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "maionese",
+   "CALVÈ Maionese Top Down",
+   199,
+   430,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "maionese",
+   "KANIA Maionese",
+   139,
+   500,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "mele",
+   "Lidl Mele Golden DOP Val di Non",
+   349,
+   16.667,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "mozzarella",
+   "ITALIAMO Mozzarella di Bufala Campana DOP",
+   279,
+   300,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "noci",
+   "ALESTO Noci Macadamia",
+   349,
+   125,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "noci",
+   "Lidl Noci",
+   279,
+   400,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "pasta",
+   "ITALIAMO Pasta",
+   75,
+   500,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "patate",
+   "Selenella Patate",
+   219,
+   1500,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "petto-pollo",
+   "Allevato in Italia Tagliata di petto di pollo",
+   319,
+   350,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "petto-pollo",
+   "Straccetti di petto di pollo",
+   419,
+   400,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "riso",
+   "CAROSIO Riso Carnaroli",
+   219,
+   1000,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "salmone",
+   "GASTRONOMIA DI MARE Filetto di salmone con pelle",
+   849,
+   500,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "salsiccia",
+   "Allevato in Italia Salsiccia di suino alla toscana",
+   329,
+   500,
+   "pv-lidl",
+   "2026-12-27"
+  ],
+  [
+   "biscotti",
+   "Oreo Biscotti Original",
+   199,
+   220,
+   "pv-pam",
+   "2026-12-31"
+  ],
+  [
+   "basilico",
+   "Barilla Sugo al basilico",
+   175,
+   400,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "burro",
+   "ValBontà Burro 100% Italiano",
+   159,
+   250,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "cannellini",
+   "La Fiammante Fagioli cannellini, ceci, lenticchie",
+   99,
+   400,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "gamberi",
+   "Gran Mare Gamberi Sgusciati in salamoia",
+   199,
+   125,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "latte",
+   "Granarolo Latte Parzialmente Scremato",
+   389,
+   4000,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "maionese",
+   "Calvé Maionese classica",
+   189,
+   450,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "mozzarella",
+   "ValBontà Mozzarella Fiordilatte",
+   135,
+   200,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "pane",
+   "PANE PUGLIESE",
+   199,
+   500,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "parmigiano",
+   "Valbontà Parmigiano Reggiano DOP",
+   179,
+   100,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "patate",
+   "Patate gialle",
+   100,
+   4000,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "prosciutto-cotto",
+   "Le Freschette Prosciutto cotto alle erbe",
+   179,
+   120,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "ricotta",
+   "LE SPECIALITÀ CUOR DI TERRA RICOTTA TRADIZIONALE",
+   155,
+   330,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "riso",
+   "Scotti Riso per risotti",
+   149,
+   1000,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "rosmarino",
+   "FROSTA MERLUZZO GRATINATO ROSMARINO E LIMONE",
+   299,
+   360,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "tonno",
+   "Mareblu Tonno all'olio oliva",
+   499,
+   360,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "yogurt",
+   "ALPRO YOGURT STILE GRECO bianco",
+   99,
+   135,
+   "pv-penny",
+   "2026-12-28"
+  ],
+  [
+   "prosciutto-cotto",
+   "ECCELLENZE DI PRIX Prosciutto Cotto",
+   249,
+   120,
+   "pv-prix",
+   "2026-12-28"
+  ],
+  [
+   "burro",
+   "Selya Burro struccante 80 ml",
+   399,
+   80,
+   "pv-risparmio-casa",
+   "2027-01-03"
+  ],
+  [
+   "biscotti",
+   "Biscoff Biscotti Lotus",
+   99,
+   124,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "burro",
+   "Beppino Occelli Burro di centrifuga",
+   189,
+   125,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "cornflakes",
+   "Kinder Cereali",
+   299,
+   141,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "maionese",
+   "Calvé Maionese classica",
+   99,
+   150,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "mozzarella",
+   "La Marca Mozzarella di bufala campana D.O.P.",
+   329,
+   250,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "passata",
+   "Cirio Passata Verace",
+   99,
+   700,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "pasta",
+   "Rummo Pasta vari formati",
+   89,
+   500,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "patate",
+   "Selenella Patate",
+   259,
+   1250,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "prosciutto-cotto",
+   "Beretta Prosciutto cotto Alta Qualità",
+   199,
+   120,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "riso",
+   "Scotti Riso Italiano Carnaroli",
+   249,
+   1000,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "tonno",
+   "Rio Mare Tonno all'olio di oliva",
+   499,
+   320,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "yogurt",
+   "Le Campagnole Yogurt",
+   149,
+   200,
+   "pv-sigma",
+   "2026-12-31"
+  ],
+  [
+   "burro",
+   "NIVEA Burro di Cacao Nutriente",
+   499,
+   400,
+   "pv-tigota",
+   "2026-12-31"
+  ],
+  [
+   "miele",
+   "ELIZABETH ARDEN green tea miele",
+   1690,
+   500,
+   "pv-tigota",
+   "2026-12-31"
+  ],
+  [
+   "banane",
+   "Chiquita Banane",
+   169,
+   1.5,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "burro",
+   "Parmareggio Burro",
+   329,
+   400,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "cannellini",
+   "Valfrutta Fagioli Borlotti 250 g x 3 / Cannellini 240 g x 3",
+   229,
+   750,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "kiwi",
+   "Tigros Kiwi Giallo Gold Passion",
+   269,
+   6,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "limoni",
+   "Merita l'Assaggio Limone di Siracusa IGP",
+   125,
+   5.556,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "limoni",
+   "Sorbissimo Sorbetto Fresco al Limone",
+   369,
+   8.333,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "maionese",
+   "Calvé Maionese",
+   149,
+   250,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "mozzarella",
+   "Brimi Mozzarella a cubetti",
+   179,
+   150,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "mozzarella",
+   "Ponte Reale Mozzarella di Bufala Campana DOP",
+   590,
+   500,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "noci",
+   "Noci - Mandorle Sgusciate",
+   549,
+   500,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "noci",
+   "Primia Noci in Guscio",
+   249,
+   500,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "noci",
+   "Ventura Noci Cal Best",
+   299,
+   500,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "parmigiano",
+   "Parmareggio Parmigiano Reggiano DOP 30 mesi grattugiato",
+   300,
+   60,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "parmigiano",
+   "Parmareggio Parmigiano Reggiano DOP 30 mesi",
+   599,
+   250,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "passata",
+   "Mutti Passata di pomodoro",
+   199,
+   700,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "pasta",
+   "Garofalo Pasta di semola",
+   99,
+   500,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "patate",
+   "Merita l'Assaggio Patate gourmet italiane",
+   179,
+   1250,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "patate",
+   "Verdure Ortonuovo Patate al rosmarino / Carciofi trifolati",
+   199,
+   250,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "petto-pollo",
+   "Snello Fesa di tacchino / Petto di pollo 100 g",
+   400,
+   100,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "ricotta",
+   "Galbani Ricotta Santa Lucia",
+   200,
+   250,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "riso",
+   "Gallo Riso Carnaroli",
+   199,
+   1000,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "salmone",
+   "RIO mare Filetto di salmone al naturale 100 g",
+   499,
+   100,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "yogurt",
+   "Bella Vita Free Yogurt",
+   89,
+   250,
+   "pv-tigros",
+   "2026-12-28"
+  ],
+  [
+   "biscotti",
+   "MULINO BIANCO Biscotti 700 g",
+   319,
+   700,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "cornflakes",
+   "KELLOGG'S Cereali Special K Classic 450 g",
+   279,
+   450,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "gamberi",
+   "MAREVIVO Gamberetti Boreali sgusciati cotti e congelati 180 g",
+   399,
+   180,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "gamberi",
+   "MAREVIVO Gamberi Indopacifici sgusciati, scottati e congelati piccoli 300 g",
+   472,
+   300,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "latte",
+   "GRANAROLO Latte parzialmente scremato UHT a lunga conservazione 1 l",
+   99,
+   1000,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "maionese",
+   "U! Maionese Twister 247 g",
+   149,
+   247,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "parmigiano",
+   "FERRARI Parmigiano Reggiano DOP prodotto di montagna della Val Taro Oltre 30 Mesi",
+   1395,
+   300,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "passata",
+   "ROSSO GARGANO Passata di Puglia 690 g",
+   95,
+   690,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "pasta",
+   "VOIELLO Linea pasta trafilata al bronzo 100% grani italiani 500 g",
+   89,
+   500,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "piselli",
+   "U! Piselli fini surgelati 1 kg",
+   199,
+   1000,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "riso",
+   "CURTIRISO Riso Arborio 500 g x2",
+   265,
+   1000,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "spinaci-surgelati",
+   "FINDUS Ciuffetti di spinaci surgelati 800 g",
+   239,
+   800,
+   "pv-unes",
+   "2026-12-29"
+  ],
+  [
+   "uova",
+   "FILENI 6 uova fresche da allevamento a terra",
+   220,
+   6,
+   "pv-unes",
+   "2026-12-29"
+  ]
+ ],
+ "testo": "Dove conviene\nConfronto\nOfferte\nNegozi\nAggiorna le offerte adesso\nOfferte da Prezzi in Vista, aggiornate 27 dic, 11:55. Prezzi indicativi: vale quello in negozio.\n\nNessuna combinazione entro 2 negozi ha un prezzo per tutti i 46 prodotti confrontabili. Qui sotto vedi quanto copre ciascuno.\n\nPiù convenienti, prodotto per prodotto\nConad\n10 prodotti\nLidl\n6 prodotti\nAldi\n6 prodotti\nEsselunga\n6 prodotti\nA&O\n4 prodotti\nPenny\n3 prodotti\nIl Gigante\n3 prodotti\nTigros\n2 prodotti\nTutto in un negozio\nEsselunga\nsenza prezzo: Fiocchi d'avena, Banane, Basilico e altri 18\n30,21 €\nparziale\nConad\nsenza prezzo: Aglio, Fiocchi d'avena, Banane e altri 20\n13,48 €\nparziale\nA&O\nsenza prezzo: Aglio, Fiocchi d'avena, Banane e altri 25\n11,96 €\nparziale\nTigros\nsenza prezzo: Aglio, Fiocchi d'avena, Basilico e altri 26\n22,26 €\nparziale\nLidl\nsenza prezzo: Aglio, Banane, Basilico e altri 27\n9,58 €\nparziale\nPenny\nsenza prezzo: Aglio, Fiocchi d'avena, Banane e altri 27\n11,73 €\nparziale\nCrai\nsenza prezzo: Aglio, Fiocchi d'avena, Banane e altri 27\n16,70 €\nparziale\nAldi\nsenza prezzo: Aglio, Fiocchi d'avena, Banane e altri 29\n11,50 €\nparziale\nSenza prezzo\n\nCapperi, Cetrioli, Couscous, Lenticchie secche, Macinato di manzo, Pangrattato, Prezzemolo, Salvia: nessuna offerta in corso e nessun prezzo registrato. Gli scontrini riempiono questi vuoti.\n\nCosti in proporzione alla quantità che serve, non alla confezione intera.",
+ "conSW": [
+  true,
+  200
+ ],
+ "off": [
+  200,
+  {
+   "code": "8076800195057",
+   "product": {
+    "product_name": "Spaghetti Nº5"
+   },
+   "status": 1,
+   "status_verbose": "product found"
+  }
+ ],
+ "log": [],
+ "net": [
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=aglio&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=fiocchi+d%27avena&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=banane&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=basilico&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=biscotti&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=burro&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=fagioli+cannellini&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=capperi&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=carote&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=ceci&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=cetrioli&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ],
+  [
+   200,
+   "https://www.prezzinvista.it/api/v1/offers?query=cipolle&city=Milano&radius_km=10&limit=25",
+   "*",
+   "application/json",
+   false
+  ]
+ ]
+}
