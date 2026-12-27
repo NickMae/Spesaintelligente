@@ -1,14 +1,15 @@
 import type { Catalog } from './catalog';
 import type { Diary, Person, PlanMeal, Pref, Price, Stock } from './db';
+import type { Habits } from './abitudini';
 import { addDays, diff, parse } from './dates';
 import { expiring } from './inventory';
-import { blocks, match, proteinOf, starch, taste, usage } from './match';
+import { blocks, match, pantryUse, proteinOf, starch, taste, usage } from './match';
 import { perPortion } from './nutrition';
-import { recipeCost } from './prices';
-import type { Meal, Recipe } from './recipes';
+import { recipeCost, type Typicals } from './prices';
+import { proposable, type Meal, type Recipe } from './recipes';
 
 export interface PlanOptions { start: string; days: number; meals: Meal[]; timeWeek: number; timeWeekend: number; budget?: number; seed: number; today: string; sides: boolean; leftovers: boolean }
-export interface PlanInput { recipes: Recipe[]; people: Person[]; stock: Stock[]; prefs: Map<string, Pref>; diary: Diary[]; past: PlanMeal[]; prices: Price[]; cat: Catalog; fixed: PlanMeal[] }
+export interface PlanInput { recipes: Recipe[]; people: Person[]; stock: Stock[]; prefs: Map<string, Pref>; diary: Diary[]; past: PlanMeal[]; prices: Price[]; typical?: Typicals; usual?: Habits; cat: Catalog; fixed: PlanMeal[] }
 /** Obiettivi di varietà su 14 pasti principali: minimo e massimo per fonte proteica. */
 export const VARIETY: Record<string, [number, number]> = { legumi: [3, 5], pesce: [2, 4], 'carne bianca': [1, 3], 'carne rossa': [0, 2], uova: [1, 2], formaggi: [1, 3], salumi: [0, 1], 'verdura e cereali': [1, 5] };
 const rng = (seed: number) => { let s = (seed * 2654435761) >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; };
@@ -21,7 +22,7 @@ const ORDER: Meal[] = ['colazione', 'pranzo', 'spuntino', 'cena'];
  */
 export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
   // Nel menu automatico entrano solo ricette complete: ingredienti riconosciuti, tempo e porzione plausibili.
-  i = { ...i, recipes: i.recipes.filter((r) => !r.src || r.grade || i.fixed.some((m) => m.dishes.includes(r.id)) || i.stock.some((s) => s.recipe === r.id)) };
+  i = { ...i, recipes: i.recipes.filter((r) => (proposable(r) && (!r.src || r.grade)) || i.fixed.some((m) => m.dishes.includes(r.id)) || i.stock.some((s) => s.recipe === r.id)) };
   const rand = rng(o.seed); const out: PlanMeal[] = []; let stock = i.stock.filter((s) => s.kind !== 'avanzo'); let left = i.stock.filter((s) => s.kind === 'avanzo' && s.recipe && s.qty >= 1).map((s) => ({ ...s }));
   const fixed = new Map(i.fixed.map((m) => [m.id, m])); const byId = new Map(i.recipes.map((r) => [r.id, r])); const prot = new Map(i.recipes.map((r) => [r.id, proteinOf(r, i.cat)])); const kcal = new Map(i.recipes.map((r) => [r.id, perPortion(r, i.cat).v[0] ?? 0]));
   // Ultima volta che un piatto è stato mangiato o messo in menu.
@@ -30,7 +31,7 @@ export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
   const count: Record<string, number> = {}; const weekStarch: { d: string; s: string }[] = []; const used = new Map<string, string[]>(); let spent = 0;
   const slots = Array.from({ length: o.days }, (_, k) => addDays(o.start, k)).flatMap((date) => ORDER.filter((m) => o.meals.includes(m) || fixed.has(mealId(date, m))).map((meal) => ({ date, meal })));
   const main = slots.filter((s) => s.meal === 'pranzo' || s.meal === 'cena').length; const f = main / 14;
-  const commit = (r: Recipe, date: string, portions: number) => { stock = usage(r, portions, stock, i.cat, date).rows; used.set(r.id, [...(used.get(r.id) ?? []), date]); spent += recipeCost(r, portions, i.prices, i.cat, o.today).cents; };
+  const commit = (r: Recipe, date: string, portions: number) => { stock = usage(r, portions, stock, i.cat, date).rows; used.set(r.id, [...(used.get(r.id) ?? []), date]); spent += recipeCost(r, portions, i.prices, i.cat, o.today, i.typical).cents; };
   const note = (r: Recipe, date: string) => { if (r.meals.includes('pranzo') || r.meals.includes('cena')) { const p = prot.get(r.id)!; count[p] = (count[p] ?? 0) + 1; const s = starch(r); if (s) weekStarch.push({ d: date, s }); } };
   for (const m of i.fixed) if (m.leftover && !m.cooked) { const k = left.findIndex((s) => s.recipe === m.leftover); if (k >= 0) left.splice(k, 1); }
   // I pasti bloccati contano per varietà e scorte già prima di scegliere gli altri.
@@ -46,9 +47,11 @@ export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
       if (a) { left = left.filter((s) => s !== a); const r = byId.get(a.recipe!)!; note(r, date); used.set(r.id, [...(used.get(r.id) ?? []), date]); out.push({ id, upd: 0, date, meal, dishes: [], leftover: r.id, eaters, why: ['Avanzi già pronti'] }); continue; }
     }
     const wd = parse(date).getDay(); const limit = meal === 'colazione' || meal === 'spuntino' ? 20 : wd === 0 || wd === 6 ? o.timeWeekend : o.timeWeek;
-    const soon = expiring(stock, date, 4);
+    const soon = expiring(stock, date, 4); const near = new Set(soon.flatMap((s) => (s.food ? [s.food] : [])));
     const score = (r: Recipe) => {
       const why: string[] = []; const m = match(r, portions, stock, i.cat, date); let v = (m.pct / 100) * 3; if (m.ready) why.push('Hai già tutto');
+      // La dispensa pesa più di ogni altro criterio, dopo allergie e varietà.
+      if (stock.length || i.usual?.size) { const u = pantryUse(m, i.cat, near, i.usual); v += stock.length ? Math.max(-1.5, u.score / 22) : (u.score + 100) / 12; if (!u.foods.length && u.usual.length) why.push(`Con ${u.usual.slice(0, 2).map((x) => i.cat.get(x)?.name.toLowerCase()).join(' e ')} che comprate spesso`); if (!m.ready && u.foods.length) why.push(`Con ${u.foods.slice(0, 2).map((x) => i.cat.get(x)?.name.toLowerCase()).join(' e ')} che hai in casa`); }
       for (const s of soon) if (s.food && r.ingredients.some((x) => x.food === s.food)) { v += 2.4 - Math.max(0, diff(date, s.expires!)) * 0.35; why.push(`Usa ${s.name.toLowerCase()} in scadenza`); }
       for (const p of i.people) v += taste(r, p, i.prefs.get(r.id)) / Math.max(1, i.people.length) * 1.4; if (i.prefs.get(r.id)?.fav) { v += 0.8; why.push('Tra i preferiti'); }
       const u = used.get(r.id) ?? []; if (isMain) v -= u.length * 9; else v -= u.length * 0.9 + (u.includes(addDays(date, -1)) ? 1.2 : 0);
@@ -58,8 +61,8 @@ export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
         const s = starch(r); if (s) v -= weekStarch.filter((x) => x.s === s && Math.abs(diff(x.d, date)) <= 1).length * 1.5 + weekStarch.filter((x) => x.s === s).length * 0.25;
         const k = kcal.get(r.id)!; if (k && (k < 330 || k > 900)) v -= 0.8; if (meal === 'pranzo' && r.minutes > 45) v -= 0.8;
       }
-      if (r.minutes <= limit * 0.6) v += 0.3; if (r.src) v -= r.src.wiki === 'en' ? 0.5 : 0.15; if (r.guess?.servings) v -= 0.2;
-      if (o.budget) { const c = recipeCost(r, portions, i.prices, i.cat, o.today); if (c.known && !c.missing.length) { const share = o.budget / slots.length * (isMain ? 1.35 : 0.5); if (c.cents > share) v -= Math.min(4, (c.cents / share - 1) * 2.5); if (spent + c.cents > o.budget) v -= 3; } }
+      if (r.minutes <= limit * 0.6) v += 0.3; if (r.src) v -= 0.15; if (r.guess?.servings) v -= 0.2;
+      if (o.budget) { const c = recipeCost(r, portions, i.prices, i.cat, o.today, i.typical); if (c.known && !c.missing.length) { const share = o.budget / slots.length * (isMain ? 1.35 : 0.5); if (c.cents > share) v -= Math.min(4, (c.cents / share - 1) * 2.5); if (spent + c.cents > o.budget) v -= 3; } }
       return { r, v: v + rand() * 1.1, why };
     };
     const ok = (r: Recipe) => !i.prefs.get(r.id)?.hidden && r.minutes <= limit && !i.people.some((p) => blocks(r, p, i.cat).length);

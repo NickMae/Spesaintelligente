@@ -1,6 +1,7 @@
 import { isMinor, STAPLES, type Catalog } from './catalog';
 import type { Person, Pref, Stock } from './db';
 import { allocate, apply, available } from './inventory';
+import type { Habits } from './abitudini';
 import { SUBS, type Ingredient, type Recipe } from './recipes';
 
 export interface Line { ing: Ingredient; name: string; unit: string; need: number; have: number; state: 'ok' | 'parziale' | 'manca' | 'sostituibile' | 'base' | 'pronto'; sub?: { food: string; name: string; qty: number; note: string }; minor: boolean }
@@ -43,6 +44,18 @@ export function usage(r: Recipe, portions: number, stock: Stock[], cat: Catalog,
     put(a.take); if (a.left > l.need * 0.05 && l.state !== 'base') short.push({ ...l, have: l.need - a.left });
   }
   return { take, rows, short, match: m };
+}
+/** Quanto una ricetta parte da ciò che c'è in casa. Contano gli alimenti veri, non sale, olio e spezie. */
+const PLAIN = new Set(['farina', 'burro', 'zucchero', 'latte', 'pane', 'pangrattato']); // ci sono sempre: non dicono cosa vi piace
+export interface Use { foods: string[]; miss: number; score: number; /** ingredienti che comprate spesso */ usual: string[] }
+export function pantryUse(m: Match, cat: Catalog, soon: Set<string>, usual?: Habits): Use {
+  const real = m.lines.filter((l) => l.ing.food && !STAPLES.has(l.ing.food) && cat.get(l.ing.food)?.cat !== 'spezie' && l.ing.food !== 'acqua');
+  const have = [...new Set(real.filter((l) => l.state === 'ok' || l.state === 'pronto' || (l.state === 'parziale' && l.have >= l.need * 0.5)).map((l) => l.ing.food))]; const major = have.filter((f) => !isMinor(cat.get(f)));
+  const miss = m.missing.filter((l) => !l.ing.food || !STAPLES.has(l.ing.food)).length; const share = real.length ? have.length / real.length : 0;
+  // Le abitudini d'acquisto spostano l'ordine e pesano meno di ciò che c'è già in casa.
+  const main = real.filter((l) => !PLAIN.has(l.ing.food));
+  const like = [...new Set(main.map((l) => l.ing.food))].filter((f) => (usual?.get(f)?.score ?? 0) >= 0.25); const habit = main.length && usual?.size ? (main.reduce((a, l) => a + (usual.get(l.ing.food)?.score ?? 0), 0) / main.length) * 30 : 0;
+  return { usual: like.sort((a, b) => usual!.get(b)!.score - usual!.get(a)!.score), foods: [...have].sort((a, b) => Number(soon.has(b)) - Number(soon.has(a)) || Number(major.includes(b)) - Number(major.includes(a))), miss, score: habit + (have.length ? share * 60 + Math.min(4, major.length) * 9 + have.filter((f) => soon.has(f)).length * 14 - miss * 9 : -100 - miss * 3) };
 }
 const MEAT = ['carne', 'salumi']; /** Carne che dal reparto non si vede. */
 const HIDDEN = new Set(['brodo-carne', 'strutto', 'gelatina']); const PORK = new Set(['lonza', 'salsiccia', 'costine', 'macinato-maiale', 'strutto', 'gelatina']);

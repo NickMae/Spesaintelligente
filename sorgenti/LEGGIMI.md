@@ -23,23 +23,27 @@ Un solo modulo esce in rete, `core/net.ts`, e la Content-Security-Policy blocca 
 
 | Fonte | Cosa si invia | Quando | Senza rete |
 |---|---|---|---|
-| Prezzi in Vista `/api/v1/offers` | nome del prodotto, comune, raggio | prodotti in lista, ogni 12 ore al massimo, 2 richieste al secondo | ultime offerte salvate, con la data |
+| Prezzi in Vista `/api/v1/offers` | nome del prodotto, comune, raggio | prodotti in lista o fotografati, ogni 12 ore al massimo, 2 richieste al secondo | ultime offerte salvate, con la data |
 | Open Food Facts `/api/v2/product` | codice a barre | quando fotografi un codice mai visto | i codici già visti funzionano |
+| Prezzi in Vista `/api/v1/offers` | fino a 3 parole, le più grandi lette sulla confezione | dopo una foto, per trovare marca, formato e prezzo | si legge solo l'etichetta |
+| Prezzi in Vista `/api/v1/prices` | nome del prodotto | prezzo tipico in Italia, ogni 3 giorni al massimo | ultimo valore salvato |
+| Google | ingredienti o nome del prodotto | solo se tocchi il collegamento | non disponibile |
 | Google Lens o altra app | la foto | solo se premi il pulsante e scegli l'app | non disponibile |
 
 Le fonti vedono anche l'indirizzo di rete del telefono, come ogni sito. Condizioni di Prezzi in Vista: citare la fonte con un link accanto ai dati, massimo 120 richieste al minuto, niente copie in blocco.
 
 ### Riconoscimento delle foto
-1. Codici a barre con ZXing
+1. Se per caso c'è un codice a barre, ZXing lo legge; non serve inquadrarlo
 2. SSD MobileNet trova dove sono gli oggetti, senza dire cosa sono
 3. SigLIP 2 base (4 bit, 63 MB) confronta ogni zona con le descrizioni in `src/data/vision.txt`
 4. Tesseract legge le etichette
-5. L'utente conferma. Toccando la foto si guarda un solo punto; una correzione salva 768 numeri in `visual`, non la foto
+5. Marca e nome della confezione si cercano online (`core/etichetta.ts`)
+6. L'utente conferma. Toccando la foto si guarda un solo punto; una correzione salva 768 numeri in `visual`, non la foto
 
 Misura su 648 foto reali di supermercato (GroceryStoreDataset, un prodotto per foto): vedi "Stato".
 
 ### Ricettario
-`raccolta/` contiene il percorso completo: `ricette.py` interpreta le pagine di Wikibooks, `prepara.py` e `traduci.py` traducono con OPUS-MT, `componi.py` scrive `public/ricette.json`. Una traduzione che cambia i numeri viene scartata.
+`raccolta/` contiene il percorso completo: `ricette.py` interpreta le pagine di Wikibooks, `artusi.py` aggiunge le ricette dell'Artusi, `prepara.py` e `traduci.py` traducono con OPUS-MT, `componi.py` scrive `public/ricette.json`. Una traduzione che cambia i numeri viene scartata.
 - Quantità assente nella fonte: vale "quanto basta", non entra nelle calorie e la stima è segnata
 - Ingrediente non riconosciuto: la ricetta è bloccata per chi ha allergie o una dieta
 - Il menu automatico usa solo le ricette complete; le altre si trovano con la ricerca
@@ -70,6 +74,10 @@ Ogni riga ha `id` globale e `upd` (ultima modifica). Le cancellazioni lasciano u
 Regola: una versione pubblicata dello schema non si modifica, se ne aggiunge un'altra.
 
 ## Come decide
+- **Proposte** (`pantryUse` in `core/match.ts`): prima ciò che c'è in casa e ciò che scade, poi le abitudini d'acquisto dagli scontrini (`core/abitudini.ts`, dimezzano di peso ogni 180 giorni), poi quanto manca. Solo ricette italiane; quelle tradotte si trovano con la ricerca
+- **Siti di ricette**: GialloZafferano blocca i programmi automatici e le condizioni di Fatto in casa da Benedetta vietano l'estrazione, quindi l'app apre una ricerca su Google con gli ingredienti e importa solo ciò che l'utente incolla o fotografa (`core/importa.ts`)
+- **Prezzi**: per un negozio valgono offerta in corso e scontrino; dove mancano si usa il prezzo tipico online, sempre indicato come stima. Gli scontrini non sono obbligatori
+- **Scontrini in blocco** (`core/massa.ts`): PDF, foto o ZIP. Si salvano solo quelli con negozio, data e totale coerenti. Provato con un PDF Esselunga vero; per Conad non è stato ancora provato un file
 - **Compatibilità**: principale 1, secondario 0,4, facoltativo 0,12, di base 0,1; un sostituto vale 0,9
 - **Menu**: esclude allergie e diete, poi assegna un punteggio a scorte, scadenze, gusti, varietà, ripetizioni in 21 giorni, tempo e budget, simulando il consumo della dispensa
 - **Spesa**: fabbisogno meno scorte, pasto per pasto; una scorta scaduta prima del pasto non conta
@@ -84,11 +92,11 @@ Provato in automatico (Chromium con schermo da iPhone e WebKitGTK), **non ancora
 | Profili, menu, ricette, cosa cucino oggi, sostituzioni, diario | completa |
 | Dispensa, scadenze, avanzi, congelati, scorte minime, sprechi | completa |
 | Lista della spesa, acquisto, QR, confronto negozi | completa |
-| Scontrini con OCR | funziona su uno scontrino di prova; con quelli veri serve controllo |
+| Scontrini | foto con OCR: da controllare; PDF Esselunga: letto uno vero, totale esatto; ZIP e gruppi provati con file inventati |
 | Offerte dei supermercati | da API; provate sul sito pubblicato (Milano, 27 dicembre 2026: 322 offerte per 60 prodotti, circa 65 abbinamenti sbagliati poi esclusi con regole); qualche errore resta possibile; coprono solo i prodotti in volantino |
-| Foto di frigo e dispensa | da confermare. Su 648 foto reali di frutta, verdura e cartoni, un prodotto per foto: giusto al primo posto 80%, tra i primi 5 99%. Copre 356 alimenti su 392; con molti prodotti sovrapposti qualcosa sfugge |
+| Foto di frigo e dispensa | da confermare. Su 648 foto reali di frutta, verdura e cartoni, un prodotto per foto: giusto al primo posto 80%, tra i primi 5 99%. Copre 356 alimenti su 394; con molti prodotti sovrapposti qualcosa sfugge |
 | Codici a barre | provato con un codice e una scheda di prova |
-| Ricettario | 4.350 da Wikibooks (658 italiane, 3.692 tradotte in automatico) più 72 dell'app; 405 di Wikibooks entrano nel menu automatico |
+| Ricettario | 5164 ricette: 72 dell'app, 658 di Wikibooks italiano, 742 dell'Artusi, 3.692 tradotte in automatico (solo nella ricerca) |
 | Meal prep, nutrizione, analisi, backup, unione, PIN | completa |
 | Promemoria | tramite Calendario |
 
@@ -114,7 +122,7 @@ Il budget e il costo delle ricette entrano in gioco solo con prezzi registrati.
 3. "Ripristina o unisci": "Sostituisci tutto" per tornare a un backup, "Unisci" per lo scambio tra telefoni
 
 ## Componenti inclusi
-react, react-dom, qrcode-generator, tesseract.js, fflate, dexie, jsqr, zxing-wasm, onnxruntime-web, TensorFlow.js: licenze MIT o Apache 2.0.
+pdfjs-dist, react, react-dom, qrcode-generator, tesseract.js, fflate, dexie, jsqr, zxing-wasm, onnxruntime-web, TensorFlow.js: licenze MIT o Apache 2.0.
 `public/vision`: SigLIP 2 base di Google in versione ONNX, Apache 2.0; SSD MobileNet v2 lite allenato su COCO, Apache 2.0. `public/ocr`: Tesseract e lingua italiana, Apache 2.0.
 Valori nutrizionali: USDA FoodData Central, SR Legacy 2018, pubblico dominio. Prodotti da codice a barre: Open Food Facts, ODbL.
-Ricette: autori di Wikibooks, CC BY-SA 4.0. Traduzione: OPUS-MT, Helsinki-NLP, CC BY 4.0.
+Ricette: autori di Wikibooks, CC BY-SA 4.0; Pellegrino Artusi, pubblico dominio (Project Gutenberg 59047), elenchi e passaggi da mcanever/artusi-scienza-cucina-ai-augmented, MIT. Traduzione: OPUS-MT, Helsinki-NLP, CC BY 4.0.

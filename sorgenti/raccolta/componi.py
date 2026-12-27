@@ -1,11 +1,12 @@
-"""Unisce ricette e traduzioni nel file letto dall'app: python3 raccolta/componi.py base.json traduzioni.json testi.json public/ricette.json"""
+"""Unisce ricette e traduzioni nel file letto dall'app: python3 raccolta/componi.py base.json traduzioni.json testi.json public/ricette.json artusi.json"""
 import json, pathlib, re, sys
 base, tr, pre, out = json.load(open(sys.argv[1])), json.load(open(sys.argv[2])), json.load(open(sys.argv[3])), sys.argv[4]
+if len(sys.argv) > 5: base += json.load(open(sys.argv[5]))  # Artusi
 FIX = [(r'\bcome desiderat[oaie]\b|\ba piacere\b|\bcome si desidera\b|\ba gusto\b|\bal gusto\b', 'quanto basta'), (r'\bcilantro\b', 'coriandolo'), (r'\bpellicola trasparente\b|\bfilm trasparente\b', 'pellicola'), (r'\bcarta da cottura\b', 'carta da forno'), (r'\bmelanzan[ea]? aubergine\b', 'melanzane'), (r'\bcucchiaino da t[eè]\b', 'cucchiaino'), (r'\btsp\b\.?', 'cucchiaini'), (r'\btbsp\b\.?', 'cucchiai'), (r'\blbs?\b\.?', 'libbre'), (r'\bcups\b', 'tazze'), (r'\bcup\b', 'tazza'), (r'\bea\.\s?', ''), (r'(\d+) °C \(\1 ?°C\)', r'\1 °C'), (r'°\s+C\b', '°C'), (r'\s+([,.;:])(?=\s|$)', r'\1'), (r'\s{2,}', ' ')]
 TIT = dict(l.rstrip('\n').split('|') for l in open(pathlib.Path(__file__).with_name('titoli.txt'), encoding='utf-8') if l[0] != '#')
 # Correzioni alle ricette italiane: tipo sbagliato, o non adatte a un menu proposto da solo.
 DOLCI = set('berlingozzo biscotti-al-cioccolato brioche budino-al-cacao biscotti-alle-mele biscotti-integrali-alla-nocciola bombette-deliziose biscotti-variegati-alle-carrube-e-nocciole ciambella-al-cioccolato crostata-di-ricotta cookies-ai-mirtilli-rossi lingue-di-gatto migliaccio miaccetto propato-della-zita tiramisu tiramisu-alla-nuccio tozzetti torta-di-zucca torta-magia-di-autunno beccute'.split())
-FUORI = {'Ayam Buah Keluak', 'Canalini innamorati del mare', 'Carpaccio di salmone al profumo di aneto', 'Ciajoncìe dolci', 'Bombette deliziose', 'Frittelloni', 'Ghiotta', 'Mallone', 'Pape', 'Panir', 'Pasta Obbedisco', 'Riso con polmone', 'Rane al limone', 'Stovies', 'Strufuggiu', 'Tirtlen', 'Torta di riso', 'Timballo', 'Lumache', 'Trancio di tonno marinato', 'Rafanata', 'Mousse di sogliola in bellavista'}
+FUORI = {'Ayam Buah Keluak', 'Canalini innamorati del mare', 'Carpaccio di salmone al profumo di aneto', 'Ciajoncìe dolci', 'Bombette deliziose', 'Frittelloni', 'Ghiotta', 'Mallone', 'Pape', 'Panir', 'Pasta Obbedisco', 'Riso con polmone', 'Rane al limone', 'Stovies', 'Strufuggiu', 'Tirtlen', 'Torta di riso', 'Timballo', 'Lumache', 'Trancio di tonno marinato', 'Rafanata', 'Mousse di sogliola in bellavista', 'Crema fritta I', 'Crema fritta II', 'Arnioni per colazione', 'Arnioni alla parigina', 'Budino di cervelli di maiale'}
 SECONDI = {'Pollo al limone', 'Maiale alla Stroganoff', 'Seitan con patate', 'Seitan in spezzatino'}; PRIMI = {'Penne peperoni e mascarpone'}
 stat = dict(vuote=0, numeri=0, simboli=0, lunghe=0)
 nums = lambda x: sorted(re.findall(r'\d+', re.sub(r'(?<=\d)[.,](?=\d)', '', x)))
@@ -47,6 +48,9 @@ for r in base:
         if r['n'] in PRIMI: r['y'] = 'primo'
         if r['y'] == 'dolce' or r['n'] in FUORI: r['g'] = 0
     if r['w'] == 'en' and r['y'] in ('primo', 'secondo', 'piatto unico', 'contorno') and re.search(r'\b(cake|cookies?|cupcakes?|brownies?|fudge|candy|ice cream|cheesecake|frosting|muffins?|sweet fritters)\b', r['o'], re.I) and any(i.get('f') in ('zucchero', 'zucchero-canna', 'zucchero-velo', 'cioccolato') for i in r['i']): r['y'] = 'dolce'
+    # Proponibile in base alla dispensa: italiana, piatto vero, ogni ingrediente riconosciuto.
+    need = [i for i in r['i'] if not i.get('o')]
+    if r['w'] != 'en' and r['y'] in ('primo', 'secondo', 'piatto unico', 'contorno') and len(need) >= 2 and all('f' in i for i in need) and not r.get('c') and r['n'] not in FUORI: r['b'] = 1
     for k in ('n', 'o'):
         if k in r: r[k] = re.sub(r'^user:[^/]+/', '', r[k], flags=re.I); r[k] = r[k][:1].upper() + r[k][1:]
     if r['n'].lower() == 'sandbox' or r.get('o', '').lower().endswith('sandbox'): drop += 1; continue

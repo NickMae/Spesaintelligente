@@ -49,7 +49,7 @@ spezzatino|Spezzatino di manzo|carne|g|1|frigo||🥩|Beef, chuck for stew, separ
 lonza|Lonza di maiale|carne|g|1|frigo||🥩|Pork, fresh, loin, whole, separable lean only, raw|maiale;arista;braciole;suino;fettine di lonza|carne
 salsiccia|Salsiccia|carne|g|1|frigo||🌭|Sausage, Italian, pork, mild, raw|salsicce;luganega|macinata
 prosciutto-cotto|Prosciutto cotto|salumi|g|1|frigo||🍖|~Ham, sliced, regular (approximately 11% fat)|prosc cotto;cotto;pr cotto;prosciutto cotto alta qualita|salumi
-prosciutto-crudo|Prosciutto crudo|salumi|g|1|frigo||🍖||prosc crudo;crudo;pr crudo;speck;bresaola|salumi
+prosciutto-crudo|Prosciutto crudo|salumi|g|1|frigo||🍖||prosc crudo;crudo;pr crudo;speck|salumi
 pancetta|Pancetta|salumi|g|1|frigo||🥓||guanciale;bacon;pancetta dolce;pancetta affumicata|salumi
 salame|Salame|salumi|g|1|frigo||🍖|Salami, Italian, pork|mortadella;salame milano|salumi
 salmone|Filetto di salmone|pesce|g|1|frigo|pesce|🐟|Fish, salmon, Atlantic, farmed, raw|salmone;tranci di salmone|pesce
@@ -392,3 +392,5 @@ lievito-fresco|Lievito di birra fresco|dolci|g|1|frigo||🧁|Leavening agents, y
 caffe-bevanda|Caffè pronto|bevande|ml|1|dispensa||☕||tazzina di caffe;caffe ristretto|
 bulbo-lampascioni|Lampascioni|verdura|g|1|frigo||🧅||lampasciuni|
 dragoncello|Erbe aromatiche|spezie|g|1|dispensa||🌿|Spices, tarragon, dried|dragoncello;cerfoglio;erbe di provenza;erbe miste;mazzetto aromatico|
+bresaola|Bresaola|salumi|g|1|frigo||🥩||bresaola valtellina|salumi
+purea-frutta|Purea di frutta|frutta|g|1|dispensa||🍎||mousse di frutta;omogeneizzato di frutta;pouch di frutta|

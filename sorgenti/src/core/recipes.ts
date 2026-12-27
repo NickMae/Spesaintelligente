@@ -10,7 +10,7 @@ export interface Recipe {
   /** Classe di conservazione se tutto il piatto si può preparare prima. */
   whole?: string; freezes?: boolean; rawEgg?: boolean; /** pesce o carne crudi */ raw?: boolean; custom?: boolean; upd?: number;
   /** Ingredienti che il catalogo non conosce. */
-  extra?: string[]; src?: { wiki: 'it' | 'en'; page: string; rev: number }; guess?: { time?: boolean; servings?: boolean }; /** abbastanza completa per il menu automatico */ grade?: boolean; orig?: string;
+  extra?: string[]; src?: { wiki: 'it' | 'en' | 'art'; page: string; rev: number }; guess?: { time?: boolean; servings?: boolean }; /** abbastanza completa per il menu automatico */ grade?: boolean; /** italiana con tutti gli ingredienti riconosciuti: si può proporre in base alla dispensa */ fit?: boolean; /** indirizzo da cui l'hai importata */ url?: string; orig?: string;
 }
 const M: Record<string, Meal> = { C: 'colazione', P: 'pranzo', D: 'cena', S: 'spuntino' };
 function parseAll(text: string): Recipe[] {
@@ -34,18 +34,20 @@ function parseAll(text: string): Recipe[] {
 export const BOOK: Recipe[] = parseAll(raw);
 /** Le ricette personali con lo stesso id sostituiscono quelle dell'app. */
 export const allRecipes = (custom: Recipe[]) => { const m = new Map([...BOOK, ...WIKI].map((r) => [r.id, r])); for (const c of custom) m.set(c.id, c); return m; };
-interface Raw { id: string; n: string; o?: string; y: string; m: number; tg: number; l: 1 | 2 | 3; s: number; sg: number; g: number; i: { x: string; f?: string; q?: number; o?: number; a?: string[] }[]; p: string[]; u: string; r: number; w: 'it' | 'en'; e: string; c?: number }
+interface Raw { id: string; n: string; o?: string; y: string; m: number; tg: number; l: 1 | 2 | 3; s: number; sg: number; g: number; i: { x: string; f?: string; q?: number; o?: number; a?: string[] }[]; p: string[]; u: string; r: number; w: 'it' | 'en' | 'art'; b?: number; e: string; c?: number }
 export let WIKI: Recipe[] = [];
 const MAIN = new Set(['primo', 'secondo', 'piatto unico', 'contorno']); const CUTS = /tritat|affettat|tagliat|a cubett|a dadin|a fett|a rondell|a pezz/i;
 export const expand = (l: Raw[], cut: (food: string) => boolean): Recipe[] => l.map((r) => ({
   id: r.id, name: r.n, type: r.y, minutes: r.m, level: r.l, icon: r.e, tools: [], servings: r.s, steps: r.p, meals: MAIN.has(r.y) ? ['pranzo', 'cena'] : r.y === 'dolce' || r.y === 'antipasto' ? ['spuntino'] : /pancake|waffle|muffin|brioche|cornett|crepe|crêpe/i.test(r.n) ? ['colazione'] : [],
   ingredients: r.i.filter((x) => x.f).map((x) => ({ food: x.f!, qty: x.q ?? 0, text: x.x, ...(x.o ? { optional: true } : {}), ...(x.a ? { also: x.a } : {}), ...(x.q && MAIN.has(r.y) && CUTS.test(x.x) && cut(x.f!) ? { ahead: 'taglio' as const } : {}) })),
-  ...(r.i.some((x) => !x.f) ? { extra: r.i.filter((x) => !x.f).map((x) => x.x) } : {}), src: { wiki: r.w, page: r.u, rev: r.r }, ...(r.tg || r.sg ? { guess: { ...(r.tg ? { time: true } : {}), ...(r.sg ? { servings: true } : {}) } } : {}), ...(r.g ? { grade: true } : {}), ...(r.o ? { orig: r.o } : {}), ...(r.c === 1 ? { rawEgg: true } : r.c === 2 ? { raw: true } : {}),
+  ...(r.i.some((x) => !x.f) ? { extra: r.i.filter((x) => !x.f).map((x) => x.x) } : {}), src: { wiki: r.w, page: r.u, rev: r.r }, ...(r.tg || r.sg ? { guess: { ...(r.tg ? { time: true } : {}), ...(r.sg ? { servings: true } : {}) } } : {}), ...(r.g ? { grade: true } : {}), ...(r.b ? { fit: true } : {}), ...(r.o ? { orig: r.o } : {}), ...(r.c === 1 ? { rawEgg: true } : r.c === 2 ? { raw: true } : {}),
 }));
 let once: Promise<void> | undefined;
 /** Ricettario Wikibooks: un file dell'app, disponibile anche offline. Se manca, restano le ricette di base. */
 export const loadWiki = (cut: (food: string) => boolean) => (once ??= fetch('./ricette.json').then((r) => { if (!r.ok) throw new Error('ricette'); return r.json(); }).then((j) => { WIKI = expand(j, cut); }).catch(() => { once = undefined; }));
-export const link = (s: NonNullable<Recipe['src']>) => `https://${s.wiki}.wikibooks.org/w/index.php?title=${encodeURIComponent(s.page.replace(/ /g, '_'))}&oldid=${s.rev}`;
+export const link = (s: NonNullable<Recipe['src']>) => s.wiki === 'art' ? 'https://www.gutenberg.org/ebooks/59047' : `https://${s.wiki}.wikibooks.org/w/index.php?title=${encodeURIComponent(s.page.replace(/ /g, '_'))}&oldid=${s.rev}`;
+/** Le proposte sono italiane: quelle dell'app, le tue, Wikibooks italiano e Artusi. Le tradotte si trovano solo con la ricerca. */
+export const proposable = (r: Recipe) => !r.src || (r.src.wiki !== 'en' && !!(r.grade || r.fit));
 export const LEVEL = ['', 'Facile', 'Media', 'Impegnativa'];
 /** Sostituzioni con senso in cucina: il rapporto è riferito alla quantità originale. */
 export const SUBS: Record<string, [string, number, string][]> = {

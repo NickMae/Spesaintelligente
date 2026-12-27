@@ -22,3 +22,20 @@ im = Image.new('L', (900, 600), 235); d = ImageDraw.Draw(im)
 for i, x in enumerate(bits):
     if x == '1': d.rectangle((160 + i * 6, 150, 165 + i * 6, 430), fill=20)
 im.rotate(2, fillcolor=235).save(out + '/codice.png')
+
+im = Image.new('RGB', (1200, 1000), (120, 100, 85)); d = ImageDraw.Draw(im); d.rounded_rectangle((180, 180, 1020, 820), 40, fill=(245, 248, 252)); d.rectangle((180, 330, 1020, 520), fill=(200, 25, 40))
+for t, y, z, c in [('GALBANI', 255, 90, (20, 50, 130)), ('SANTA LUCIA', 425, 100, (255, 255, 255)), ('MOZZARELLA', 620, 105, (20, 50, 130)), ('peso netto 375 g', 745, 40, (90, 90, 90))]: d.text((600, y), t, font=ImageFont.truetype(bold, z), fill=c, anchor='mm')
+im.rotate(-2, fillcolor=(120, 100, 85)).filter(ImageFilter.GaussianBlur(0.8)).save(out + '/marca.jpg', quality=88)
+
+# Scontrini digitali inventati, nello stesso formato dei PDF dell'area personale.
+import zipfile
+from reportlab.pdfgen import canvas
+def pdf(name, day, items, total):
+    L = ['           * ESSELUNGA S.p.A. *', '        VIA DI PROVA 1 - MILANO', '', '         DOCUMENTO COMMERCIALE', '', '                             IVA     EURO'] + [f'{n[:24]:<30}{i:<4}{p:>9}' for n, i, p in items] + ['', f"{'TOTALE EURO':<34}{total:>9} *", '', f'            {day} 18:00', '         DOCUMENTO N. 1111-2222', '', '     ART 9 TRANSAZIONE 01111']
+    c = canvas.Canvas(name, pagesize=(230, 20 * len(L) + 40)); y = 20 * len(L)
+    for l in L: c.setFont('Courier', 8); c.drawString(8, y, l); y -= 20
+    c.showPage(); c.save()
+A = [('ZUCCHINE', '*a', '1,50'), ('ESSEL.X6 A TERRA EXTRA F', '*c', '2,00'), ('G.PADANO GRATT.ESSELUNGA', '*a', '1,40'), ('ESSELUNGA MOZZARELLA 125', '*a', '0,90'), ('  SCONTO FIDATY 50%', '', '0.45-S'), ('ZORBLO MISTERIOSO', '*c', '3,00')]
+B = [('ZUCCHINE', '*a', '1,60'), ('ESSEL.X6 A TERRA EXTRA F', '*c', '2,00'), ('MUTTI PASSATA GR.700', '*a', '1,10'), ('ZORBLO MISTERIOSO', '*c', '3,00')]
+pdf(out + '/s1.pdf', '02-11-2026', A, '8,35'); pdf(out + '/s2.pdf', '16-11-2026', B, '7,70'); pdf(out + '/s3.pdf', '30-11-2026', A, '9,99')
+with zipfile.ZipFile(out + '/scontrini.zip', 'w') as z: z.write(out + '/s2.pdf', 'a/s2.pdf'); z.write(out + '/s3.pdf', 's3.pdf')

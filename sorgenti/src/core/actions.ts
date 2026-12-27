@@ -5,7 +5,7 @@ import { add, allocate, build, take } from './inventory';
 import { usage } from './match';
 import { recipeItem } from './nutrition';
 import { generate, type PlanOptions } from './planner';
-import { lastPrice } from './prices';
+import { refPrice } from './prices';
 import { fingerprint, type Parsed } from './receipt';
 import type { Meal, Recipe } from './recipes';
 import { build as buildShop, demand, restock } from './shopping';
@@ -33,7 +33,7 @@ export const eatLeftover = (db: AppDB, d: Data, s: Stock, date: string, meal: Me
 });
 export async function generateWeek(db: AppDB, d: Data, o: PlanOptions, days: string[]) {
   const cur = d.plan.filter((m) => days.includes(m.date)); const fixed = cur.filter((m) => m.locked || m.cooked || m.out || m.date < o.today);
-  const out = generate({ recipes: [...d.recipes.values()], people: d.people, stock: d.stock, prefs: d.prefs, diary: d.diary, past: d.plan, prices: d.prices, cat: d.cat, fixed }, o);
+  const out = generate({ recipes: [...d.recipes.values()], people: d.people, stock: d.stock, prefs: d.prefs, diary: d.diary, past: d.plan, prices: d.prices, typical: d.typical, usual: d.usual, cat: d.cat, fixed }, o);
   await tx(db, async () => { await del(db, 'plan', cur.filter((m) => !fixed.includes(m)).map((m) => m.id)); await put<PlanMeal>(db, 'plan', out); }); return out;
 }
 /** Ricalcola la lista dal menu, dalle scorte minime e dagli acquisti periodici. */
@@ -74,4 +74,4 @@ export const prepDone = (db: AppDB, d: Data, prep: Prep, t: PrepTask, place: 'fr
   }
   const cur = (await db.preps.get(prep.id)) ?? prep; await put<Prep>(db, 'preps', { ...cur, tasks: cur.tasks.map((x) => (x.id === t.id ? { ...x, done: true, ...(stockId ? { stock: stockId } : {}) } : x)) });
 });
-export const waste = (db: AppDB, d: Data, s: Stock, q: number, reason: string) => take(db, [{ id: s.id, qty: q }], 'buttato', reason, (x, n) => { const u = x.food ? lastPrice(d.prices, x.food, iso()) : null; return u === null ? undefined : Math.round(u * n); });
+export const waste = (db: AppDB, d: Data, s: Stock, q: number, reason: string) => take(db, [{ id: s.id, qty: q }], 'buttato', reason, (x, n) => { const u = x.food ? refPrice(d.prices, d.typical, x.food, iso()) : null; return u === null ? undefined : Math.round(u * n); });

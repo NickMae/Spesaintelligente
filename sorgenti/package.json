@@ -1,6 +1,6 @@
 {
   "name": "spesa-intelligente",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "PWA locale per menu, ricette, dispensa, spesa e nutrizione della famiglia",
   "private": true,
   "type": "module",
@@ -22,6 +22,7 @@
     "fflate": "^0.8.4",
     "jsqr": "^1.4.0",
     "onnxruntime-web": "^1.31.1",
+    "pdfjs-dist": "^6.5.438",
     "qrcode-generator": "^2.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

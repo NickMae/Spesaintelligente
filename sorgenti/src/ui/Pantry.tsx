@@ -14,7 +14,7 @@ import { Scan } from './Scan';
 import { Eaters, Empty, Field, Ico, Num, PickFood, Seg, Sheet, Step, Top, type View } from './kit';
 
 export function Pantry(v: View) {
-  const { d, today } = v; const [place, setPlace] = useState<'tutto' | Place>('tutto'); const [q, setQ] = useState(''); const [sel, setSel] = useState<string | null>(null); const [adding, setAdding] = useState(false); const [scan, setScan] = useState(false);
+  const { d, today } = v; const [place, setPlace] = useState<'tutto' | Place>('tutto'); const [q, setQ] = useState(''); const [sel, setSel] = useState<string | null>(null); const [adding, setAdding] = useState(false); const [scan, setScan] = useState(v.param === 'foto');
   useEffect(() => { if (v.param && d.stock.some((s) => s.id === v.param)) setSel(v.param); }, [v.param]);
   const list = d.stock.filter((s) => (place === 'tutto' || s.place === place) && (!q || norm(s.name + ' ' + (s.brand ?? '')).includes(norm(q)))).sort((a, b) => (a.expires ?? '9999').localeCompare(b.expires ?? '9999') || a.name.localeCompare(b.name)); const item = d.stock.find((s) => s.id === sel);
   const G: [string, Stock[]][] = [['Scaduti', list.filter((s) => alertOf(s, today) === 'scaduto')], ['Da usare presto', list.filter((s) => ['controlla', 'oggi', 'presto'].includes(alertOf(s, today) ?? ''))], ['Già pronti', list.filter((s) => s.kind !== 'crudo' && !alertOf(s, today))], ['Tutto il resto', list.filter((s) => s.kind === 'crudo' && !alertOf(s, today))]];
