@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<!-- Nessun dominio esterno: il browser stesso blocca ogni invio di dati fuori dall'app. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- Due soli indirizzi esterni, in sola lettura: offerte dei supermercati e scheda di un codice a barre. Tutto il resto lo blocca il browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://www.prezzinvista.it https://world.openfoodfacts.org; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -17,7 +17,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-DyASm68c.js"></script>
+  <script type="module" crossorigin src="./assets/index-Bp_mA_Vv.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BJdl73lL.css">
 </head>
 <body><div id="root"></div></body>

@@ -8,7 +8,7 @@ export interface Recipe {
   id: string; name: string; type: string; minutes: number; level: 1 | 2 | 3; meals: Meal[]; icon: string; tools: string[]; servings: number;
   ingredients: Ingredient[]; steps: string[];
   /** Classe di conservazione se tutto il piatto si può preparare prima. */
-  whole?: string; freezes?: boolean; rawEgg?: boolean; custom?: boolean; upd?: number;
+  whole?: string; freezes?: boolean; rawEgg?: boolean; /** pesce o carne crudi */ raw?: boolean; custom?: boolean; upd?: number;
   /** Ingredienti che il catalogo non conosce. */
   extra?: string[]; src?: { wiki: 'it' | 'en'; page: string; rev: number }; guess?: { time?: boolean; servings?: boolean }; /** abbastanza completa per il menu automatico */ grade?: boolean; orig?: string;
 }
@@ -40,7 +40,7 @@ const MAIN = new Set(['primo', 'secondo', 'piatto unico', 'contorno']); const CU
 export const expand = (l: Raw[], cut: (food: string) => boolean): Recipe[] => l.map((r) => ({
   id: r.id, name: r.n, type: r.y, minutes: r.m, level: r.l, icon: r.e, tools: [], servings: r.s, steps: r.p, meals: MAIN.has(r.y) ? ['pranzo', 'cena'] : r.y === 'dolce' || r.y === 'antipasto' ? ['spuntino'] : /pancake|waffle|muffin|brioche|cornett|crepe|crêpe/i.test(r.n) ? ['colazione'] : [],
   ingredients: r.i.filter((x) => x.f).map((x) => ({ food: x.f!, qty: x.q ?? 0, text: x.x, ...(x.o ? { optional: true } : {}), ...(x.a ? { also: x.a } : {}), ...(x.q && MAIN.has(r.y) && CUTS.test(x.x) && cut(x.f!) ? { ahead: 'taglio' as const } : {}) })),
-  ...(r.i.some((x) => !x.f) ? { extra: r.i.filter((x) => !x.f).map((x) => x.x) } : {}), src: { wiki: r.w, page: r.u, rev: r.r }, ...(r.tg || r.sg ? { guess: { ...(r.tg ? { time: true } : {}), ...(r.sg ? { servings: true } : {}) } } : {}), ...(r.g ? { grade: true } : {}), ...(r.o ? { orig: r.o } : {}), ...(r.c ? { rawEgg: true } : {}),
+  ...(r.i.some((x) => !x.f) ? { extra: r.i.filter((x) => !x.f).map((x) => x.x) } : {}), src: { wiki: r.w, page: r.u, rev: r.r }, ...(r.tg || r.sg ? { guess: { ...(r.tg ? { time: true } : {}), ...(r.sg ? { servings: true } : {}) } } : {}), ...(r.g ? { grade: true } : {}), ...(r.o ? { orig: r.o } : {}), ...(r.c === 1 ? { rawEgg: true } : r.c === 2 ? { raw: true } : {}),
 }));
 let once: Promise<void> | undefined;
 /** Ricettario Wikibooks: un file dell'app, disponibile anche offline. Se manca, restano le ricette di base. */

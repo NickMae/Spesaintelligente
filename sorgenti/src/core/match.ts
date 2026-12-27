@@ -63,6 +63,7 @@ export function blocks(r: Recipe, p: Person, cat: Catalog): string[] {
   }
   if (p.age !== undefined && p.age < 1 && r.ingredients.some((i) => i.food === 'miele' || i.also?.includes('miele'))) out.add('miele sotto l\'anno');
   if (r.rawEgg && p.age !== undefined && (p.age < 5 || p.age > 75)) out.add('uovo poco cotto');
+  if (r.raw && p.age !== undefined && (p.age < 5 || p.age > 75)) out.add('pesce o carne crudi');
   return [...out];
 }
 export function taste(r: Recipe, p: Person, pref?: Pref): number {
