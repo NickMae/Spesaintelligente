@@ -1,7 +1,9 @@
 # Spesa Intelligente
 
 App web installabile per organizzare menu, ricette, dispensa, spesa, meal prep e nutrizione della famiglia.
-Funziona solo sul telefono: i dati restano sul dispositivo e qui c'è solo il codice.
+I dati restano sul telefono e qui c'è solo il codice. Escono solo le ricerche di offerte e i codici a barre, descritte in `sorgenti/LEGGIMI.md`.
+
+Ricette in `ricette.json`: da Wikibooks, licenza CC BY-SA 4.0, con collegamento alla pagina originale. Le versioni italiane di quelle inglesi sono traduzioni automatiche, con la stessa licenza.
 
 - Cartella principale: app pronta, da pubblicare con GitHub Pages
 - `sorgenti/`: codice, test e istruzioni. I dati nei test sono inventati

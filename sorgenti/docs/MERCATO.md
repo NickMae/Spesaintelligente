@@ -28,12 +28,12 @@ Le app non sono state installate: il confronto si basa su recensioni e schede pu
 |---|---|---|
 | Notifiche locali | lo standard non prevede notifiche programmate; su iOS servono push e installazione | file per il Calendario e promemoria interno |
 | Conservazione dati | l'app installata non segue la regola dei 7 giorni di Safari | richiesta di archivio persistente e backup |
-| Volantini | nessuna fonte pubblica leggibile trovata; una pagina web non può leggere altri siti senza il loro consenso | PDF, foto o inserimento manuale |
-| Open Food Facts | archivio troppo grande per un telefono; la ricerca online rivelerebbe i prodotti | rinviato |
+| Volantini | Prezzi in Vista: API pubblica senza chiave, leggibile da una pagina web | integrata, verificata a dicembre 2026 |
+| Open Food Facts | API pubblica; vede solo il codice a barre | integrata per i codici a barre |
 | Dati CREA | condizioni di riuso non trovate | USDA, pubblico dominio |
-| Riconoscimento visivo | i modelli precisi pesano troppo o hanno licenze limitate | etichette con OCR più modello COCO da 18 MB |
+| Riconoscimento visivo | Google Lens non offre un'API; SigLIP 2 base gira nel browser, 63 MB, Apache 2.0 | SigLIP 2 sul telefono, etichette con OCR, condivisione manuale con Lens |
 
-Le condizioni d'uso delle singole catene non sono state verificate una per una: anche per questo l'app non scarica nulla dai loro siti.
+Le condizioni d'uso delle singole catene non sono state verificate una per una: l'app non contatta i loro siti. Le condizioni di Prezzi in Vista chiedono di citare la fonte con un link accanto ai dati.
 
 ## Fonti
 - [Fortune](https://fortune.com/article/best-meal-planning-apps/), [Macaron](https://macaron.im/blog/best-meal-planning-apps), [FoodiePrep](https://www.foodieprep.ai/blog/revolutionize-your-diet-ai-for-meal-planning), [NerdWallet](https://www.nerdwallet.com/finance/learn/best-grocery-list-apps)
