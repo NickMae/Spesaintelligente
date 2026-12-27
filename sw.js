@@ -1,11 +1,11 @@
-const CACHE='spesa-38a1c0e00c92ba88',MODEL='spesa-modelli-3';
-const FILES=["./assets/index-Z8KqjYrt.js","./assets/index-qx_K5Xd4.css","./assets/jsQR-D2MoxzmM.js","./assets/pdf-Dtn7RWci.js","./assets/pdf.worker.min-B5Yc7dP4.mjs","./assets/pdf.worker.min-KjUCs6t_.js","./assets/qrcode-Dcoq6G-a.js","./assets/src-BANILN2l.js","./assets/vision.worker-CAjk_wvO.js","./famiglia.json","./icon-180.png","./icon-192.png","./icon-512.png","./","./manifest.webmanifest","./ocr/core.wasm.js","./ocr/ita.traineddata","./ocr/worker.min.js","./ricette.json"];
+const CACHE='spesa-b404cabce9aa97bd',MODEL='spesa-modelli-3';
+const FILES=["./assets/index-BI3U97_9.js","./assets/index-qx_K5Xd4.css","./assets/jsQR-AE_jtw3l.js","./assets/pdf-Dtn7RWci.js","./assets/pdf.worker.min-B5Yc7dP4.mjs","./assets/pdf.worker.min-KjUCs6t_.js","./assets/qrcode-Dcoq6G-a.js","./assets/src-B2DGHz96.js","./assets/vision.worker-CAjk_wvO.js","./icon-180.png","./icon-192.png","./icon-512.png","./","./manifest.webmanifest","./ocr/core.wasm.js","./ocr/ita.traineddata","./ocr/worker.min.js","./ricette.json"];
 self.addEventListener('install',(e)=>e.waitUntil(caches.open(CACHE).then((c)=>c.addAll(FILES.map((u)=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('activate',(e)=>e.waitUntil(caches.keys().then((ks)=>Promise.all(ks.filter((k)=>k.startsWith('spesa-')&&k!==CACHE&&k!==MODEL).map((k)=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('message',(e)=>{if(e.data==='ATTIVA')self.skipWaiting();});
 self.addEventListener('fetch',(e)=>{const r=e.request;const u=new URL(r.url);
 if(r.method==='GET'&&u.origin==='https://www.prezzinvista.it')return;
-if(u.origin==='https://www.googleapis.com')return;
+if(u.origin==='https://script.google.com'||u.origin==='https://script.googleusercontent.com')return;
 if(u.origin!==location.origin){if(u.protocol!=='blob:'&&u.protocol!=='data:')e.respondWith(Response.error());return;}
 if(r.method!=='GET'||u.pathname.endsWith('/probe.txt'))return;
 if(r.mode==='navigate'){e.respondWith(caches.open(CACHE).then((c)=>c.match('./')).then((x)=>x||fetch(r)));return;}

@@ -39,7 +39,7 @@ export function App() {
   const say = useCallback((t: string, bad?: boolean) => { setToast({ t, bad }); clearTimeout(timer.current); timer.current = window.setTimeout(() => setToast(null), bad ? 6000 : 3000); }, []);
   const run = useCallback(async (f: () => Promise<unknown>, ok?: string) => { try { await f(); await refresh(); if (ok) say(ok); return true; } catch (e) { console.error(e); say(message(e), true); return false; } }, [refresh, say]);
   const go = useCallback((r: Route, p?: string) => { setRoute(r); setParam(p); setMore(false); scrollTo(0, 0); }, []);
-  const fam = useFamily(db, d, refresh, say, (ok) => { if (ok) go('impostazioni', 'famiglia'); });
+  const fam = useFamily(db, d, refresh);
   if (err) return <main><h1>Archivio non disponibile</h1><p>Il database non si apre. Non cancellare l'app: chiudila e riaprila.</p><small>{err}</small></main>;
   if (locked === null || !d) return <main><p className="busy" role="status">Apro la dispensa</p></main>;
   if (locked) return <Pin open={() => setLocked(false)} />;
@@ -63,7 +63,7 @@ function Pin({ open }: { open: () => void }) {
 }
 function Welcome({ v, toast }: { v: View; toast: { t: string; bad?: boolean } | null }) {
   const [names, setNames] = useState(['', '']); const list = names.map((n) => n.trim()).filter(Boolean); const [imp, setImp] = useState(false); const [fam, setFam] = useState(false);
-  if (fam || v.param === 'famiglia') return <main><FamilySpace v={v} /><button className="plain" onClick={() => { setFam(false); v.go('home'); }}>Indietro</button>{toast && <div className={toast.bad ? 'toast bad' : 'toast'} role="status">{toast.t}</div>}</main>;
+  if (fam) return <main><FamilySpace v={v} /><button className="plain" onClick={() => { setFam(false); }}>Indietro</button>{toast && <div className={toast.bad ? 'toast bad' : 'toast'} role="status">{toast.t}</div>}</main>;
   if (imp) return <main><Settings {...v} only="ripristina" /><button className="plain" onClick={() => setImp(false)}>Indietro</button>{toast && <div className={toast.bad ? 'toast bad' : 'toast'} role="status">{toast.t}</div>}</main>;
   return <main>
     <div className="hero"><span className="pic" aria-hidden="true">🍅</span><h2>La cucina di casa, organizzata</h2><p>Menu, ricette, dispensa e spesa. I dati restano su questo telefono, o nel vostro spazio di famiglia.</p></div>

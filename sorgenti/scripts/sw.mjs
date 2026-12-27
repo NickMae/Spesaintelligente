@@ -18,7 +18,7 @@ self.addEventListener('activate',(e)=>e.waitUntil(caches.keys().then((ks)=>Promi
 self.addEventListener('message',(e)=>{if(e.data==='ATTIVA')self.skipWaiting();});
 self.addEventListener('fetch',(e)=>{const r=e.request;const u=new URL(r.url);
 if(r.method==='GET'&&u.origin==='https://www.prezzinvista.it')return;
-if(u.origin==='https://www.googleapis.com')return;
+if(u.origin==='https://script.google.com'||u.origin==='https://script.googleusercontent.com')return;
 if(u.origin!==location.origin){if(u.protocol!=='blob:'&&u.protocol!=='data:')e.respondWith(Response.error());return;}
 if(r.method!=='GET'||u.pathname.endsWith('/probe.txt'))return;
 if(r.mode==='navigate'){e.respondWith(caches.open(CACHE).then((c)=>c.match('./')).then((x)=>x||fetch(r)));return;}

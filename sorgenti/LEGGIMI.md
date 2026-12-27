@@ -28,7 +28,7 @@ Un solo modulo esce in rete, `core/net.ts`, e la Content-Security-Policy blocca 
 | Prezzi in Vista `/api/v1/prices` | nome del prodotto | prezzo tipico in Italia, ogni 3 giorni al massimo | ultimo valore salvato |
 | Google | ingredienti o nome del prodotto | solo se tocchi il collegamento | non disponibile |
 | Google Lens o altra app | la foto | solo se premi il pulsante e scegli l'app | non disponibile |
-| Google Drive `/drive/v3` | un file cifrato con i dati della famiglia, senza foto | solo se colleghi lo spazio di famiglia: apertura, rientro, ogni minuto, dopo ogni modifica | si allinea al ritorno della rete |
+| Script personale della famiglia, `script.google.com` | un file cifrato con i dati della famiglia, senza foto | solo se colleghi lo spazio di famiglia: apertura, rientro, ogni minuto, dopo ogni modifica | si allinea al ritorno della rete |
 
 Le fonti vedono anche l'indirizzo di rete del telefono, come ogni sito. Condizioni di Prezzi in Vista: citare la fonte con un link accanto ai dati, massimo 120 richieste al minuto, niente copie in blocco.
 
@@ -135,11 +135,11 @@ Senza peso noto la riga è `rough`: usa una confezione tipica e nell'app compare
 
 ## Spazio di famiglia
 
-`src/core/famiglia.ts`. Un solo file, `spesa-famiglia.json`, su Google Drive. È lo stesso formato del backup cifrato (AES-256-GCM, chiave da password con PBKDF2): in caso di bisogno si scarica da Drive e si apre da “Ripristina da un file”. Sul telefono resta la chiave non esportabile, mai la password.
-- Per ogni voce vince la modifica più recente, cancellazioni comprese. Se due telefoni scrivono nello stesso momento il file può perdere per poco le modifiche di uno: quel telefono le ha ancora e le rimette al giro successivo
-- Permesso `drive.file`: solo i file creati o scelti con l'app. Dura circa un'ora e resta fuori dal backup; poi serve un tocco su “Collega Drive”
-- L'accesso avviene sulla pagina di Google, senza caricare codice di Google nell'app
-- Il secondo account sceglie il file condiviso con il selettore di Google (`trigger_onepick`), così non serve una chiave API. La documentazione lo descrive per app desktop e mobili: **va provato con un Client ID vero**. Se non funzionasse, i due telefoni possono usare lo stesso account Google
-- Il codice dell'app si scrive in `public/famiglia.json`. È un Client ID di tipo “Applicazione web”, pubblico per natura; nessuna chiave segreta
+Un solo file, `spesa-famiglia.json`, nel Google Drive di chi lo crea. Lo legge e lo scrive il suo script personale (`src/data/famiglia-script.js`, Google Apps Script pubblicato come app web). Niente console Google Cloud, niente chiavi, niente accessi che scadono; iCloud non è possibile perché da iPhone una pagina web non può aprire da sola un file di iCloud.
+- Il file ha lo stesso formato del backup cifrato (AES-256-GCM). La chiave è casuale e sta solo nel codice di famiglia, insieme all'indirizzo dello script: chi ha il codice legge e scrive, Google e chi ha solo l'indirizzo no
+- Chi ha solo l'indirizzo può però sovrascrivere il file: va trattato come riservato. I telefoni tengono comunque la loro copia completa
+- Per ogni voce vince la modifica più recente, cancellazioni comprese. Lo script accetta la scrittura solo da chi parte dall'ultima versione; altrimenti l'app unisce e riprova
+- File cestinato: il primo telefono che si allinea lo ricrea
+- Google chiede l'accesso a Drive per lo script: il permesso va allo script nel proprio account, che tocca solo quel file
 
-Provato con due telefoni simulati e un Google finto. **Non ancora provato con Google vero.**
+`test/google.mjs` esegue lo script vero con i servizi di Google simulati. **Non ancora provato con un account Google vero.**
