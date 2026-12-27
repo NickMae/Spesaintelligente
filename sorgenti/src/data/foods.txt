@@ -344,3 +344,51 @@ zuppa-pronta|Zuppa pronta|condimenti|g|1|frigo|sedano|🍲|~Soup, minestrone, ca
 nuggets|Crocchette di pollo|carne|g|1|freezer|glutine|🍗||nuggets;cotoletta;cotoletta di pollo|
 hamburger-vegetale|Burger vegetale|legumi|g|1|frigo|soia,glutine|🍔|Veggie burgers or soyburgers, unprepared|burger vegano;polpette vegetali|
 sushi|Sushi|pesce|g|1|frigo|pesce,soia|🍣||sashimi;maki;poke|pesce
+bicarbonato|Bicarbonato|dolci|g|1|dispensa||⚪|Leavening agents, baking soda|bicarbonato di sodio|
+cremor-tartaro|Cremor tartaro|dolci|g|1|dispensa||⚪|Leavening agents, cream of tartar||
+aglio-polvere|Aglio in polvere|spezie|g|1|dispensa||🧄|Spices, garlic powder|aglio granulato|
+cipolla-polvere|Cipolla in polvere|spezie|g|1|dispensa||🧅|Spices, onion powder||
+garam-masala|Garam masala|spezie|g|1|dispensa|senape|🧂||miscela di spezie;cinque spezie|
+fieno-greco|Fieno greco|spezie|g|1|dispensa||🌿|Spices, fenugreek seed|asafetida|
+semi-senape|Semi di senape|spezie|g|1|dispensa|senape|🟡|Spices, mustard seed, ground||
+semi-papavero|Semi di papavero|spezie|g|1|dispensa||⚫|Spices, poppy seed||
+semi-carvi|Semi di carvi|spezie|g|1|dispensa||🟤|Spices, caraway seed|cumino dei prati;nigella|
+pimento|Pimento|spezie|g|1|dispensa||🟤|Spices, allspice, ground|pepe di giamaica|
+rafano|Rafano|condimenti|g|1|frigo|solfiti|🥣|Horseradish, prepared|cren;wasabi|
+tamarindo|Tamarindo|frutta|g|1|dispensa||🟤|Tamarinds, raw||
+platano|Platano|frutta|g|1|dispensa||🍌|Plantains, green, raw|platani|
+manioca|Manioca|verdura|g|1|dispensa||🥔|Cassava, raw|cassava;yuca;tapioca|
+igname|Igname|verdura|g|1|dispensa||🍠|Yam, raw|taro|
+mirtilli-rossi|Mirtilli rossi|frutta|g|1|frigo||🔴|Cranberries, raw|cranberry|
+rabarbaro|Rabarbaro|frutta|g|1|frigo||🌿|Rhubarb, raw||
+pastinaca|Pastinaca|verdura|g|1|frigo||🥕|Parsnips, raw||7
+daikon|Daikon|verdura|g|1|frigo||🥬|Radishes, oriental, raw||7
+citronella|Citronella|spezie|g|1|frigo||🌿|Lemon grass (citronella), raw|lemongrass|
+foglie-cavolo|Foglie di cavolo|verdura|g|1|frigo||🥬|Collards, raw||
+olio-sesamo|Olio di sesamo|condimenti|ml|0.92|dispensa|sesamo|🫙|Oil, sesame, salad or cooking||
+olio-arachidi|Olio di arachidi|condimenti|ml|0.92|dispensa|arachidi|🥜|Oil, corn, peanut, and olive||
+olio-palma|Olio di palma|condimenti|ml|0.92|dispensa||🌴|Oil, palm|olio di cocco|
+burro-chiarificato|Burro chiarificato|latticini|g|1|frigo|latte|🧈|Butter, Clarified butter (ghee)|ghee|
+zucchero-canna|Zucchero di canna|dolci|g|1|dispensa||🍚|Sugars, brown|zucchero bruno;zucchero grezzo;panela|
+sciroppo-glucosio|Sciroppo di glucosio|dolci|g|1|dispensa||🍯|Syrups, corn, light|glucosio|
+melassa|Melassa|dolci|g|1|dispensa||🍯|Molasses||
+latte-evaporato|Latte evaporato|latticini|ml|1.06|dispensa|latte|🥛|Milk, canned, evaporated, with added vitamin D and without added vitamin A||
+latte-polvere|Latte in polvere|latticini|g|1|dispensa|latte|🥛|Milk, dry, whole, without added vitamin D||
+albume|Albumi|uova|g|1|frigo|uova|🥚|Egg, white, raw, fresh|albume;chiare d'uovo|
+tuorlo|Tuorli|uova|g|1|frigo|uova|🥚|Egg, yolk, raw, fresh|tuorlo;tuorli d'uovo;rossi d'uovo|
+vitello|Vitello|carne|g|1|frigo||🥩|Veal, leg (top round), separable lean and fat, raw|fettine di vitello;noce di vitello;ossobuco|carne
+capra|Capra|carne|g|1|frigo||🍖|Game meat, goat, raw|capretto|carne
+cavallo|Selvaggina|carne|g|1|frigo||🍖|Game meat, deer, raw|cervo;cinghiale;capriolo;cavallo;lepre|carne
+pesce-bianco|Pesce bianco|pesce|g|1|frigo|pesce|🐟|~Fish, tilapia, raw|pesce;pesce persico;tilapia;pesce gatto;coda di rospo;rana pescatrice;cernia;spigola intera|pesce
+pesce-secco|Pesce secco|pesce|g|1|dispensa|pesce,crostacei|🐟||gamberi secchi|
+alghe|Alghe|verdura|g|1|dispensa||🌿|Seaweed, laver, raw|nori;kombu;wakame|
+miso|Miso|condimenti|g|1|frigo|soia,glutine|🥣|Miso||
+mirin|Mirin|condimenti|ml|1|dispensa||🍶||sake|
+aceto-mele|Aceto di mele|condimenti|ml|1|dispensa|solfiti|🍶|Vinegar, cider|aceto di riso;aceto bianco|
+acqua-fiori|Acqua di fiori d'arancio|condimenti|ml|1|dispensa||🌸||acqua di rose|
+colorante|Colorante alimentare|dolci|g|1|dispensa||🎨||coloranti|
+marshmallow|Marshmallow|dolci|g|1|dispensa||🍡|Candies, marshmallows||
+lievito-fresco|Lievito di birra fresco|dolci|g|1|frigo||🧁|Leavening agents, yeast, baker's, compressed|lievito madre;cubetto di lievito|
+caffe-bevanda|Caffè pronto|bevande|ml|1|dispensa||☕||tazzina di caffe;caffe ristretto|
+bulbo-lampascioni|Lampascioni|verdura|g|1|frigo||🧅||lampasciuni|
+dragoncello|Erbe aromatiche|spezie|g|1|dispensa||🌿|Spices, tarragon, dried|dragoncello;cerfoglio;erbe di provenza;erbe miste;mazzetto aromatico|

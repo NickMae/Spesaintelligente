@@ -1,0 +1,333 @@
+# id alimento | nomi inglesi usati nelle ricette
+pasta|pasta;spaghetti;penne;macaroni;linguine;rigatoni;fusilli;farfalle;vermicelli;ziti;angel hair;orzo pasta
+pasta-uovo|egg noodle;lasagna noodle;lasagne;lasagna;tagliatelle;fettuccine;pappardelle
+noodles|noodle;ramen noodle;instant noodle;udon noodle;soba noodle
+vermicelli-riso|rice noodle;rice vermicelli;glass noodle;cellophane noodle
+ravioli|ravioli;tortellini;agnolotti
+gnocchi|gnocchi
+riso|rice;arborio rice;short-grain rice;sushi rice;white rice;cooked rice;long-grain rice;glutinous rice
+riso-integrale|brown rice
+riso-basmati|basmati rice;jasmine rice
+couscous|couscous
+bulgur|bulgur;bulgur wheat;cracked wheat
+farro|spelt;farro;wheat berry
+orzo|barley;pearl barley
+miglio|millet;sorghum
+quinoa|quinoa
+grano-saraceno|buckwheat;buckwheat flour
+polenta|cornmeal;polenta;maize;corn flour;maize flour;masa harina;corn masa;masa;grits
+farina|flour;all-purpose flour;plain flour;wheat flour;bread flour;self-rising flour;self-raising flour;cake flour;white flour;strong flour
+farina-integrale|whole wheat flour;wholemeal flour;whole-wheat flour;rye flour
+semolino|semolina
+farina-riso|rice flour
+farina-ceci|chickpea flour;gram flour;besan
+maizena|cornstarch;corn starch;potato starch;tapioca starch;arrowroot;corn-starch;potato flour
+avena|oat;rolled oat;oatmeal;oats
+cornflakes|corn flake;breakfast cereal;rice krispies;cereal
+muesli|granola;muesli
+pane|bread;baguette;french bread;white bread;bread roll;crusty bread;italian bread;crouton;hamburger bun;bun;stale bread
+pane-integrale|whole wheat bread;rye bread;brown bread
+piadina|tortilla;flour tortilla;corn tortilla;flatbread
+pane-pita|pita;pita bread;naan
+pangrattato|bread crumb;breadcrumb;dry bread crumb;panko;matzo meal
+cracker|cracker;saltine
+biscotti|graham cracker;cookie;biscuit;digestive biscuit;shortbread;gingersnap;oreo
+savoiardi|ladyfinger
+base-pizza|pizza dough;bread dough
+pasta-sfoglia|puff pastry
+pasta-frolla|pie crust;shortcrust pastry;pastry dough;pie shell;pastry
+pasta-fillo|phyllo;phyllo dough;filo pastry;filo
+patate|potato;potatoes;russet potato;new potato;red potato;mashed potato
+patate-dolci|sweet potato;sweet potatoes
+patatine|potato chip;tortilla chip;corn chip
+uova|egg;eggs;hard boiled egg;hard-boiled egg;hard cooked egg;whole egg
+albume|egg white
+tuorlo|egg yolk;yolk
+latte|milk;skim milk;low-fat milk;semi-skimmed milk
+latte-intero|whole milk;full-fat milk
+latte-evaporato|evaporated milk
+latte-condensato|condensed milk;sweetened condensed milk
+latte-polvere|powdered milk;milk powder;dry milk
+kefir|buttermilk;kefir
+bevanda-soia|soy milk;soymilk
+latte-mandorla|almond milk
+yogurt|yogurt;yoghurt;plain yogurt;natural yogurt
+yogurt-greco|greek yogurt
+burro|butter;unsalted butter;salted butter;melted butter
+burro-chiarificato|ghee;clarified butter
+margarina|margarine
+strutto|lard;shortening;suet;vegetable shortening
+panna|cream;single cream;light cream;half and half;half-and-half;cooking cream
+panna-montare|heavy cream;whipping cream;double cream;whipped cream;heavy whipping cream
+panna-acida|sour cream;creme fraiche;crème fraiche;crème fraîche
+gelato|ice cream;vanilla ice cream
+mozzarella|mozzarella cheese;mozzarella;paneer
+parmigiano|parmesan cheese;parmesan;parmigiano reggiano;grana padano
+pecorino|pecorino romano cheese;romano cheese;pecorino
+cheddar|cheddar cheese;cheddar;monterey jack cheese;colby cheese;grated cheese;shredded cheese;cheese;hard cheese
+emmental|emmental cheese;gruyère cheese;gruyere cheese;swiss cheese;gouda cheese;edam cheese;gruyère
+provola|provolone cheese;provolone
+fontina|fontina cheese;fontina
+gorgonzola|blue cheese;gorgonzola;roquefort
+feta|feta cheese;feta
+brie|brie cheese;brie;camembert
+caprino|goat cheese
+ricotta|ricotta;ricotta cheese;quark;farmer cheese
+fiocchi-latte|cottage cheese
+formaggio-spalmabile|cream cheese
+mascarpone|mascarpone cheese;mascarpone
+sottilette|american cheese;velveeta;processed cheese
+petto-pollo|chicken breast;chicken fillet;boneless chicken;cooked chicken;shredded chicken
+cosce-pollo|chicken thigh;chicken leg;chicken drumstick;chicken piece
+ali-pollo|chicken wing
+pollo-intero|chicken;whole chicken;roasting chicken
+tacchino|turkey breast;turkey;ground turkey
+anatra|duck;goose;duck breast
+macinato|ground beef;minced beef;minced meat;ground meat;beef mince;hamburger;mince
+manzo|beef;steak;sirloin;rump steak;beef steak;flank steak;roast beef;brisket;corned beef;skirt steak
+spezzatino|stewing beef;beef chuck;chuck roast;stew meat;chuck steak
+vitello|veal
+lonza|pork;pork loin;pork tenderloin;pork chop;pork shoulder;pork roast
+costine|pork rib;spare rib;pork belly;baby back rib
+macinato-maiale|ground pork;minced pork
+salsiccia|sausage;italian sausage;chorizo;pork sausage;sausage meat
+wurstel|hot dog;frankfurter;kielbasa
+agnello|lamb;mutton;ground lamb;lamb shoulder;leg of lamb
+capra|goat;goat meat
+cavallo|venison;game meat;bison
+coniglio|rabbit
+fegato|liver;tripe;chicken liver;offal;ponmo;kidney
+prosciutto-cotto|ham;cooked ham
+prosciutto-crudo|prosciutto;parma ham
+pancetta|bacon;pancetta;streaky bacon
+salame|salami;pepperoni
+salmone|salmon;salmon fillet
+salmone-affumicato|smoked salmon
+merluzzo|cod;haddock;white fish;cod fillet;pollock;hake
+sogliola|halibut;flounder;sole
+pesce-bianco|fish;tilapia;catfish;fish fillet;snapper;sea bass
+pesce-secco|dryfish;dried fish;crayfish;ground crayfish;dried shrimp;smoked fish;dry fish
+baccala|stockfish;salt cod
+sgombro|mackerel
+sardine|sardine;herring
+tonno|tuna;canned tuna
+acciughe|anchovy;anchovies;anchovy fillet;anchovy paste
+gamberi|shrimp;prawn;king prawn;crawfish
+cozze|mussel
+vongole|clam
+capesante|scallop
+ostriche|oyster
+calamari|squid;calamari
+polpo|octopus
+granchio|crab;crab meat;crabmeat
+aragosta|lobster
+ceci|chickpea;garbanzo bean;canned chickpea;chick pea
+ceci-secchi|dried chickpea
+fagioli|pinto bean;beans;bean;baked bean
+fagioli-secchi|dried bean;pigeon pea;dal;split pea;mung bean;urad bean;black-eyed pea;soybean;toor dal
+cannellini|white bean;cannellini bean;navy bean;great northern bean;lima bean;butter bean
+fagioli-neri|black bean;kidney bean;red bean;red kidney bean
+lenticchie|lentil;red lentil
+piselli|pea;green pea;frozen pea;peas
+piselli-freschi|snow pea;sugar snap pea
+fagiolini|green bean;runner bean;string bean;french bean
+fave|broad bean;fava bean
+tofu|tofu
+tempeh|tempeh
+seitan|seitan
+miso|miso;miso paste
+pomodori|tomato;tomatoes;fresh tomato;roma tomato;plum tomato
+pomodorini|cherry tomato;cherry tomatoes;grape tomato
+pelati|canned tomato;crushed tomato;diced tomato;chopped tomatoes;can of tomatoes;tinned tomato;peeled tomato;canned tomatoes;crushed tomatoes;diced tomatoes
+passata|tomato sauce;tomato purée;tomato puree;passata;marinara sauce;spaghetti sauce
+concentrato|tomato paste;tomato concentrate
+pomodori-secchi|sun-dried tomato;sundried tomato;sun dried tomato
+succo-pomodoro|tomato juice
+zucchine|zucchini;courgette;summer squash
+melanzane|eggplant;aubergine
+peperoni|bell pepper;red bell pepper;green bell pepper;green pepper;red pepper;capsicum;sweet pepper;yellow pepper;pimento
+peperoncino|chile;chiles;chili;chilli;chili pepper;chilli pepper;jalapeño;jalapeno;habanero;red pepper flake;chile flake;cayenne pepper;cayenne;chipotle pepper;scotch bonnet chile;serrano;chili powder;chilli powder;chile pepper;poblano;crushed red pepper;chili flake;scotch bonnet;chile powder;chipotle
+cipolla|onion;onions;yellow onion;white onion;red onion;shallot;spanish onion
+cipolla-polvere|onion powder
+cipollotti|green onion;scallion;spring onion;chive;chives
+porri|leek
+aglio|garlic;garlic clove;clove of garlic;cloves of garlic;cloves garlic;clove garlic;ginger garlic paste
+aglio-polvere|garlic powder;granulated garlic;garlic salt
+carote|carrot
+sedano|celery;celery stalk;celery stick;celery rib;celeriac
+spinaci|spinach;baby spinach;fresh spinach;waterleaf;water leaf
+spinaci-surgelati|frozen spinach
+bietole|chard;swiss chard
+broccoli|broccoli;broccoli floret
+cavolfiore|cauliflower
+cavolo-nero|kale
+foglie-cavolo|collard green;collard greens;mustard green;pumpkin leaf;fluted pumpkin;ugu leaf
+verza|cabbage;green cabbage;savoy cabbage;white cabbage
+cavolo-rosso|red cabbage
+cavolo-cinese|bok choy;chinese cabbage;napa cabbage;pak choi
+cavoletti|brussels sprout
+insalata|lettuce;salad green;iceberg lettuce;romaine lettuce
+rucola|arugula;rocket
+radicchio|radicchio
+cetrioli|cucumber
+finocchi|fennel;fennel bulb
+funghi|mushroom;button mushroom;white mushroom;common mushroom;cremini mushroom;portobello mushroom
+funghi-misti|shiitake mushroom;oyster mushroom;shiitake
+asparagi|asparagus
+carciofi|artichoke;artichoke heart
+zucca|pumpkin;butternut squash;squash;winter squash;pumpkin purée;pumpkin puree;acorn squash
+barbabietola|beet;beetroot
+rape|turnip;rutabaga;swede
+ravanelli|radish
+daikon|daikon
+pastinaca|parsnip
+okra|okra
+manioca|cassava;manioc;manioc flour;garri;tapioca;cassava flour;tapioca pearl
+igname|yam;taro;taro root;cocoyam
+platano|plantain
+mais|corn;sweet corn;sweetcorn;canned corn;corn kernel;creamed corn;hominy
+germogli|bean sprout;bamboo shoot
+zenzero|ginger;fresh ginger;ginger root;ground ginger;ginger powder;galangal
+mele|apple;cooking apple;granny smith apple
+pere|pear
+banane|banana
+arance|orange;orange zest;orange peel
+succo-arancia|orange juice
+mandarini|tangerine;mandarin;mandarin orange;clementine
+limoni|lemon;lemon juice;lemon zest;lemon peel;lemon rind
+lime|lime;lime juice;lime zest
+pompelmo|grapefruit
+ananas|pineapple;pineapple juice;crushed pineapple
+mango|mango
+papaya|papaya
+avocado|avocado;guacamole
+fragole|strawberry;strawberries
+lamponi|raspberry;raspberries
+mirtilli|blueberry;blueberries
+more|blackberry;blackberries
+mirtilli-rossi|cranberry;cranberries;dried cranberry
+ciliegie|cherry;cherries;maraschino cherry
+pesche|peach;peaches;nectarine
+albicocche|apricot
+albicocche-secche|dried apricot
+prugne|plum
+prugne-secche|prune
+uva|grape
+uvetta|raisin;sultana;currant;golden raisin;dried currant
+melone|cantaloupe;melon
+anguria|watermelon
+fichi|fig
+datteri|date;dates
+rabarbaro|rhubarb
+cocco|coconut;desiccated coconut;shredded coconut;coconut flake;grated coconut;dried coconut
+latte-cocco|coconut milk;coconut cream
+tamarindo|tamarind;tamarind paste
+melagrana|pomegranate
+kiwi|kiwi
+noci|walnut
+mandorle|almond;ground almond;almond flour;sliced almond;slivered almond;marzipan
+nocciole|hazelnut
+pistacchi|pistachio
+anacardi|cashew
+noci-pecan|pecan;macadamia;brazil nut
+arachidi|peanut;groundnut
+burro-arachidi|peanut butter
+pinoli|pine nut
+semi-zucca|pumpkin seed;pepita;egusi
+semi-girasole|sunflower seed
+semi-lino|flaxseed;flax seed;linseed;chia seed
+semi-papavero|poppy seed
+sesamo|sesame seed;sesame
+tahina|tahini
+castagne|chestnut
+basilico|basil;fresh basil;dried basil;basil leaf;thai basil
+prezzemolo|parsley;fresh parsley;dried parsley;italian parsley
+rosmarino|rosemary
+salvia|sage
+timo|thyme;marjoram;savory;dried thyme
+origano|oregano;italian seasoning;dried oregano
+menta|mint;mint leaf;spearmint;peppermint
+aneto|dill;dill weed
+coriandolo|cilantro;coriander leaf;fresh coriander;coriander;coriander seed;ground coriander;culantro
+alloro|bay leaf;bay leaves
+dragoncello|tarragon;chervil;mixed herb;herb;herbs;bouquet garni;herbes de provence;curry leaf;kaffir lime leaf
+citronella|lemongrass
+cumino|cumin;cumin seed;ground cumin
+semi-carvi|caraway;caraway seed;nigella
+curcuma|turmeric;turmeric powder
+curry|curry powder;curry paste
+garam-masala|garam masala;five spice powder;mixed spice;berbere;pumpkin pie spice;chaat masala
+paprika|paprika;smoked paprika;sweet paprika;annatto
+pepe|pepper;black pepper;white pepper;peppercorn;ground pepper;lemon pepper;ground black pepper
+sale|salt;sea salt;kosher salt;table salt;seasoning salt;celery salt
+cannella|cinnamon;cinnamon stick;ground cinnamon
+noce-moscata|nutmeg;mace
+chiodi-garofano|clove;cloves;ground clove;cardamom;star anise;whole clove
+pimento|allspice
+semi-finocchio|fennel seed;anise;aniseed;celery seed
+semi-senape|mustard seed;mustard powder;dry mustard
+fieno-greco|fenugreek;asafoetida
+zafferano|saffron
+vaniglia|vanilla;vanilla extract;vanilla sugar;vanilla essence;vanilla bean
+rafano|horseradish;wasabi
+capperi|caper;capers
+olive|olive;black olive;green olive;kalamata olive
+sottaceti|pickle;gherkin;relish;pickled cucumber
+crauti|sauerkraut
+olio|olive oil;extra virgin olive oil;extra-virgin olive oil
+olio-semi|vegetable oil;oil;cooking oil;canola oil;sunflower oil;rapeseed oil;corn oil;cooking spray
+olio-arachidi|peanut oil;groundnut oil
+olio-sesamo|sesame oil
+olio-palma|palm oil;red palm oil;coconut oil
+aceto|vinegar;wine vinegar;red wine vinegar;white wine vinegar;sherry vinegar
+aceto-balsamico|balsamic vinegar
+aceto-mele|cider vinegar;apple cider vinegar;rice vinegar;white vinegar;malt vinegar;rice wine vinegar
+senape|mustard;dijon mustard;yellow mustard;whole grain mustard
+maionese|mayonnaise;ranch dressing;miracle whip
+ketchup|ketchup;catsup;barbecue sauce
+salsa-soia|soy sauce;tamari;light soy sauce;dark soy sauce;hoisin sauce
+salsa-pesce|worcestershire sauce;fish sauce;oyster sauce
+salsa-piccante|hot sauce;tabasco sauce;tabasco;sriracha;chili paste;chile paste;hot pepper sauce;chili sauce;salsa
+pesto|pesto
+besciamella|béchamel sauce;bechamel sauce;white sauce
+ragu-pronto|pasta sauce
+brodo|vegetable broth;vegetable stock;dehydrated broth;bouillon cube;stock cube;bouillon;broth;stock;seasoning cube;stock cubes;maggi cube
+brodo-carne|chicken broth;chicken stock;beef broth;beef stock;fish stock;chicken bouillon
+zuppa-pronta|cream of mushroom soup;cream of chicken soup;condensed soup;soup mix
+vino-bianco|white wine;dry white wine;sherry;vermouth
+vino-rosso|red wine;wine;port wine;marsala;port
+mirin|mirin;sake;rice wine;shaoxing wine
+birra|beer;stout;cider;apple cider;ale
+liquore|rum;brandy;cognac;whiskey;vodka;bourbon;kirsch;tequila;gin;coffee liqueur;liqueur;triple sec;whisky;grand marnier;amaretto
+spumante|champagne;prosecco
+bibita|carbonated water;soda;cola;ginger ale;soda water;lemonade;club soda;sprite
+succo-frutta|apple juice;fruit juice;cranberry juice
+zucchero|sugar;granulated sugar;white sugar;superfine sugar;caster sugar;castor sugar
+zucchero-canna|brown sugar;palm sugar;jaggery;turbinado sugar;light brown sugar;dark brown sugar;demerara sugar
+zucchero-velo|powdered sugar;icing sugar;confectioners' sugar;confectioner's sugar;icing;frosting
+miele|honey
+sciroppo-acero|maple syrup;agave
+sciroppo-glucosio|corn syrup;golden syrup;glucose syrup;simple syrup;syrup;light corn syrup
+melassa|molasses;treacle
+cacao|cocoa powder;cocoa;unsweetened cocoa
+cioccolato|chocolate;dark chocolate;bittersweet chocolate;semi-sweet chocolate;unsweetened chocolate;baking chocolate
+cioccolato-latte|milk chocolate;chocolate chip;chocolate chips;white chocolate
+crema-nocciole|nutella
+marmellata|jam;marmalade;jelly;apricot jam;raspberry jam;preserves
+caramelle|candy;sprinkle;m&m
+marshmallow|marshmallow
+gelatina|gelatin;gelatine;agar;jell-o
+budino|custard;pudding mix;instant pudding;custard powder;pudding
+torta|cake mix;pound cake;sponge cake
+lievito-dolci|baking powder
+bicarbonato|baking soda;bicarbonate of soda;sodium bicarbonate;potash
+cremor-tartaro|cream of tartar
+lievito-birra|yeast;active dry yeast;dry yeast;instant yeast;dried yeast
+lievito-fresco|fresh yeast;sourdough starter
+colorante|food coloring;food colouring
+acqua-fiori|rosewater;rose water;orange flower water;orange blossom water
+caffe-bevanda|coffee;espresso;strong coffee
+caffe|instant coffee;ground coffee;coffee powder
+te|tea;tea leaf;tea bag
+alghe|nori;seaweed;kombu;wakame
+acqua|water;ice;boiling water;cold water;warm water;hot water;ice cube;lukewarm water
