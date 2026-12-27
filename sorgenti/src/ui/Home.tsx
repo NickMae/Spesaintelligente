@@ -8,6 +8,7 @@ import { MEAL_NAME, proposable, type Meal, type Recipe } from '../core/recipes';
 import { open as openItems } from '../core/shopping';
 import { euro, qty } from '../core/units';
 import { bestPlan } from './Offers';
+import { Reconnect } from './Famiglia';
 import { LogSheet } from './LogSheet';
 import { Meter, Pic, Ring, Sec, tone, Top, type View } from './kit';
 
@@ -35,7 +36,7 @@ export function Home(v: View) {
   const due = [...new Set(d.people.flatMap((p) => p.reminders.filter((r) => r.on && r.time <= `${String(hour).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}` && !d.diary.some((x) => x.date === today && x.meal === r.meal && x.person === p.id)).map((r) => r.meal)))].at(-1);
   const where = (p: string) => d.stock.filter((s) => s.place === p).length;
   return <>
-    <Top v={v} title="Buon appetito" eyebrow={fmt(today)} />
+    <Top v={v} title="Buon appetito" eyebrow={fmt(today)} /><Reconnect v={v} />
     {due && <section className="card sun"><h3>{MEAL_NAME[due]}: cosa avete mangiato?</h3><button onClick={() => setLog({ date: today, meal: due })}>Registra il pasto</button></section>}
     {next && nr ? <section className="hero"><span className="pic" aria-hidden="true"><Pic r={nr} d={d} /></span><span className="eyebrow">{MEAL_NAME[next.meal]} {rel(next.date, today)}</span><h2>{nr.name}{next.dishes[1] ? ` e ${d.recipes.get(next.dishes[1])?.name.toLowerCase()}` : ''}</h2><small>{next.leftover ? 'Avanzi già pronti, da riscaldare bene' : `${nr.minutes ? `${nr.minutes} minuti, ` : ''}${match(nr, portionsOf(d.people, next.eaters), d.stock, d.cat, next.date).ready ? 'hai tutto in casa' : 'manca qualcosa: guarda la lista'}`}</small><div className="act"><button onClick={() => v.recipe(nr.id, { date: next.date, meal: next.meal })}>Apri la ricetta</button><button className="second" onClick={() => go('menu')}>Tutto il menu</button></div></section>
       : <section className="hero"><span className="pic" aria-hidden="true">📅</span><h2>La settimana è ancora vuota</h2><small>Ti propongo un menu con i vostri gusti e quello che c'è in casa.</small><button onClick={() => go('menu', 'genera')}>Crea il menu</button></section>}

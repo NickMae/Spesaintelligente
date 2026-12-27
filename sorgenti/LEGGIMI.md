@@ -28,6 +28,7 @@ Un solo modulo esce in rete, `core/net.ts`, e la Content-Security-Policy blocca 
 | Prezzi in Vista `/api/v1/prices` | nome del prodotto | prezzo tipico in Italia, ogni 3 giorni al massimo | ultimo valore salvato |
 | Google | ingredienti o nome del prodotto | solo se tocchi il collegamento | non disponibile |
 | Google Lens o altra app | la foto | solo se premi il pulsante e scegli l'app | non disponibile |
+| Google Drive `/drive/v3` | un file cifrato con i dati della famiglia, senza foto | solo se colleghi lo spazio di famiglia: apertura, rientro, ogni minuto, dopo ogni modifica | si allinea al ritorno della rete |
 
 Le fonti vedono anche l'indirizzo di rete del telefono, come ogni sito. Condizioni di Prezzi in Vista: citare la fonte con un link accanto ai dati, massimo 120 richieste al minuto, niente copie in blocco.
 
@@ -131,3 +132,14 @@ Ricette: autori di Wikibooks, CC BY-SA 4.0; Pellegrino Artusi, pubblico dominio 
 
 `src/core/inventario.ts`. Propone ciò che dovrebbe esserci in casa: ultimo acquisto negli scontrini, confrontato con quanto dura quel tipo di alimento (`HOLD`, regola pratica nostra; per carne e pesce il limite in frigorifero di `storage.ts`) e con il ritmo d'acquisto della famiglia. Si tocca solo ciò che non torna.
 Senza peso noto la riga è `rough`: usa una confezione tipica e nell'app compare sempre come stimata. Senza una data d'acquisto vera non si stima nessuna scadenza e l'app chiede di guardare la data.
+
+## Spazio di famiglia
+
+`src/core/famiglia.ts`. Un solo file, `spesa-famiglia.json`, su Google Drive. È lo stesso formato del backup cifrato (AES-256-GCM, chiave da password con PBKDF2): in caso di bisogno si scarica da Drive e si apre da “Ripristina da un file”. Sul telefono resta la chiave non esportabile, mai la password.
+- Per ogni voce vince la modifica più recente, cancellazioni comprese. Se due telefoni scrivono nello stesso momento il file può perdere per poco le modifiche di uno: quel telefono le ha ancora e le rimette al giro successivo
+- Permesso `drive.file`: solo i file creati o scelti con l'app. Dura circa un'ora e resta fuori dal backup; poi serve un tocco su “Collega Drive”
+- L'accesso avviene sulla pagina di Google, senza caricare codice di Google nell'app
+- Il secondo account sceglie il file condiviso con il selettore di Google (`trigger_onepick`), così non serve una chiave API. La documentazione lo descrive per app desktop e mobili: **va provato con un Client ID vero**. Se non funzionasse, i due telefoni possono usare lo stesso account Google
+- Il codice dell'app si scrive in `public/famiglia.json`. È un Client ID di tipo “Applicazione web”, pubblico per natura; nessuna chiave segreta
+
+Provato con due telefoni simulati e un Google finto. **Non ancora provato con Google vero.**

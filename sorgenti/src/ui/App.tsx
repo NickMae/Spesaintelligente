@@ -18,6 +18,7 @@ import { Nutrition } from './Nutrition';
 import { Family, newPerson } from './Family';
 import { Stats } from './Stats';
 import { Settings } from './Settings';
+import { FamilySpace, useFamily } from './Famiglia';
 
 const db = new AppDB();
 const TABS: [Route, string, keyof typeof P][] = [['home', 'Home', 'home'], ['menu', 'Menu', 'menu'], ['ricette', 'Ricette', 'ricette'], ['dispensa', 'Dispensa', 'dispensa'], ['spesa', 'Spesa', 'spesa']];
@@ -38,10 +39,11 @@ export function App() {
   const say = useCallback((t: string, bad?: boolean) => { setToast({ t, bad }); clearTimeout(timer.current); timer.current = window.setTimeout(() => setToast(null), bad ? 6000 : 3000); }, []);
   const run = useCallback(async (f: () => Promise<unknown>, ok?: string) => { try { await f(); await refresh(); if (ok) say(ok); return true; } catch (e) { console.error(e); say(message(e), true); return false; } }, [refresh, say]);
   const go = useCallback((r: Route, p?: string) => { setRoute(r); setParam(p); setMore(false); scrollTo(0, 0); }, []);
+  const fam = useFamily(db, d, refresh, say, (ok) => { if (ok) go('impostazioni', 'famiglia'); });
   if (err) return <main><h1>Archivio non disponibile</h1><p>Il database non si apre. Non cancellare l'app: chiudila e riaprila.</p><small>{err}</small></main>;
   if (locked === null || !d) return <main><p className="busy" role="status">Apro la dispensa</p></main>;
   if (locked) return <Pin open={() => setLocked(false)} />;
-  const v: View = { db, d, today, refresh, go, param, say, run, menu: () => setMore(true), recipe: (id, c) => setRec({ id, date: c?.date, meal: c?.meal as Meal }) };
+  const v: View = { fam, db, d, today, refresh, go, param, say, run, menu: () => setMore(true), recipe: (id, c) => setRec({ id, date: c?.date, meal: c?.meal as Meal }) };
   if (!d.people.length) return <Welcome v={v} toast={toast} />;
   return <>
     <main key={route}>
@@ -60,13 +62,14 @@ function Pin({ open }: { open: () => void }) {
   return <form className="pin" onSubmit={go}><span className="em big">🔒</span><h1>Inserisci il PIN</h1><input aria-label="PIN" type="password" inputMode="numeric" autoComplete="off" value={p} maxLength={8} autoFocus onChange={(e) => setP(e.target.value.replace(/\D/g, ''))} />{m && <p role="alert" className="ko">{m}</p>}<button disabled={p.length < 4}>Apri</button></form>;
 }
 function Welcome({ v, toast }: { v: View; toast: { t: string; bad?: boolean } | null }) {
-  const [names, setNames] = useState(['', '']); const list = names.map((n) => n.trim()).filter(Boolean); const [imp, setImp] = useState(false);
+  const [names, setNames] = useState(['', '']); const list = names.map((n) => n.trim()).filter(Boolean); const [imp, setImp] = useState(false); const [fam, setFam] = useState(false);
+  if (fam || v.param === 'famiglia') return <main><FamilySpace v={v} /><button className="plain" onClick={() => { setFam(false); v.go('home'); }}>Indietro</button>{toast && <div className={toast.bad ? 'toast bad' : 'toast'} role="status">{toast.t}</div>}</main>;
   if (imp) return <main><Settings {...v} only="ripristina" /><button className="plain" onClick={() => setImp(false)}>Indietro</button>{toast && <div className={toast.bad ? 'toast bad' : 'toast'} role="status">{toast.t}</div>}</main>;
   return <main>
-    <div className="hero"><span className="pic" aria-hidden="true">🍅</span><h2>La cucina di casa, organizzata</h2><p>Menu, ricette, dispensa e spesa. Tutto resta su questo telefono.</p></div>
+    <div className="hero"><span className="pic" aria-hidden="true">🍅</span><h2>La cucina di casa, organizzata</h2><p>Menu, ricette, dispensa e spesa. I dati restano su questo telefono, o nel vostro spazio di famiglia.</p></div>
     <section className="card"><h2>Chi mangia a casa?</h2>{names.map((n, i) => <Fieldish key={i} n={n} i={i} set={(x) => setNames(names.map((y, j) => (j === i ? x : y)))} />)}<button className="second" onClick={() => setNames([...names, ''])}>Aggiungi una persona</button></section>
     <button disabled={!list.length} onClick={() => v.run(() => put<Person>(v.db, 'people', list.map((n, i) => ({ ...newPerson(n, i), id: uid() }))))}>Inizia</button>
-    <p className="small">Gusti, allergie ed età si aggiungono dopo, in Famiglia.</p><button className="plain" onClick={() => setImp(true)}>Ho già un backup o un file di un altro telefono</button>
+    <p className="small">Gusti, allergie ed età si aggiungono dopo, in Famiglia.</p><button className="second" onClick={() => setFam(true)}>Entra nello spazio di famiglia</button><button className="plain" onClick={() => setImp(true)}>Ho già un backup o un file di un altro telefono</button>
     {!standalone() && <section className="card sun"><h3>Prima installala sulla schermata Home</h3><p>In Chrome tocca l'icona Condividi nella barra dell'indirizzo, in Safari tocca Condividi. Scegli “Aggiungi alla schermata Home” e aprila dalla nuova icona, con la rete attiva la prima volta. In una scheda i dati possono essere cancellati dal browser e non passano all'icona.</p></section>}
   </main>;
 }
