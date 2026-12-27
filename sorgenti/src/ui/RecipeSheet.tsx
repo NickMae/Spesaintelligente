@@ -13,7 +13,7 @@ import { dishClass, KEEP } from '../core/storage';
 import { del, put } from '../core/store';
 import { euro, qty } from '../core/units';
 import { thumb } from '../core/photo';
-import { Eaters, Field, Ring, Sheet, Step, tone, type View } from './kit';
+import { Eaters, Field, Pic, Ring, Sheet, Step, tone, type View } from './kit';
 import { Editor } from './Recipes';
 
 const MARK = { ok: ['leaf', 'in casa'], pronto: ['leaf', 'già pronto'], base: ['', 'di base'], sostituibile: ['sun', 'sostituibile'], parziale: ['sun', 'in parte'], manca: ['tom', 'manca'] } as const;
@@ -24,7 +24,7 @@ export function RecipeSheet({ v, id, date, meal, close }: { v: View; id: string;
   const toShop = () => v.run(() => put(v.db, 'shop', m.missing.map((l) => { const buy = Math.ceil(l.need - l.have) || 1; return { id: uid(), ...(l.ing.food ? { food: l.ing.food } : {}), name: l.name.slice(0, 80), unit: l.unit, need: Math.ceil(l.need), have: l.have, buy, manual: true, why: r.name }; }) as never), 'Aggiunti alla lista');
   if (mode === 'modifica') return <Editor v={v} base={r} close={() => setMode(null)} />;
   return <Sheet title={r.name} close={close}>
-    <div className={'hero ' + tone(id)} style={{ background: 'none', padding: 0, color: 'var(--ink)' }}><div className={tone(id)} style={{ borderRadius: 24, height: 150, display: 'grid', placeItems: 'center', fontSize: 92, overflow: 'hidden' }}>{d.photos.has(id) ? <img src={d.photos.get(id)!.data} alt={r.name} style={{ width: '100%', height: 150, objectFit: 'cover' }} /> : r.icon}</div></div>
+    <div className={'cover ' + tone(id)}><Pic r={r} d={d} /></div>
     <div className="top"><div className="tags"><span className="tag">{r.minutes ? `${r.guess?.time ? 'circa ' : ''}${r.minutes} min` : 'tempo non indicato'}</span><span className="tag">{LEVEL[r.level]}</span><span className="tag">{r.type}</span>{r.tools.map((x) => <span className="tag" key={x}>{x}</span>)}</div><Ring pct={m.pct} /></div>
     {bad.length > 0 && <section className="card tom"><h3>Attenzione</h3>{bad.map((b) => <p key={b}>{b}</p>)}</section>}
     {lab.length > 0 && <section className="card sun"><p>Per le allergie leggi l'etichetta di {lab.join(', ')}: gli allergeni cambiano da una marca all'altra.</p></section>}

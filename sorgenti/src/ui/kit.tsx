@@ -4,6 +4,7 @@ import type { Data } from '../core/data';
 import type { AppDB, Person } from '../core/db';
 import type { Recipe } from '../core/recipes';
 import { norm } from '../core/text';
+import { Plate } from './Plate';
 import { num } from '../core/units';
 
 export type Route = 'home' | 'menu' | 'ricette' | 'dispensa' | 'spesa' | 'prep' | 'nutrizione' | 'famiglia' | 'analisi' | 'impostazioni';
@@ -34,7 +35,7 @@ export function Num({ label, v, set, ph }: { label: string; v: number | undefine
 export const Eur = ({ label, v, set }: { label: string; v: number | undefined; set: (n: number | undefined) => void }) => <Num label={label} v={v === undefined ? undefined : v / 100} set={(n) => set(n === undefined ? undefined : Math.round(n * 100))} />;
 export const Empty = ({ icon, title, children }: { icon: string; title: string; children?: ReactNode }) => <section className="card empty"><span className="em big">{icon}</span><h2>{title}</h2>{children}</section>;
 export const Sec = ({ title, children }: { title: string; children?: ReactNode }) => <div className="sec"><h2>{title}</h2>{children}</div>;
-export function Pic({ r, d }: { r: Recipe; d: Data }) { const p = d.photos.get(r.id); return p ? <img src={p.data} alt="" /> : <>{r.icon}</>; }
+export function Pic({ r, d }: { r: Recipe; d: Data }) { const p = d.photos.get(r.id); return p ? <img src={p.data} alt="" /> : <Plate r={r} cat={d.cat} />; }
 export const tone = (id: string) => 't' + ([...id].reduce((a, c) => a + c.charCodeAt(0), 0) % 5);
 /** Ricerca di un alimento nel catalogo; se non c'è, si può crearne uno. */
 export function PickFood({ d, onPick, onNew, label = 'Cerca un alimento' }: { d: Data; onPick: (f: Food) => void; onNew?: (name: string) => void; label?: string }) {

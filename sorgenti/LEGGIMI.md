@@ -143,3 +143,17 @@ Un solo file, `spesa-famiglia.json`, nel Google Drive di chi lo crea. Lo legge e
 - Google chiede l'accesso a Drive per lo script: il permesso va allo script nel proprio account, che tocca solo quel file
 
 `test/google.mjs` esegue lo script vero con i servizi di Google simulati. **Non ancora provato con un account Google vero.**
+
+## Versione 3 dei dati (1.6)
+
+- **Quantità dai movimenti** (`core/movimenti.ts`, `core/inventory.ts`): la quantità di una confezione è la somma dei suoi movimenti (`lot`, `d`). Due telefoni che usano lo stesso cibo senza rete contano entrambi. La stessa azione registrata due volte (`once`) vale una volta
+- **Migrazione**: ogni confezione riceve un saldo iniziale; i consumi fatti con la 1.5 e non ancora inviati si recuperano con `seen`. Vale per l'archivio, i backup vecchi e il file di famiglia vecchio
+- **Versioni diverse insieme**: la 1.5 rifiuta un file della versione 3, si ferma e chiede di aggiornare; non lo sovrascrive. `test/versioni.mjs` lo prova con la 1.5.0 pubblicata (`VECCHIA` = cartella estratta dal commit 5835e8d)
+- **Cestino**: riga a zero con `trash`, visibile 30 giorni su tutti i telefoni; dopo 40 si cancella, lo storico resta
+- **Lista e scontrino** (`core/spesa.ts`): stesso giorno e negozio = stessa spesa; fino a tre giorni o negozio diverso = si chiede. Id ricavati da negozio, data e totale
+- **Allergie** (`core/allergie.ts`): `match` richiede chi mangia, così nessun sostituto sfugge al controllo. "Allergeni non verificabili" per righe non riconosciute, alimenti creati senza dichiarazione, ricette importate prima della 1.6 e allergeni nominati solo nel procedimento
+- **PIN**: serve un backup o lo spazio di famiglia allineato negli ultimi 7 giorni
+
+## Grafica
+
+Titoli in Sansita (Omnibus-Type, licenza OFL 1.1, `src/ui/sansita.woff2`). `src/ui/Plate.tsx` disegna ogni piatto con i colori dei suoi ingredienti: è un'illustrazione, non una foto.

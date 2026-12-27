@@ -14,6 +14,7 @@
     "pubblica": "node scripts/pubblica.mjs"
   },
   "dependencies": {
+    "@fontsource/sansita": "^6.0.1",
     "dexie": "^4.4.7",
     "fflate": "^0.8.4",
     "jsqr": "^1.4.0",
