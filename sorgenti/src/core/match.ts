@@ -32,7 +32,7 @@ export function match(r: Recipe, portions: number, stock: Stock[], cat: Catalog,
   const missing = lines.filter((l) => !l.ing.optional && (l.state === 'manca' || l.state === 'parziale'));
   // 100% solo se c'è davvero tutto; mai 100% con un ingrediente indispensabile mancante.
   let pct = tot ? Math.round((sum / tot) * 100) : 0; if (pct === 100 && lines.some((l) => l.state === 'manca' || l.state === 'parziale' || l.state === 'sostituibile')) pct = 99;
-  return { pct, lines, missing, ready: !missing.length };
+  return { pct, lines, missing, ready: lines.length > 0 && !missing.length };
 }
 /** Cosa togliere dalla dispensa cucinando: usa i preparati, i sostituti scelti e lascia stare ciò che manca. */
 export function usage(r: Recipe, portions: number, stock: Stock[], cat: Catalog, day: string, people: Person[], swap = true) {

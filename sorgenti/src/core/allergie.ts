@@ -22,7 +22,7 @@ export function hinted(r: Recipe, cat: Catalog): { a: string; name: string }[] {
 export const UNKNOWN = 'Allergeni non verificabili';
 /** Cosa di una ricetta non si può verificare, indipendentemente da chi mangia. */
 export function unverifiable(r: Recipe, cat: Catalog): string[] {
-  const out = [...(r.extra ?? [])]; for (const i of r.ingredients) { const f = cat.get(i.food); if (!f) out.push(i.text ?? i.food); else if (unchecked(f)) out.push(f.name); }
+  const out = [...(r.extra ?? [])]; if (!r.ingredients.length && !out.length) out.push('ingredienti non indicati'); for (const i of r.ingredients) { const f = cat.get(i.food); if (!f) out.push(i.text ?? i.food); else if (unchecked(f)) out.push(f.name); }
   // Fino alla 1.5 l'importazione scartava in silenzio le righe non riconosciute senza quantità.
   if (r.custom && !r.src && !r.checked && r.ingredients.some((i) => i.text)) out.push('ricetta importata prima di questo controllo'); return [...new Set(out)];
 }

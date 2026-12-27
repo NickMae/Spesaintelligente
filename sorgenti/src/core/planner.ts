@@ -22,7 +22,7 @@ const ORDER: Meal[] = ['colazione', 'pranzo', 'spuntino', 'cena'];
  */
 export function generate(i: PlanInput, o: PlanOptions): PlanMeal[] {
   // Nel menu automatico entrano solo ricette complete: ingredienti riconosciuti, tempo e porzione plausibili.
-  i = { ...i, recipes: i.recipes.filter((r) => (proposable(r) && (!r.src || r.grade)) || i.fixed.some((m) => m.dishes.includes(r.id)) || i.stock.some((s) => s.recipe === r.id)) };
+  i = { ...i, recipes: i.recipes.filter((r) => (r.ingredients.length > 0 && proposable(r) && (!r.src || r.grade)) || i.fixed.some((m) => m.dishes.includes(r.id)) || i.stock.some((s) => s.recipe === r.id)) };
   const rand = rng(o.seed); const out: PlanMeal[] = []; let stock = i.stock.filter((s) => s.kind !== 'avanzo'); let left = i.stock.filter((s) => s.kind === 'avanzo' && s.recipe && s.qty >= 1).map((s) => ({ ...s }));
   const fixed = new Map(i.fixed.map((m) => [m.id, m])); const byId = new Map(i.recipes.map((r) => [r.id, r])); const prot = new Map(i.recipes.map((r) => [r.id, proteinOf(r, i.cat)])); const kcal = new Map(i.recipes.map((r) => [r.id, perPortion(r, i.cat).v[0] ?? 0]));
   // Ultima volta che un piatto è stato mangiato o messo in menu.
