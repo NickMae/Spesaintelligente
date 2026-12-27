@@ -3,6 +3,8 @@ import { message } from '../core/backup';
 import type { AppDB } from '../core/db';
 import { cleanUrl, create, join, leave, link, sync, type Link } from '../core/famiglia';
 import SCRIPT from '../data/famiglia-script.js?raw';
+import { iso } from '../core/dates';
+import { mend } from '../core/settimana';
 import { Field, type View } from './kit';
 
 export interface Fam { link?: Link; busy: boolean; err: string; now: () => Promise<void>; reload: () => Promise<void> }
@@ -11,7 +13,7 @@ export function useFamily(db: AppDB, stamp: unknown, refresh: () => Promise<void
   const [l, setL] = useState<Link>(); const [busy, setBusy] = useState(false); const [err, setErr] = useState(''); const run = useRef<Promise<void> | null>(null); const again = useRef(false); const first = useRef(true); const reload = useCallback(async () => setL(await link(db)), [db]);
   const now = useCallback((): Promise<void> => {
     if (run.current) { again.current = true; return run.current; }
-    return (run.current = (async () => { try { do { again.current = false; if (!(await link(db)) || navigator.onLine === false) break; setBusy(true); const r = await sync(db, __APP_VERSION__); if (r?.news) await refresh(); setErr(''); } while (again.current); } catch (e) { console.warn('allineamento', e); setErr(message(e)); } finally { run.current = null; setBusy(false); await reload(); } })());
+    return (run.current = (async () => { try { do { again.current = false; if (!(await link(db)) || navigator.onLine === false) break; setBusy(true); const r = await sync(db, __APP_VERSION__); if (r?.news) { await mend(db, iso()); await refresh(); } setErr(''); } while (again.current); } catch (e) { console.warn('allineamento', e); setErr(message(e)); } finally { run.current = null; setBusy(false); await reload(); } })());
   }, [db, refresh, reload]);
   useEffect(() => { reload().then(now).catch(() => undefined); }, []);
   useEffect(() => { if (first.current) { first.current = false; return; } const t = setTimeout(() => void now(), 2500); return () => clearTimeout(t); }, [stamp, now]);
