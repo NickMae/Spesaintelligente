@@ -246,4 +246,113 @@ zuppa-pronta|a bowl of soup
 quinoa|quinoa grains
 pasta-uovo|egg tagliatelle pasta nests
 noodles|instant noodles
+pasta-integrale|brown whole wheat pasta
+pastina|tiny soup pasta stars
+orzo|pearl barley grains
+pangrattato|breadcrumbs
+latte-cocco|a can of coconut milk
+lievito-dolci|a baking powder sachet
+bulgur|bulgur wheat grains
+grano-saraceno|buckwheat groats
+riso-integrale|brown rice grains
+riso-basmati|a bag of basmati rice
+farina-integrale|whole wheat flour
+muesli|muesli with nuts and raisins;granola
+vermicelli-riso|thin rice noodles
+bagel|a bagel
+pane-pita|pita bread
+focaccia|focaccia bread
+taralli|taralli crackers
+pretzel|pretzels
+gallette|puffed rice cakes
+pasta-frolla|shortcrust pastry dough
+pasta-fillo|filo pastry sheets
+cime-rapa|broccoli rabe, turnip greens
+crescione|watercress
+tartufo|a black truffle
+fagioli-secchi|dried beans
+ceci-secchi|dried chickpeas
+tempeh|a block of tempeh
+seitan|seitan
+prugne-secche|dried prunes
+albicocche-secche|dried apricots
+macedonia|fruit salad in a bowl
+noci-pecan|pecan nuts
+semi-girasole|sunflower seeds
+semi-lino|flax seeds
+sesamo|sesame seeds
+tahina|a jar of tahini
+coniglio|raw rabbit meat
+anatra|raw duck meat
+fegato|raw liver
+macinato-maiale|minced pork
+sgombro|a mackerel fish
+alici-fresche|fresh anchovies
+baccala|salted cod
+sogliola|a sole flatfish
+seppie|raw cuttlefish
+capesante|scallops
+ostriche|oysters
+surimi|surimi crab sticks
+caviale|a jar of caviar
+latte-mandorla|a carton of almond milk
+latte-condensato|a can of condensed milk
+kefir|a bottle of kefir
+panna-acida|sour cream
+provola|provolone cheese
+pecorino|a wedge of pecorino cheese
+taleggio|taleggio cheese
+fiocchi-latte|cottage cheese
+gelatina|gelatin sheets
+zucchero-velo|powdered sugar
+zucchero-canna|brown sugar
+sciroppo-acero|a bottle of maple syrup
+vaniglia|vanilla pods;vanilla extract
+origano|dried oregano
+pepe|black peppercorns;a pepper grinder
+curry|curry powder
+paprika|paprika powder
+cannella|cinnamon sticks
+noce-moscata|nutmeg
+aneto|fresh dill
+alloro|bay leaves
+curcuma|turmeric powder;turmeric root
+cumino|cumin seeds
+zafferano|saffron threads
+chiodi-garofano|cloves spice
+semi-finocchio|fennel seeds
+salsa-pesce|a bottle of fish sauce;worcestershire sauce
+ragu-pronto|a jar of bolognese meat sauce
+besciamella|a carton of bechamel sauce
+strutto|lard
+margarina|a tub of margarine
+crauti|sauerkraut
+carciofini|artichoke hearts in oil in a jar
+liquore|a bottle of liquor
+succo-pomodoro|tomato juice
+energy-drink|a can of energy drink
+bicarbonato|a box of baking soda
+semi-papavero|poppy seeds
+rafano|horseradish root
+tamarindo|tamarind pods
+platano|green plantains
+manioca|cassava root
+igname|yam root
+mirtilli-rossi|cranberries
+rabarbaro|rhubarb stalks
+pastinaca|parsnips
+daikon|a daikon radish
+citronella|lemongrass stalks
+foglie-cavolo|collard greens
+melassa|a jar of molasses
+albume|a carton of egg whites
+vitello|raw veal meat
+alghe|nori seaweed sheets
+miso|miso paste
+aceto-mele|a bottle of apple cider vinegar
+marshmallow|marshmallows
+lievito-fresco|a cube of fresh yeast
+lievito-birra|a sachet of dry yeast
+caffe-bevanda|a cup of coffee
+dragoncello|fresh tarragon
 -|an empty refrigerator shelf;a kitchen shelf;an empty plate;a plastic container;an empty glass jar;a hand;a wall;a table;a refrigerator door;a paper towel roll;dish soap;a blurry background;a person;a cutting board;a wooden surface;a plastic bag;a price tag
