@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "vite build && node scripts/sw.mjs",
+    "licenze": "node scripts/licenze.mjs",
     "nutrienti": "python3 scripts/nutrienti.py",
     "e2e": "node test/e2e.mjs && node test/inventario.mjs && node test/famiglia.mjs && node test/versioni.mjs && node test/piatto.mjs && node test/fasi.mjs && node test/misti.mjs",
     "pubblica": "node scripts/pubblica.mjs"

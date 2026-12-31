@@ -9,3 +9,4 @@ Ricette in `ricette.json`: da Pellegrino Artusi (pubblico dominio) e da Wikibook
 - `sorgenti/`: codice, test e istruzioni. I dati nei test sono inventati
 - `sorgenti/LEGGIMI.md`: architettura, stato delle funzioni, limiti, uso
 - `sorgenti/docs/MERCATO.md`: confronto con le app esistenti e verifiche di fattibilità
+- `LICENZE.txt`: autori e licenze dei componenti di terze parti

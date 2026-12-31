@@ -1,0 +1,13 @@
+Spesa Intelligente: licenze dei componenti di terze parti
+
+L'app contiene software libero e contenuti scritti da altri. Qui sotto ci sono gli autori e i testi di licenza richiesti.
+
+ocr/ita.traineddata: dati di lingua italiana di Tesseract, Apache License 2.0 (testo riportato sotto).
+vision/siglip.*: SigLIP 2 base di Google, convertito e compresso da onnx-community, Apache License 2.0 (testo in vision/LICENSE.txt).
+vision/ort-wasm-*: ONNX Runtime di Microsoft, MIT. Componenti inclusi in vision/ThirdPartyNotices.txt.
+ricette.json:
+- ricette "it" ed "en": autori di Wikibooks, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  Adattate: ingredienti collegati al catalogo, passaggi divisi. Quelle inglesi sono tradotte in automatico con OPUS-MT (Helsinki-NLP, CC BY 4.0).
+  Ogni ricetta riporta pagina e versione di origine. Anche gli adattamenti sono distribuiti con CC BY-SA 4.0.
+- ricette "art": Pellegrino Artusi, pubblico dominio.
+Valori nutrizionali: USDA FoodData Central, SR Legacy 2018, pubblico dominio.

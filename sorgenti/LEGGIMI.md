@@ -4,6 +4,7 @@
 - `npm ci`, poi `npm run dev`
 - `npm run typecheck`, `npm test`
 - `npm run build` crea `dist`; `npm run pubblica` lo copia nella cartella principale, da cui GitHub Pages serve l'app
+- `npm run licenze`: riscrive `public/LICENZE.txt`, da rilanciare prima della build se cambiano le dipendenze
 - `python3 test/fixtures.py test/tmp` crea scontrini, scaffale e confezione finti (serve anche una foto di frutta in `test/tmp/frutta.jpg`)
 - `CHROMIUM=percorso npm run e2e`: percorso completo in Chromium
 - `MINIBROWSER=percorso xvfb-run -a node test/webkit.mjs`: percorso su WebKitGTK
